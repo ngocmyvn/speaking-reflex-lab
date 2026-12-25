@@ -1,0 +1,3165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Speaking Reflex Lab v5 — Bản Đóng Băng 30 Ngày</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --surface: #efede7;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --primary-border: #99f6e4;
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --danger-border: #fecdd3;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.16);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 36px; } }
+    h1, h2, h3, h4, p, ul, ol, pre { margin: 0; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 0 14px; }
+    .hidden { display: none !important; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .row-start { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(247, 246, 242, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .brand-badge {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+      border: 1px solid var(--primary-border); margin-top: 2px;
+    }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      min-height: 36px; padding: 6px 11px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600; color: var(--text);
+    }
+    .icon-pill:hover { background: var(--surface); }
+    .icon-pill.primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .icon-pill.amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-dark); }
+    .hide-xs { display: none; }
+    @media (min-width: 600px) { .hide-xs { display: inline; } }
+
+    .desktop-nav { display: none; padding-bottom: 10px; }
+    @media (min-width: 768px) { .desktop-nav { display: block; } }
+
+    .seg-bar {
+      display: grid; gap: 4px; padding: 4px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    }
+    .seg-bar.cols-5 { grid-template-columns: repeat(5, 1fr); }
+    .seg-bar.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .seg-bar.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .seg-bar.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-btn {
+      min-height: 38px; padding: 7px 8px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; color: var(--text-muted); text-align: center;
+      transition: all 0.15s;
+    }
+    .seg-btn.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow-xs); }
+
+    .mobile-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 6px 6px env(safe-area-inset-bottom, 6px);
+    }
+    @media (min-width: 768px) { .mobile-nav { display: none; } }
+    .mobile-nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; max-width: 540px; margin: 0 auto; }
+    .mobile-nav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 6px 2px; border-radius: 10px; font-size: 10px; font-weight: 600; color: var(--text-light);
+    }
+    .mobile-nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+    .mobile-nav-btn .ico { font-size: 17px; line-height: 1; }
+
+    /* Cards & Typography */
+    main { padding: 16px 0 28px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow-xs);
+    }
+    .card.soft-primary { background: var(--primary-soft); border-color: var(--primary-border); }
+    .card.soft-amber { background: var(--amber-soft); border-color: var(--amber-border); }
+    .subcard {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 11px 13px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--primary);
+    }
+    .eyebrow.amber { color: var(--amber-dark); }
+    .h2 { font-size: 17px; font-weight: 800; color: var(--text); }
+    .h3 { font-size: 15px; font-weight: 700; color: var(--text); }
+    .muted { font-size: 13px; color: var(--text-muted); }
+    .small { font-size: 12px; color: var(--text-light); }
+    .ipa { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 600; color: var(--primary); }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-muted);
+    }
+    .badge.primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .badge.amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-dark); }
+    .badge.danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+
+    .seed-hl {
+      background: var(--amber-soft); border: 1px solid var(--amber-border);
+      color: var(--amber-dark); font-weight: 700; padding: 1px 5px; border-radius: 6px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-height: 38px; padding: 7px 13px; border-radius: 11px;
+      font-size: 13px; font-weight: 600; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface); }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.sm { min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+    .btn.lg { min-height: 46px; padding: 10px 18px; font-size: 14px; border-radius: 13px; }
+    .btn.full { width: 100%; }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .btn.soft-primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .btn.soft-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-dark); }
+    .btn.soft-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .spk-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+      border: 1px solid var(--primary-border); background: var(--primary-soft);
+      color: var(--primary); font-size: 13px; transition: all 0.15s;
+    }
+    .spk-btn:hover { background: var(--primary); color: #fff; }
+    .spk-btn.speaking { background: var(--amber); border-color: var(--amber); color: #fff; transform: scale(1.06); }
+    .ex-row { display: flex; align-items: flex-start; gap: 8px; }
+
+    .input, .select, .textarea {
+      width: 100%; padding: 9px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: var(--text); font-size: 13px; outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); background: var(--card); }
+    .textarea { resize: vertical; }
+
+    .pill-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .pill-scroll::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      white-space: nowrap; padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; border: 1px solid var(--border);
+      background: var(--card); color: var(--text-muted);
+    }
+    .filter-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* Interactive Elements */
+    .blur-mask { filter: blur(7px); user-select: none; cursor: pointer; transition: filter 0.2s; }
+    .blur-mask.revealed { filter: none; user-select: auto; }
+    .progress-track { width: 100%; height: 7px; background: var(--surface); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s linear; }
+    .progress-fill.amber { background: var(--amber); }
+
+    .day-pill {
+      min-height: 54px; padding: 6px 3px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 11.5px; font-weight: 700; color: var(--text-muted);
+    }
+    .day-pill .sub { font-size: 9.5px; font-weight: 600; }
+    .day-pill.found { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .day-pill.deep { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+    .day-pill.recycle { background: var(--amber-soft); border-color: var(--amber); color: var(--amber-dark); }
+
+    .shadow-sent, .read-para {
+      padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg);
+      transition: all 0.2s;
+    }
+    .shadow-sent { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .shadow-sent.active, .read-para.active { background: var(--primary-soft); border-color: var(--primary); }
+    .read-para { font-size: 14.5px; line-height: 1.75; }
+
+    .step-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+    }
+    .step-ico {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: var(--primary-soft); border: 1px solid var(--primary-border);
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
+    }
+    .pdf-page-wrap {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--amber-soft); border: 1px solid var(--amber-border);
+      padding: 4px 9px; border-radius: 9px; font-size: 12px; font-weight: 600; color: var(--amber-dark);
+    }
+    .pdf-page-input {
+      width: 64px; padding: 3px 6px; border-radius: 6px;
+      border: 1px solid var(--amber-border); background: #fff; font-size: 12px; font-weight: 700; outline: none;
+    }
+    .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 12px 8px; text-align: center; }
+    .stat-val { font-size: 21px; font-weight: 800; color: var(--primary); line-height: 1.15; }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(3px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      max-width: 500px; width: 100%; max-height: 88vh; overflow-y: auto;
+      padding: 18px; box-shadow: var(--shadow-lg);
+    }
+    .toast {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-8px);
+      z-index: 60; background: var(--text); color: #fff; padding: 10px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    details summary { cursor: pointer; font-weight: 700; font-size: 13px; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header>
+    <div class="container">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-logo">SR</div>
+          <div style="min-width:0;">
+            <div class="brand-title">Speaking Reflex Lab</div>
+            <span class="brand-badge">v5 · 30-Day Freeze</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-pill primary" onclick="openAudioModal()" title="Cài đặt Âm thanh">
+            <span>🔊</span><span class="hide-xs">Âm thanh</span>
+          </button>
+          <button class="icon-pill" onclick="openBackupModal()" title="Sao lưu & Khôi phục">
+            <span>💾</span><span class="hide-xs">Sao lưu</span>
+          </button>
+          <div class="icon-pill amber" title="Chuỗi ngày & Hạt đến hạn">
+            <span>🔥</span><span id="header-streak">1</span>
+            <span style="opacity:.35;">|</span>
+            <span id="header-due">8 hạn</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="desktop-nav">
+        <div class="seg-bar cols-5">
+          <button id="dnav-today" class="seg-btn active" onclick="switchTab('today')">☀️ Hôm nay</button>
+          <button id="dnav-foundation" class="seg-btn" onclick="switchTab('foundation')">🧱 Vá nền 15p</button>
+          <button id="dnav-practice" class="seg-btn" onclick="switchTab('practice')">🎙️ Phòng Tập</button>
+          <button id="dnav-vault" class="seg-btn" onclick="switchTab('vault')">📚 Kho & Khung</button>
+          <button id="dnav-explore" class="seg-btn" onclick="switchTab('explore')">🧭 Mở rộng & Review</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: HÔM NAY ==================== -->
+    <section id="tab-today" class="stack">
+      <div id="iframe-alert" class="hidden card soft-amber">
+        <div class="row-between">
+          <div style="flex:1; min-width:200px;">
+            <div class="eyebrow amber">⚠️ Đang mở trong khung Xem trước (iframe)</div>
+            <p class="small" style="color:var(--text); margin-top:3px;">Trình duyệt có thể chặn Loa/Micro trong khung nhúng. Bấm <strong>💾 Sao lưu</strong> để xem hướng dẫn 1 phút đưa lên <strong>Netlify Drop / GitHub Pages</strong>.</p>
+          </div>
+          <button class="btn sm soft-amber" onclick="openAudioModal()">Kiểm tra Loa</button>
+        </div>
+      </div>
+
+      <!-- 1. Bảng nhắc việc Tuần 1 -->
+      <div id="week1-guide-card" class="card soft-primary stack-sm"></div>
+
+      <!-- 2. 60s Khởi động -->
+      <div class="card stack-sm">
+        <div class="row-start">
+          <div>
+            <span class="eyebrow">⚡ 60s Khởi động (Carryover Warm-up)</span>
+            <h2 class="h2" style="margin-top:2px;">Ép dùng lại 3 cụm ưu tiên từ bài Kinh 76</h2>
+            <p class="small">Nói liền mạch câu ngắn 8–12 từ trong 60 giây trước khi nạp mới.</p>
+          </div>
+          <div class="row" style="background:var(--primary-soft); border:1px solid var(--primary-border); padding:5px 9px; border-radius:12px;">
+            <strong id="warmup-time" style="font-size:17px; color:var(--primary); min-width:36px; text-align:center;">60s</strong>
+            <button id="warmup-btn" class="btn sm primary" onclick="toggleWarmup()">Bắt đầu</button>
+            <button class="btn sm" onclick="resetWarmup()" title="Đặt lại 60s">↻</button>
+          </div>
+        </div>
+        <div id="warmup-chunks-grid" class="grid-3"></div>
+        <div class="subcard" style="background:var(--amber-soft); border-color:var(--amber-border);">
+          <div class="ex-row" style="justify-content:space-between; align-items:center;">
+            <div style="flex:1;">
+              <div class="eyebrow amber">Câu hỏi khởi động</div>
+              <p id="warmup-question" style="font-size:13.5px; font-weight:700; margin-top:2px;">What's one habit you don't do anymore like you used to, or one big claim you don't fall for?</p>
+            </div>
+            <button class="spk-btn" data-speak="What's one habit you don't do anymore like you used to, or one big claim you don't fall for?" title="Nghe câu hỏi">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Nhịp tuần 4-3 & Trọng tâm 1-2 tuần -->
+      <div class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <h3 class="h3">Nhịp tuần 4–3 & Trọng tâm 1–2 tuần</h3>
+            <p class="small">Chạm từng ngày để xoay vòng: <strong>Vá nền 15p · Chủ đề sâu · Ôn trộn · Nghỉ</strong></p>
+          </div>
+          <button class="btn sm soft-primary" onclick="copyGeminiLivePrompt()">🎙️ Lệnh thoại 5p (Gemini Live)</button>
+        </div>
+
+        <div class="subcard row-between">
+          <div class="row" style="flex:1; min-width:180px;">
+            <span style="font-size:12px; font-weight:700; color:var(--primary);">🎯 Trọng tâm 1–2 tuần:</span>
+            <span id="focus-display" style="font-size:13px; font-weight:600;"></span>
+            <input id="focus-input" class="input hidden" style="flex:1; min-width:160px; padding:6px 10px;" />
+          </div>
+          <button id="focus-edit-btn" class="btn sm soft-primary" onclick="toggleEditFocus()">Sửa</button>
+        </div>
+
+        <div id="weekly-grid" class="grid-7"></div>
+      </div>
+
+      <!-- 4. Hạt giống đến hạn SRS (1-3-7-21) -->
+      <div class="stack-sm">
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <span class="eyebrow">Lịch ôn giãn cách SRS 1–3–7–21</span>
+              <h2 id="today-due-heading" class="h2" style="margin-top:2px;">8 hạt giống đến hạn hôm nay</h2>
+            </div>
+            <div class="row">
+              <button class="btn primary sm" onclick="startDueFlashcards()">⚡ Bật Chunk 3s</button>
+              <button id="btn-mask-en" class="btn sm" onclick="toggleMaskEnglish()">🙈 Che tiếng Anh</button>
+            </div>
+          </div>
+          <div id="today-filters" class="pill-scroll" style="padding-top:6px; border-top:1px solid var(--border);"></div>
+        </div>
+        <div id="today-seeds-container" class="stack-sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VÁ NỀN 15P ==================== -->
+    <section id="tab-foundation" class="hidden stack">
+      <div class="card soft-primary stack-sm">
+        <div class="row-between">
+          <div>
+            <span class="eyebrow">🧱 Vá nền 15 phút · 4 Tuần (8 buổi)</span>
+            <h2 class="h2" style="margin-top:2px;">Thứ 2: Everyday Activities · Thứ 5: English for Everyone</h2>
+          </div>
+          <span id="found-progress-badge" class="badge primary">0/8 buổi hoàn thành</span>
+        </div>
+        <div class="progress-track" style="background:#fff;">
+          <div id="found-progress-bar" class="progress-fill" style="width:0%;"></div>
+        </div>
+        <div class="row-between">
+          <div id="found-week-filters" class="pill-scroll"></div>
+          <div class="row" style="gap:5px;">
+            <a class="btn sm" href="https://drive.google.com/drive/folders/1JPj1D1RYRmECwkbHX0-hkKfmR35Dq-_m?usp=drive_link" target="_blank" rel="noopener noreferrer">📄 Mở sách gốc (Drive) ↗</a>
+            <a class="btn sm soft-amber" href="https://www.dkefe.com/" target="_blank" rel="noopener noreferrer">🎧 Audio mẫu (dkefe.com) ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="found-session-list" class="pill-scroll"></div>
+      <div id="found-session-stage" class="stack-sm"></div>
+    </section>
+
+    <!-- ==================== TAB 3: PHÒNG TẬP ==================== -->
+    <section id="tab-practice" class="hidden stack">
+      <div class="seg-bar cols-3">
+        <button id="pnav-drill" class="seg-btn active" onclick="switchPracticeSub('drill')">⚡ Bật Chunk 3s</button>
+        <button id="pnav-studio" class="seg-btn" onclick="switchPracticeSub('studio')">⏱️ Nói 60s Ẩn Chữ</button>
+        <button id="pnav-shadow" class="seg-btn" onclick="switchPracticeSub('shadow')">🎧 Shadow Mục 3</button>
+      </div>
+
+      <!-- SUB 1: Bật Chunk 3s -->
+      <div id="practice-drill" class="stack-sm">
+        <div class="card stack-sm">
+          <div class="row-between">
+            <select id="drill-select" class="select" style="max-width:300px;" onchange="initDrill()"></select>
+            <label class="row small" style="cursor:pointer; font-weight:600;">
+              <input id="drill-auto3s" type="checkbox" checked /><span>Tự đếm 3 giây</span>
+            </label>
+          </div>
+          <div class="row-between">
+            <span class="small">Tiến độ vòng ôn</span>
+            <span id="drill-count" class="badge primary">0/0</span>
+          </div>
+          <div class="progress-track"><div id="drill-prog" class="progress-fill" style="width:0%;"></div></div>
+        </div>
+        <div id="drill-stage"></div>
+      </div>
+
+      <!-- SUB 2: Nói 60s Ẩn Chữ -->
+      <div id="practice-studio" class="hidden stack-sm">
+        <div class="card stack-sm">
+          <div class="row-between">
+            <span class="small" style="font-weight:700;">Chọn bài học:</span>
+            <select id="studio-select" class="select" style="max-width:360px;" onchange="onStudioChange()"></select>
+          </div>
+          <div class="row-between">
+            <span class="eyebrow">3 Từ khóa Blueprint (Ẩn Mục 3)</span>
+            <span id="studio-angle" class="badge"></span>
+          </div>
+          <div id="studio-blueprint" class="row"></div>
+          <div class="subcard" style="background:var(--amber-soft); border-color:var(--amber-border);">
+            <div class="eyebrow amber" style="margin-bottom:6px;">3 Câu hỏi mồi phản xạ</div>
+            <div id="studio-questions" class="stack-sm" style="gap:6px;"></div>
+          </div>
+        </div>
+
+        <div class="card" style="text-align:center;">
+          <div class="row" style="justify-content:center; margin-bottom:12px;">
+            <button id="sdur-30" class="filter-pill" onclick="setStudioDur(30)">30s</button>
+            <button id="sdur-60" class="filter-pill active" onclick="setStudioDur(60)">60s</button>
+            <button id="sdur-90" class="filter-pill" onclick="setStudioDur(90)">90s</button>
+          </div>
+          <div id="studio-timer-val" style="font-size:42px; font-weight:800; color:var(--primary); line-height:1.1;">60s</div>
+          <p class="small" style="margin:6px 0 14px;">Nói câu ngắn 8–12 từ. Vấp cứ lướt tiếp, không dừng sửa giữa chừng.</p>
+          <button id="btn-studio-rec" class="btn lg primary" style="min-width:210px;" onclick="toggleStudioRec()">🎙️ Bắt đầu nói & Thu âm</button>
+        </div>
+
+        <div id="studio-review" class="hidden card stack-sm">
+          <div class="row-between">
+            <div>
+              <h3 class="h3">Tự chấm hạt giống vừa bật ra</h3>
+              <p class="small">Chạm vào các hạt bạn đã dùng được trong lượt nói:</p>
+            </div>
+            <span id="studio-score" class="badge primary">0/0</span>
+          </div>
+          <div id="studio-audio-box" class="hidden subcard stack-sm">
+            <div class="row-between">
+              <span class="small" style="font-weight:700;">Bản ghi âm của bạn (lưu Drive làm mốc Ngày 1 vs. Ngày 30):</span>
+              <a id="studio-dl" href="#" download="speaking-reflex.webm" class="small" style="color:var(--primary); font-weight:700;">↓ Tải .webm</a>
+            </div>
+            <audio id="studio-player" controls style="width:100%; height:40px;"></audio>
+          </div>
+          <div id="studio-checklist" class="row"></div>
+          <div style="border-top:1px solid var(--border); padding-top:10px;">
+            <button class="btn sm soft-primary full" onclick="toggleStudioReveal()">👁️ Hiện / Ẩn Mục 3 để đối chiếu</button>
+            <div id="studio-muc3" class="hidden subcard stack-sm" style="margin-top:10px; font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB 3: Shadow Mục 3 -->
+      <div id="practice-shadow" class="hidden stack-sm">
+        <div class="card stack-sm">
+          <div class="row-between">
+            <span class="small" style="font-weight:700;">Chọn bài học:</span>
+            <select id="shadow-select" class="select" style="max-width:360px;" onchange="onShadowLessonChange()"></select>
+          </div>
+          <div class="seg-bar cols-2">
+            <button id="shmode-tts" class="seg-btn active" onclick="switchShadowSub('tts')">🤖 TTS từng câu</button>
+            <button id="shmode-mp3" class="seg-btn" onclick="switchShadowSub('mp3')">🎵 File Audio thật (.MP3/.M4A)</button>
+          </div>
+
+          <!-- TTS Panel -->
+          <div id="shadow-panel-tts" class="stack-sm">
+            <div class="grid-2">
+              <div class="subcard row-between">
+                <span class="small" style="font-weight:700;">Tốc độ:</span>
+                <div class="row">
+                  <button id="sh-spd-85" class="btn sm primary" onclick="setShadowSpeed(0.85)">0.85x</button>
+                  <button id="sh-spd-100" class="btn sm" onclick="setShadowSpeed(1.0)">1.0x</button>
+                </div>
+              </div>
+              <div class="subcard row-between">
+                <span class="small" style="font-weight:700;">Nghỉ nhại theo:</span>
+                <div class="row">
+                  <button id="sh-pau-3" class="btn sm" onclick="setShadowPause(3)">3s</button>
+                  <button id="sh-pau-5" class="btn sm primary" onclick="setShadowPause(5)">5s</button>
+                  <button id="sh-pau-7" class="btn sm" onclick="setShadowPause(7)">7s</button>
+                </div>
+              </div>
+            </div>
+            <div id="shadow-live-bar" class="hidden subcard stack-sm" style="border-color:var(--amber); background:var(--amber-soft);">
+              <div class="row-between">
+                <strong id="shadow-live-txt" style="font-size:13px; color:var(--amber-dark);">🗣️ ĐẾN LƯỢT BẠN NHẠI THEO...</strong>
+                <span id="shadow-live-sec" class="badge amber">5s</span>
+              </div>
+              <div class="progress-track"><div id="shadow-live-prog" class="progress-fill amber" style="width:100%;"></div></div>
+            </div>
+            <div class="row">
+              <button class="btn primary" style="flex:1;" onclick="startTTSShadow(false)">🎧 Shadow từng câu</button>
+              <button class="btn soft-primary" onclick="startTTSShadow(true)">▶ Đọc liền</button>
+              <button id="btn-tts-stop" class="btn soft-danger hidden" onclick="stopTTSShadow()">⏹ Dừng</button>
+            </div>
+          </div>
+
+          <!-- MP3 Panel -->
+          <div id="shadow-panel-mp3" class="hidden stack-sm">
+            <div class="subcard row-between" style="background:var(--primary-soft); border-color:var(--primary-border);">
+              <div>
+                <div class="eyebrow">Lưu bền trong IndexedDB (shadow)</div>
+                <p class="small" style="color:var(--text); margin-top:2px;">Nạp file <strong>.mp3 / .m4a / .wav</strong> tạo từ Google AI Studio.</p>
+              </div>
+              <label class="btn sm primary" style="cursor:pointer;">
+                <span>📂 Chọn file Audio</span>
+                <input type="file" accept="audio/*,.mp3,.m4a,.wav" style="display:none;" onchange="handleShadowMp3Upload(event)" />
+              </label>
+            </div>
+            <div id="mp3-empty-state" class="subcard small" style="text-align:center; padding:14px;">Chưa có file Audio thật cho bài này.</div>
+            <div id="mp3-player-card" class="hidden subcard stack-sm" style="background:#fff;">
+              <div class="row-between">
+                <strong id="mp3-filename" style="font-size:13px; color:var(--primary);">audio.mp3</strong>
+                <button class="btn sm soft-danger" onclick="removeShadowMp3()">✕ Xóa file</button>
+              </div>
+              <audio id="mp3-audio-el" controls style="width:100%;"></audio>
+              <div class="row-between">
+                <div class="row" style="gap:4px;">
+                  <button class="btn sm" onclick="seekAudioEl('mp3-audio-el', -5)">↺ -5s</button>
+                  <button class="btn sm" onclick="seekAudioEl('mp3-audio-el', 5)">↻ +5s</button>
+                  <button id="mp3-spd-075" class="btn sm" onclick="setShadowMp3Speed(0.75)">0.75x</button>
+                  <button id="mp3-spd-085" class="btn sm" onclick="setShadowMp3Speed(0.85)">0.85x</button>
+                  <button id="mp3-spd-100" class="btn sm primary" onclick="setShadowMp3Speed(1.0)">1.0x</button>
+                  <button id="mp3-spd-115" class="btn sm" onclick="setShadowMp3Speed(1.15)">1.15x</button>
+                </div>
+                <button id="mp3-loop-btn" class="btn sm" onclick="toggleShadowMp3Loop()">🔁 Lặp: Tắt</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-between" style="padding-top:8px; border-top:1px solid var(--border);">
+            <span class="small">Tạo file giọng Mỹ tự nhiên:</span>
+            <button class="btn sm soft-amber" onclick="copyShadowScript()">📋 Copy kịch bản tạo MP3 (Google AI Studio)</button>
+          </div>
+        </div>
+
+        <div class="card stack-sm">
+          <h3 class="h3">Dòng chảy Mục 3</h3>
+          <div id="shadow-sentences" class="stack-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: KHO & KHUNG ==================== -->
+    <section id="tab-vault" class="hidden stack">
+      <div class="seg-bar cols-3">
+        <button id="vnav-lessons" class="seg-btn active" onclick="switchVaultSub('lessons')">📖 Kho Bài học & Reading</button>
+        <button id="vnav-frames" class="seg-btn" onclick="switchVaultSub('frames')">🧩 5 Khung câu & 6 Cụm nối</button>
+        <button id="vnav-merge" class="seg-btn" onclick="switchVaultSub('merge')">🔌 Cầu nối JSON v2</button>
+      </div>
+
+      <!-- SUB 1: Kho Bài học & Reading -->
+      <div id="vault-lessons" class="stack-sm">
+        <div class="card stack-sm">
+          <div id="vault-cat-pills" class="pill-scroll"></div>
+          <input id="vault-search" class="input" placeholder="Tìm theo tên bài hoặc hạt giống (VD: Sandaka, hold up, test it out)..." oninput="renderVaultLessons()" />
+        </div>
+        <div id="vault-lessons-list" class="stack-sm"></div>
+      </div>
+
+      <!-- SUB 2: 5 Khung câu, 6 Cụm nối & 3 Angle Cutters -->
+      <div id="vault-frames" class="hidden stack-sm">
+        <div class="card stack-sm">
+          <span class="eyebrow">5 Khung câu giao tiếp hằng ngày</span>
+          <div id="frames-picker" class="stack-sm"></div>
+        </div>
+        <div class="card stack-sm">
+          <div class="row-between">
+            <strong id="fb-label" style="color:var(--primary); font-size:15px;">Thực hành Khung 1</strong>
+            <span class="small">6 Cụm nối tự nhiên (Conversational Glue)</span>
+          </div>
+          <div id="fb-connectors" class="row" style="gap:5px;"></div>
+          <div id="fb-inputs" class="grid-3"></div>
+          <div class="subcard stack-sm" style="background:var(--primary-soft); border-color:var(--primary-border);">
+            <span class="eyebrow">Câu hoàn chỉnh của bạn</span>
+            <p id="fb-output" style="font-size:15.5px; font-weight:800;"></p>
+            <div class="row">
+              <button id="fb-speak-btn" class="btn sm primary" data-speak="">🔊 Nghe câu này</button>
+              <button class="btn sm" onclick="copyText(byId('fb-output').textContent, 'Đã copy câu vừa ghép!')">📋 Copy câu</button>
+            </div>
+          </div>
+        </div>
+        <div class="card stack-sm">
+          <span class="eyebrow amber">3 Góc cắt ý (Angle Cutters)</span>
+          <div id="angle-cutters-grid" class="grid-3"></div>
+        </div>
+      </div>
+
+      <!-- SUB 3: Cầu nối JSON v2 -->
+      <div id="vault-merge" class="hidden stack-sm">
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <span class="eyebrow">Cầu nối JSON v2 · Smart Merge</span>
+              <h3 class="h3" style="margin-top:2px;">Nhập Bài học (có Reading), Thực đơn tuần hoặc Tuần Vá nền</h3>
+            </div>
+            <label class="btn sm soft-primary" style="cursor:pointer;">
+              <span>📂 Tải file .json</span>
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="handleMergeFile(event)" />
+            </label>
+          </div>
+          <p class="small">Tự động nhận diện loại JSON và gộp thông minh — <strong>giữ nguyên lịch SRS cũ</strong> cho các hạt đã có.</p>
+          <textarea id="merge-textarea" class="textarea" rows="7" placeholder="Dán mã JSON từ Gemini tại đây..."></textarea>
+          <div class="row">
+            <button class="btn primary" onclick="handleSmartMerge()">⚡ Nhập & Gộp thông minh</button>
+            <button class="btn" onclick="byId('merge-textarea').value=''">Xóa ô</button>
+          </div>
+        </div>
+        <div class="card stack-sm">
+          <details>
+            <summary><span>📄 Xem & Copy mẫu JSON v2 (Bài học, Thực đơn tuần, Vá nền)</span><span class="small">Mở ▾</span></summary>
+            <div class="stack-sm" style="margin-top:10px;">
+              <div class="row">
+                <button class="btn sm soft-primary" onclick="copySampleJson('lesson')">📋 Copy mẫu Bài học</button>
+                <button class="btn sm soft-amber" onclick="copySampleJson('menu')">📋 Copy mẫu Thực đơn tuần</button>
+                <button class="btn sm" onclick="copySampleJson('foundation')">📋 Copy mẫu Vá nền</button>
+              </div>
+              <pre id="sample-json-preview" class="subcard small" style="overflow-x:auto; font-family:monospace;"></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MỞ RỘNG & REVIEW ==================== -->
+    <section id="tab-explore" class="hidden stack">
+      <div class="seg-bar cols-4">
+        <button id="enav-review" class="seg-btn active" onclick="switchExploreSub('review')">📊 Review & Chặng</button>
+        <button id="enav-menu" class="seg-btn" onclick="switchExploreSub('menu')">📅 Thực đơn tuần</button>
+        <button id="enav-channels" class="seg-btn" onclick="switchExploreSub('channels')">🌐 Kho kênh</button>
+        <button id="enav-lens" class="seg-btn" onclick="switchExploreSub('lens')">🔎 4 Lăng kính</button>
+      </div>
+
+      <!-- SUB 1 (DEFAULT): Review & Chặng -->
+      <div id="explore-review" class="stack-sm">
+        <div id="review-dashboard" class="stack-sm"></div>
+
+        <div class="card stack-sm">
+          <span class="eyebrow">Cặp ghi âm Ngày 1 vs. Ngày 30</span>
+          <h3 class="h3">Nhật ký Mốc chặng</h3>
+          <p class="small">Ghi lại cảm nhận tốc độ bật câu, lỗi đã sửa và hạt giống đã dùng tự nhiên sau mỗi 2 tuần hoặc 30 ngày.</p>
+          <div class="grid-2">
+            <input id="m-month" class="input" placeholder="Chặng / Ngày (VD: Chặng 1 · Ngày 1 vs. Ngày 30)" />
+            <input id="m-chunks" class="input" placeholder="Hạt giống đã bật tự nhiên..." />
+          </div>
+          <textarea id="m-note" class="textarea" rows="2" placeholder="Ghi chú tiến bộ (tốc độ vào câu, phát âm, độ gọn câu)..."></textarea>
+          <button class="btn sm primary" style="align-self:flex-start;" onclick="addMilestone()">+ Lưu Mốc chặng</button>
+          <div id="milestones-list" class="stack-sm" style="margin-top:4px;"></div>
+        </div>
+      </div>
+
+      <!-- SUB 2: Thực đơn tuần -->
+      <div id="explore-menu" class="hidden stack-sm">
+        <div class="card soft-primary stack-sm">
+          <div class="row-between">
+            <div>
+              <span class="eyebrow">Buổi tối 10–15p · Không bắt buộc</span>
+              <h2 class="h2" style="margin-top:2px;">Nghe/Đọc → Nhặt 1–2 cụm → Tóm tắt 30s</h2>
+            </div>
+            <div class="row" style="background:#fff; border:1px solid var(--primary-border); padding:5px 9px; border-radius:12px;">
+              <strong id="ev-timer" style="font-size:17px; color:var(--primary); min-width:34px; text-align:center;">30s</strong>
+              <button id="ev-timer-btn" class="btn sm primary" onclick="toggleEveningTimer()">⏱️ Nói 30s</button>
+              <button class="btn sm" onclick="resetEveningTimer()" title="Đặt lại">↻</button>
+            </div>
+          </div>
+          <div class="row">
+            <input id="ev-phrase-input" class="input" style="flex:1; min-width:180px; background:#fff;" placeholder="✨ Nhặt 1–2 cụm hay tối nay (VD: at the end of the day)..." />
+            <button class="btn primary sm" onclick="addNightlyPhrase()">+ Lưu cụm hay</button>
+          </div>
+          <div id="ev-phrases-list" class="stack-sm"></div>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="row-between">
+            <h3 class="h3">Thực đơn Nghe & Đọc 4 tuần (B1/B2)</h3>
+            <button class="btn sm soft-amber" onclick="copyGeminiWeeklyMenuPrompt()">📋 Lệnh nhờ Gemini lên thực đơn mới</button>
+          </div>
+          <div id="week-pills" class="pill-scroll"></div>
+          <div id="week-items-list" class="stack-sm"></div>
+        </div>
+      </div>
+
+      <!-- SUB 3: Kho kênh trực tiếp -->
+      <div id="explore-channels" class="hidden stack-sm">
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <span class="eyebrow">12 nguồn tuyển chọn</span>
+              <h3 class="h3" style="margin-top:2px;">Kho kênh YouTube, Podcast & Sách đọc trực tiếp</h3>
+            </div>
+            <button class="btn sm soft-primary" onclick="toggleCustomLinkForm()">+ Thêm nguồn của riêng tôi</button>
+          </div>
+          <div id="custom-link-form" class="hidden subcard stack-sm" style="background:var(--primary-soft); border-color:var(--primary-border);">
+            <div class="grid-2">
+              <input id="cl-name" class="input" placeholder="Tên nguồn..." />
+              <input id="cl-url" class="input" placeholder="Đường link https://..." />
+            </div>
+            <div class="grid-2">
+              <select id="cl-cat" class="select">
+                <option value="Phật Pháp">Phật Pháp</option>
+                <option value="Tiếng Anh Mỹ">Tiếng Anh Mỹ</option>
+                <option value="Trading">Trading</option>
+                <option value="Đời sống">Đời sống</option>
+              </select>
+              <select id="cl-type" class="select">
+                <option value="YouTube">YouTube</option>
+                <option value="Podcast">Podcast</option>
+                <option value="Đọc">Đọc</option>
+              </select>
+            </div>
+            <input id="cl-note" class="input" placeholder="Ghi chú ngắn..." />
+            <div class="row">
+              <button class="btn sm primary" onclick="saveCustomLink()">Lưu nguồn</button>
+              <button class="btn sm" onclick="toggleCustomLinkForm()">Hủy</button>
+            </div>
+          </div>
+          <div id="channels-cat-pills" class="pill-scroll"></div>
+          <div id="channels-grid" class="grid-2"></div>
+        </div>
+      </div>
+
+      <!-- SUB 4: 4 Lăng kính & Sổ tay -->
+      <div id="explore-lens" class="hidden stack-sm">
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <span class="eyebrow">Topic Explorer</span>
+              <h2 class="h2" style="margin-top:2px;">4 Lăng kính khơi gợi chủ đề nói</h2>
+            </div>
+            <button class="btn sm primary" onclick="sparkRandomTopic()">🎲 Gợi ý ngẫu nhiên</button>
+          </div>
+          <div id="lens-spark-box" class="subcard" style="background:var(--primary-soft); border-color:var(--primary-border);"></div>
+          <div id="lens-all-grid" class="grid-2"></div>
+        </div>
+
+        <div class="card stack-sm">
+          <h3 class="h3">Sổ tay phương pháp Speaking Reflex (Bản Đóng Băng 30 Ngày)</h3>
+          <div class="grid-2" style="font-size:13px;">
+            <div class="subcard"><strong>1. Quy tắc 70/30 Air-Time:</strong> Trong 15–18 phút học, ít nhất 10–12 phút là <strong>mở miệng nói to</strong> thay vì đọc thầm.</div>
+            <div class="subcard"><strong>2. Câu ngắn 8–12 từ:</strong> Nói theo cụm một hơi thở, dùng viết tắt tự nhiên (<code>don't</code>, <code>isn't</code>) và cụm nối.</div>
+            <div class="subcard"><strong>3. 1 Hạt – 3 Đất:</strong> Dùng cùng 1 hạt giống cho Đời sống, Phật Pháp và Trading để phản xạ bật ra đa ngữ cảnh.</div>
+            <div class="subcard"><strong>4. Trần 12–16 hạt/tuần:</strong> Ít mà ngấm sâu. Chỉ bấm <code>+ Đẩy vào SRS</code> cho 1–2 cụm thật sự hay khựng.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-grid">
+      <button id="mnav-today" class="mobile-nav-btn active" onclick="switchTab('today')"><span class="ico">☀️</span><span>Hôm nay</span></button>
+      <button id="mnav-foundation" class="mobile-nav-btn" onclick="switchTab('foundation')"><span class="ico">🧱</span><span>Vá nền</span></button>
+      <button id="mnav-practice" class="mobile-nav-btn" onclick="switchTab('practice')"><span class="ico">🎙️</span><span>Phòng Tập</span></button>
+      <button id="mnav-vault" class="mobile-nav-btn" onclick="switchTab('vault')"><span class="ico">📚</span><span>Kho</span></button>
+      <button id="mnav-explore" class="mobile-nav-btn" onclick="switchTab('explore')"><span class="ico">🧭</span><span>Review</span></button>
+    </div>
+  </nav>
+
+  <!-- ==================== AUDIO MODAL ==================== -->
+  <div id="audio-modal" class="hidden modal-backdrop" onclick="if(event.target===this) closeAudioModal()">
+    <div class="modal-box stack-sm">
+      <div class="row-between">
+        <h3 class="h2">🔊 Cài đặt & Kiểm tra Âm thanh</h3>
+        <button class="btn sm" onclick="closeAudioModal()">✕</button>
+      </div>
+      <div id="diag-iframe-warn" class="hidden subcard" style="background:var(--amber-soft); border-color:var(--amber-border); font-size:12px;">
+        <strong>⚠️ Đang chạy trong khung Preview (iframe):</strong> Loa/Micro có thể bị chặn. Hãy đưa <code>index.html</code> lên <strong>Netlify Drop / GitHub Pages</strong> và mở bằng <strong>Chrome</strong>.
+      </div>
+      <div class="subcard stack-sm" style="font-size:12px;">
+        <div class="row-between"><span>Web Speech API:</span><strong id="diag-api-status">Đang kiểm tra...</strong></div>
+        <div class="row-between"><span>Giọng tiếng Anh (en-US / en):</span><strong id="diag-voice-count">0</strong></div>
+      </div>
+      <div class="stack-sm">
+        <label class="small" style="font-weight:700;">Chọn giọng đọc Mỹ (en-US):</label>
+        <select id="audio-voice-select" class="select" onchange="saveAudioPrefs()"></select>
+      </div>
+      <div class="row-between">
+        <span class="small" style="font-weight:700;">Tốc độ mặc định:</span>
+        <div class="row">
+          <button id="pref-spd-100" class="btn sm primary" onclick="setDefaultSpeed(1.0)">1.0x Tự nhiên</button>
+          <button id="pref-spd-085" class="btn sm" onclick="setDefaultSpeed(0.85)">0.85x Chậm rõ</button>
+        </div>
+      </div>
+      <button id="btn-test-voice" class="btn primary full" onclick="testAmericanVoice()">🔊 Nghe thử giọng Mỹ</button>
+      <div id="diag-test-feedback" class="hidden subcard" style="font-size:12px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BACKUP MODAL ==================== -->
+  <div id="backup-modal" class="hidden modal-backdrop" onclick="if(event.target===this) closeBackupModal()">
+    <div class="modal-box stack-sm">
+      <div class="row-between">
+        <h3 class="h2">💾 Sao lưu & Đưa web lên Internet</h3>
+        <button class="btn sm" onclick="closeBackupModal()">✕</button>
+      </div>
+      <p class="small">Xuất toàn bộ tiến độ SRS, bài học, Vá nền 15p, Thực đơn tuần và Nhật ký thành 1 file <code>.json</code> để chuyển giữa điện thoại & máy tính bảng.</p>
+      <div class="grid-2">
+        <button class="btn primary full" onclick="exportFullBackup()">⬇️ Xuất sao lưu (.json)</button>
+        <label class="btn soft-primary full" style="cursor:pointer;">
+          <span>⬆️ Khôi phục (.json)</span>
+          <input type="file" accept=".json,application/json" style="display:none;" onchange="promptRestoreBackup(event)" />
+        </label>
+      </div>
+      <div class="subcard stack-sm" style="font-size:12px;">
+        <strong style="color:var(--primary);">🚀 3 bước đưa lên Internet miễn phí (Netlify Drop / GitHub Pages):</strong>
+        <p><strong>Bước 1:</strong> Lưu file này thành tên chính xác <code>index.html</code>.</p>
+        <p><strong>Bước 2:</strong> Kéo thả thư mục chứa file vào <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline;">app.netlify.com/drop ↗</a> (hoặc tải lên GitHub Pages nhánh <code>main</code>).</p>
+        <p><strong>Bước 3:</strong> Mở link <code>https://...</code> bằng <strong>Chrome</strong> → bấm ⋮ → <strong>Thêm vào màn hình chính</strong>.</p>
+      </div>
+      <div class="row-between" style="padding-top:6px; border-top:1px solid var(--border);">
+        <span class="small">Đặt lại dữ liệu mẫu sạch ban đầu:</span>
+        <button class="btn sm soft-danger" onclick="closeBackupModal(); openConfirmModal('reset');">Đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM MODAL ==================== -->
+  <div id="confirm-modal" class="hidden modal-backdrop" onclick="if(event.target===this) closeConfirmModal()">
+    <div class="modal-box stack-sm" style="max-width:380px;">
+      <h3 id="confirm-title" class="h2">Xác nhận</h3>
+      <p id="confirm-desc" class="muted"></p>
+      <div class="row" style="justify-content:flex-end; margin-top:8px;">
+        <button class="btn sm" onclick="closeConfirmModal()">Hủy</button>
+        <button class="btn sm danger" onclick="executeConfirmAction()">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       1. NULL-SAFE HELPERS & GLOBAL DATA-SPEAK DELEGATION
+       ========================================================================= */
+    const STORAGE_KEY = 'srl_v5_data';
+    const LEGACY_KEYS = ['srl_v4_data', 'srl_state_v5', 'srl_state_v4'];
+    const IDB_NAME = 'srl_audio_db';
+    const IDB_STORE = 'audioFiles';
+    const DRIVE_BOOKS_URL = 'https://drive.google.com/drive/folders/1JPj1D1RYRmECwkbHX0-hkKfmR35Dq-_m?usp=drive_link';
+
+    function byId(id) { return document.getElementById(id); }
+    function toggleClass(id, cls, force) {
+      const el = document.getElementById(id);
+      if (el && el.classList) el.classList.toggle(cls, force);
+    }
+    function isInIframe() {
+      try { return window.self !== window.top; } catch (e) { return true; }
+    }
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function cleanSpeech(s) {
+      return String(s || '').replace(/‿/g, ' ').replace(/\[.*?\]/g, '').replace(/\s+/g, ' ').trim();
+    }
+    function youglishLink(phrase) {
+      return 'https://youglish.com/pronounce/' + encodeURIComponent(cleanSpeech(phrase)) + '/english/us';
+    }
+    function getDateStr(offset = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function isDue(dateStr) { return !dateStr || dateStr <= getDateStr(0); }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = byId('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function copyText(text, okMsg = 'Đã sao chép!') {
+      const fallback = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          toast(okMsg);
+        } catch (e) {
+          toast('Không thể sao chép tự động.');
+        }
+      };
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => toast(okMsg)).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    // Global click delegation for all [data-speak] buttons (safe for apostrophes!)
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-speak]');
+      if (!btn) return;
+      const text = btn.getAttribute('data-speak');
+      const rateAttr = btn.getAttribute('data-rate');
+      const rate = rateAttr ? parseFloat(rateAttr) : null;
+      if (text) speakText(text, rate, btn);
+    });
+
+    /* =========================================================================
+       2. STATIC CURRICULUM & DEFAULT DATA
+       ========================================================================= */
+    const CATEGORIES = [
+      '01 - Đời sống & Bản thân',
+      '02 - Phật Pháp & Thiền định',
+      '03 - Trading & Tài chính',
+      '04 - Sức khỏe & Bứt phá',
+      '05 - Du lịch, Phụng sự & Sách - Podcast'
+    ];
+
+    const SRS_INTERVALS = [1, 3, 7, 21, 30];
+    const SRS_LABELS = ['Ngày 1', 'Ngày 3', 'Ngày 7', 'Ngày 21', 'Thuần thục'];
+
+    const WEEK1_CHECKLIST = [
+      { id: 'd0', text: 'Ngày 0: Đưa index.html lên Netlify Drop / GitHub Pages, chọn giọng Mỹ & thu âm mốc Ngày 1 (Kinh 76).' },
+      { id: 'd2', text: 'Thứ 2: Quét SRS sáng (5p) + học Vá nền T1·T2 (Buổi sáng) & đẩy 1–2 cụm hay khựng vào SRS.' },
+      { id: 'd3', text: 'Thứ 3: Quét SRS + học 1 bài Chủ đề sâu cùng Gemini → dán JSON vào Cầu nối.' },
+      { id: 'd4', text: 'Thứ 4: Ôn trộn (không nạp mới) + bấm "Lệnh thoại 5p (Gemini Live)" nói chuyện không nhìn chữ.' },
+      { id: 'd5', text: 'Thứ 5: Quét SRS + học Vá nền T1·T5 (Thói quen & Ngoại lệ) ép khung vào 5 tình huống.' },
+      { id: 'd6', text: 'Thứ 6: Quét SRS + học bài Chủ đề sâu thứ 2 cùng Gemini.' },
+      { id: 'd7', text: 'Thứ 7–CN: Nghe/Đọc 1 bài Thực đơn tuần (tóm tắt 30s) + bấm Sao lưu JSON.' }
+    ];
+
+    const FRAMES = [
+      { id: 1, tpl: "To me, [X] isn't about [A]. It's about [B].", fields: [['X','a true path'],['A','believing blindly'],['B','testing it out yourself']], build: v => `To me, ${v.X} isn't about ${v.A}. It's about ${v.B}.` },
+      { id: 2, tpl: 'I used to [A], but now I [B].', fields: [['A','fall for big claims'],['B','look for real results']], build: v => `I used to ${v.A}, but now I ${v.B}.` },
+      { id: 3, tpl: 'Whenever [situation], I try to [action].', fields: [['situation','the market gets noisy'],['action','stick to my rules']], build: v => `Whenever ${v.situation}, I try to ${v.action}.` },
+      { id: 4, tpl: 'What I love about [X] is that [reason].', fields: [['X','my morning walk'],['reason','it clears my head right away']], build: v => `What I love about ${v.X} is that ${v.reason}.` },
+      { id: 5, tpl: 'At the end of the day, [X] helps me [result].', fields: [['X','daily practice'],['result','feel at peace']], build: v => `At the end of the day, ${v.X} helps me ${v.result}.` }
+    ];
+
+    const CONNECTORS = ['Không dùng', 'Actually,', 'The thing is,', 'On top of that,', 'Honestly,', "That's why", 'Looking back,'];
+
+    const ANGLE_CUTTERS = [
+      { name: 'Before -> Now', desc: 'So sánh thói quen/suy nghĩ cũ và hiện tại.', sample: "I used to worry a lot, but now I feel at peace." },
+      { name: 'Myth -> Reality', desc: 'Phá vỡ hiểu lầm phổ biến bằng góc nhìn thực tế.', sample: "People think meditation is slow, but you feel calmer right away." },
+      { name: 'Mistake -> Lesson', desc: 'Kể 1 sai lầm nhỏ và bài học rút ra.', sample: "I chased a noisy trade once, so now I stick to my rules." }
+    ];
+
+    const CURATED_CHANNELS = [
+      { id: 'c1', name: 'SuttaCentral — Kinh Trung Bộ 76 (MN 76)', cat: 'Phật Pháp', type: 'Đọc', url: 'https://suttacentral.net/mn76/en/sujato', note: 'Bản dịch tiếng Anh sáng rõ của Bhikkhu Sujato.' },
+      { id: 'c2', name: 'Ajahn Brahm (Buddhist Society of WA)', cat: 'Phật Pháp', type: 'YouTube', url: 'https://www.youtube.com/@BuddhistSocietyWA', note: 'Bài nói chuyện vui vẻ, gần gũi về thiền & buông xả.' },
+      { id: 'c3', name: 'Plum Village (Làng Mai)', cat: 'Phật Pháp', type: 'YouTube', url: 'https://www.youtube.com/@plumvillageonline', note: 'Nghe chậm rãi về chánh niệm đời sống.' },
+      { id: 'c4', name: 'Actual Talk with Jennifer', cat: 'Tiếng Anh Mỹ', type: 'YouTube', url: 'https://www.youtube.com/results?search_query=Actual+Talk+with+Jennifer', note: 'Hội thoại Mỹ đời thường, dễ nhặt cụm tự nhiên.' },
+      { id: 'c5', name: "Rachel's English", cat: 'Tiếng Anh Mỹ', type: 'YouTube', url: 'https://www.youtube.com/@rachelsenglish', note: 'Luyện nối âm và nhịp điệu chuẩn Mỹ.' },
+      { id: 'c6', name: 'All Ears English Podcast', cat: 'Tiếng Anh Mỹ', type: 'Podcast', url: 'https://www.allearsenglish.com/episodes/', note: 'Tập ngắn 12–15 phút về giao tiếp tự nhiên.' },
+      { id: 'c7', name: 'YouGlish (US English)', cat: 'Tiếng Anh Mỹ', type: 'Công cụ', url: 'https://youglish.com/us', note: 'Nghe người Mỹ thật nói bất kỳ cụm từ nào.' },
+      { id: 'c8', name: 'Chat With Traders Podcast', cat: 'Trading', type: 'Podcast', url: 'https://chatwithtraders.com/podcast/', note: 'Phỏng vấn trader thực chiến về kỷ luật & rủi ro.' },
+      { id: 'c9', name: 'Howard Marks Memos (Oaktree)', cat: 'Trading', type: 'Đọc', url: 'https://www.oaktreecapital.com/insights/memos', note: 'Thư phân tích tư duy dài hạn & chu kỳ.' },
+      { id: 'c10', name: 'Mark Minervini — Trading Mindset', cat: 'Trading', type: 'YouTube', url: 'https://www.youtube.com/results?search_query=Mark+Minervini+trading+discipline', note: 'Diễn đạt sắc bén về kỷ luật giao dịch.' },
+      { id: 'c11', name: 'NPR Life Kit', cat: 'Đời sống', type: 'Podcast/Đọc', url: 'https://www.npr.org/lifekit', note: 'Bài ngắn 10 phút về thói quen & sức khỏe.' },
+      { id: 'c12', name: 'dkefe.com — Audio English for Everyone', cat: 'Tiếng Anh Mỹ', type: 'Audio sách', url: 'https://www.dkefe.com/', note: 'Kho audio miễn phí chính thức cho bộ English for Everyone.' }
+    ];
+
+    const DEFAULT_WEEKLY_MENUS = [
+      {
+        id: 'week-1', label: 'Tuần 1: Phật Pháp',
+        items: [
+          { id: 'w1-1', type: '📖 Đọc', level: 'B1+', dur: '7 phút', title: 'Sandaka Sutta (MN 76) — SuttaCentral', url: 'https://suttacentral.net/mn76/en/sujato', prompt30s: 'Summarize why Ananda warns against blind faith in 2–3 simple sentences.' },
+          { id: 'w1-2', type: '📖 Đọc', level: 'B1', dur: '5 phút', title: 'Kalama Sutta (AN 3.65) — Tự kiểm chứng', url: 'https://suttacentral.net/an3.65/en/sujato', prompt30s: 'What is one rule from the Kalama Sutta you can test out in daily life?' },
+          { id: 'w1-3', type: '🎬 Xem', level: 'B1+', dur: '10 phút', title: 'Ajahn Brahm — Short Dhamma Talk (8–12 phút)', url: 'https://www.youtube.com/results?search_query=Ajahn+Brahm+short+dhamma+talk+10+minutes', prompt30s: 'Share one simple idea from the talk that made you feel calmer.' }
+        ]
+      },
+      {
+        id: 'week-2', label: 'Tuần 2: Giao tiếp Mỹ',
+        items: [
+          { id: 'w2-1', type: '🎬 Xem', level: 'B1', dur: '10 phút', title: 'Actual Talk with Jennifer — Hội thoại Mỹ tự nhiên', url: 'https://www.youtube.com/results?search_query=Actual+Talk+with+Jennifer+English+speaking', prompt30s: 'Pick 2 everyday expressions you noticed and use one about your own day.' },
+          { id: 'w2-2', type: '🎧 Nghe', level: 'B1+', dur: '12 phút', title: 'All Ears English — Chọn 1 tập mới nhất', url: 'https://www.allearsenglish.com/episodes/', prompt30s: 'What natural phrase did the hosts teach, and when would you use it?' },
+          { id: 'w2-3', type: '🎬 Xem', level: 'B1', dur: '8 phút', title: "Rachel's English — Nối âm & Nhịp điệu giọng Mỹ", url: 'https://www.youtube.com/@rachelsenglish/videos', prompt30s: 'Which linking sound felt new today? Say one short sentence aloud.' }
+        ]
+      },
+      {
+        id: 'week-3', label: 'Tuần 3: Trading',
+        items: [
+          { id: 'w3-1', type: '📖 Đọc', level: 'B2', dur: '10 phút', title: 'Howard Marks Memos (Oaktree) — Đọc phần mở đầu 1 bức thư', url: 'https://www.oaktreecapital.com/insights/memos', prompt30s: 'In plain English, what risk or cycle lesson stood out to you?' },
+          { id: 'w3-2', type: '🎧 Nghe', level: 'B1+', dur: '12 phút', title: 'Chat With Traders — Nghe 10 phút đầu 1 tập về kỷ luật', url: 'https://chatwithtraders.com/podcast/', prompt30s: 'What mistake did the trader make early on, and how did they fix it?' },
+          { id: 'w3-3', type: '🎬 Xem', level: 'B1+', dur: '10 phút', title: 'Mark Minervini — Trading Discipline & Risk Control', url: 'https://www.youtube.com/results?search_query=Mark+Minervini+trading+discipline+risk+management', prompt30s: 'Connect one idea from the video to your own trading rules.' }
+        ]
+      },
+      {
+        id: 'week-4', label: 'Tuần 4: Sức khỏe & Thói quen',
+        items: [
+          { id: 'w4-1', type: '🎧 Nghe', level: 'B1+', dur: '10 phút', title: 'NPR Life Kit — Chọn 1 tập về thói quen lành mạnh / ngủ ngon', url: 'https://www.npr.org/lifekit', prompt30s: "What is one practical tip from the episode that you'd like to test out?" },
+          { id: 'w4-2', type: '📖 Đọc', level: 'B1', dur: '6 phút', title: 'Dhammapada (Verses 1–20) — Tâm dẫn đầu các pháp', url: 'https://suttacentral.net/dhp1-20/en/sujato', prompt30s: 'How does a calm mind change the way you react during a busy day?' },
+          { id: 'w4-3', type: '🎬 Xem', level: 'B1', dur: '8 phút', title: 'TED Talks (<10 phút) — Small Daily Habits', url: 'https://www.youtube.com/results?search_query=TED+talk+small+daily+habits+under+10+minutes', prompt30s: 'Talk about one small habit you kept up this month and its real results.' }
+        ]
+      }
+    ];
+
+    const LENS_TOPICS = [
+      { lens: 'Stories & Memories (Kỷ niệm)', cat: '01 - Đời sống & Bản thân', title: 'Một thói quen buổi sáng thay đổi tâm trạng cả ngày', q: 'What small morning habit makes your whole day feel calmer?' },
+      { lens: 'Habits & Preferences (Thói quen)', cat: '04 - Sức khỏe & Bứt phá', title: 'Giữ thói quen đều đặn khi thấy mệt', q: 'How do you keep a healthy habit going when you feel worn out?' },
+      { lens: 'Views & Myths (Góc nhìn / Hiểu lầm)', cat: '02 - Phật Pháp & Thiền định', title: 'Thiền không phải là ép đầu óc trống rỗng', q: 'What is the biggest myth people have about meditation?' },
+      { lens: 'Lessons & Impact (Bài học)', cat: '03 - Trading & Tài chính', title: 'Kỷ luật quan trọng hơn một lệnh thắng lớn', q: 'Why does sticking to your rules beat chasing big claims in trading?' }
+    ];
+
+    const DEFAULT_FOUNDATION_SESSIONS = [
+      {
+        id: 'w1-mon', week: 1, day: 'Thứ 2', type: 'process', shortLabel: 'T1·T2: Buổi sáng',
+        title: 'Nhịp sống buổi sáng & Việc nhà',
+        unitInfo: 'Everyday Activities — Section 1: Starting the Day & Around the House (Units 1–4)',
+        chunks: [
+          { phrase: 'head‿out for a walk', ipa: '/hɛd aʊt fɔːr ə wɔːk/', stress: 'Nhấn: OUT · Nối: d‿aʊ', trigger: 'Ra ngoài đi bộ', present: 'I head out for a walk in the park every morning.', past: 'Yesterday morning, I headed out for a walk at 6 AM.' },
+          { phrase: 'tidy‿up the room', ipa: '/ˈtaɪdi ʌp ðə ruːm/', stress: 'Nhấn: TI-dy UP · Nối: i‿ʌ', trigger: 'Dọn gọn phòng', present: 'I quickly tidy up the living room before work.', past: 'Last night, I tidied up the room before bed.' },
+          { phrase: 'rinse‿off the dishes', ipa: '/rɪns ɔːf ðə ˈdɪʃɪz/', stress: 'Nhấn: RINSE · Nối: s‿ɔː', trigger: 'Tráng sạch chén đĩa', present: 'I rinse off the dishes right after breakfast.', past: 'After lunch, I rinsed off the plates right away.' },
+          { phrase: 'water the plants', ipa: '/ˈwɔːtər ðə plænts/', stress: 'Nhấn: WA-ter, PLANTS', trigger: 'Tưới cây trong nhà', present: 'I water my indoor plants twice a week.', past: 'This morning, I watered the plants by the window.' }
+        ],
+        steps: [
+          { ico: '🚶', text: 'Head out for a walk in the park' },
+          { ico: '🧹', text: 'Tidy up the living room' },
+          { ico: '🍽️', text: 'Rinse off the dishes' },
+          { ico: '🪴', text: 'Water the indoor plants' }
+        ],
+        speakPrompt: "Kể 60 giây về buổi sáng hôm nay của bạn (dùng ít nhất 3 cụm vừa học)."
+      },
+      {
+        id: 'w1-thu', week: 1, day: 'Thứ 5', type: 'structure', shortLabel: 'T1·T5: Thói quen',
+        title: 'Thói quen & Ngoại lệ (Routines & Exceptions)',
+        unitInfo: 'English for Everyone L2 — Unit 04 "Talking about routines" (tr. 16) & Unit 10 "Routines and exceptions" (tr. 38) + Phrasal Verbs',
+        formula: "Normally I [V hiện tại đơn], but today I'm [V-ing].",
+        chunks: [
+          { phrase: 'normally I...', ipa: '/ˈnɔːrməli aɪ/', stress: 'Nhấn: NOR-mal-ly', trigger: 'Thông thường tôi hay...', present: 'Normally I wake up at 6 and go for a walk.', past: "Normally I cook at home, but today I'm eating out." },
+          { phrase: "but today I'm...", ipa: '/bʌt təˈdeɪ aɪm/', stress: 'Nhấn: DAY', trigger: 'Nhưng hôm nay tôi đang...', present: "Normally I drink tea, but today I'm having warm water.", past: "Normally I work at my desk, but today I'm reading on the sofa." },
+          { phrase: 'sleep‿in', ipa: '/sliːp ɪn/', stress: 'Nhấn: IN · Nối: p‿ɪ', trigger: 'Ngủ nướng (cuối tuần)', present: 'I rarely sleep in on weekdays.', past: "Normally I get up early, but today I'm sleeping in." },
+          { phrase: 'switch things‿up', ipa: '/swɪtʃ θɪŋz ʌp/', stress: 'Nhấn: SWITCH & UP · Nối: z‿ʌ', trigger: 'Đổi gió, thay đổi nhịp quen', present: 'Sometimes I like to switch things up on Sundays.', past: "Today I'm switching things up with a new park route." }
+        ],
+        situations: [
+          { cue: 'Thường đi bộ công viên nhưng hôm nay trời mưa ở nhà.', model: "Normally I walk in the park, but today I'm stretching at home." },
+          { cue: 'Thường ăn salad nhưng hôm nay nấu súp ấm.', model: "Normally I eat fresh salad, but today I'm making warm soup." },
+          { cue: 'Thường dậy lúc 6h nhưng cuối tuần ngủ nướng.', model: "Normally I wake up at 6, but today I'm sleeping in." },
+          { cue: 'Thường đọc sách buổi tối nhưng hôm nay ôn tiếng Anh.', model: "Normally I read before bed, but today I'm practicing English." },
+          { cue: 'Thường xem biểu đồ trên máy tính bảng nhưng hôm nay xem trên điện thoại.', model: "Normally I check charts on my tablet, but today I'm using my phone." }
+        ],
+        speakPrompt: 'Kể 60 giây về 2 thói quen hằng ngày và 1 ngoại lệ hôm nay.'
+      },
+      {
+        id: 'w2-mon', week: 2, day: 'Thứ 2', type: 'process', shortLabel: 'T2·T2: Bữa ăn',
+        title: 'Chuẩn bị bữa ăn & Ăn uống',
+        unitInfo: 'Everyday Activities — Preparing Food / Eating',
+        chunks: [
+          { phrase: 'wash‿and drain', ipa: '/wɑːʃ ænd dreɪn/', stress: 'Nhấn: WASH & DRAIN · Nối: ʃ‿æ', trigger: 'Rửa sạch để ráo', present: 'I wash and drain the vegetables before cooking.', past: 'Yesterday, I washed and drained the greens for dinner.' },
+          { phrase: 'chop‿up some veggies', ipa: '/tʃɑːp ʌp sʌm ˈvɛdʒiz/', stress: 'Nhấn: CHOP UP · Nối: p‿ʌ', trigger: 'Thái nhỏ rau củ', present: 'I chop up some veggies for a quick stir-fry.', past: 'Last night, I chopped up some veggies in five minutes.' },
+          { phrase: 'whip‿up a quick meal', ipa: '/wɪp ʌp ə kwɪk miːl/', stress: 'Nhấn: WHIP UP · Nối: p‿ʌ', trigger: 'Nấu nhanh bữa gọn nhẹ', present: 'I like to whip up a quick meal after my walk.', past: 'Yesterday, I whipped up a simple meal at noon.' },
+          { phrase: 'wipe down the counter', ipa: '/waɪp daʊn ðə ˈkaʊntər/', stress: 'Nhấn: WIPE DOWN', trigger: 'Lau sạch mặt bếp', present: 'I always wipe down the counter right after cooking.', past: 'After dinner, I wiped down the counter cleanly.' }
+        ],
+        steps: [
+          { ico: '🥬', text: 'Wash and drain the fresh veggies' },
+          { ico: '🔪', text: 'Chop up some veggies' },
+          { ico: '🍳', text: 'Whip up a quick healthy meal' },
+          { ico: '🧽', text: 'Wipe down the kitchen counter' }
+        ],
+        speakPrompt: 'Kể 60 giây về bữa ăn gần nhất bạn tự chuẩn bị (thì Quá khứ đơn).'
+      },
+      {
+        id: 'w2-thu', week: 2, day: 'Thứ 5', type: 'structure', shortLabel: 'T2·T5: Used to',
+        title: 'Cảm xúc, Sức khỏe & Thói quen cũ → mới',
+        unitInfo: 'English for Everyone L2 — "How are you feeling?" (tr. 32), "What\'s the matter?" (tr. 44) + Business English L2 "Talking about changes"',
+        formula: "I used to [thói quen cũ], but now I've gotten used to [V-ing].",
+        chunks: [
+          { phrase: 'get used‿to', ipa: '/ɡɛt ˈjuːst tuː/', stress: 'Nhấn: USED · Nối: t‿t', trigger: 'Dần quen với việc mới', present: "I've gotten used to waking up early without an alarm.", past: 'It took a week to get used to lighter dinners.' },
+          { phrase: 'a bit worn‿out', ipa: '/ə bɪt wɔːrn aʊt/', stress: 'Nhấn: WORN OUT · Nối: n‿aʊ', trigger: 'Hơi thấm mệt', present: 'When I feel a bit worn out, I rest early.', past: 'Last Friday, I felt a bit worn out after screen time.' },
+          { phrase: 'take‿a deep breath', ipa: '/teɪk ə diːp brɛθ/', stress: 'Nhấn: DEEP BREATH · Nối: k‿ə', trigger: 'Hít một hơi thật sâu', present: 'Whenever I feel tense, I take a deep breath first.', past: 'I took a deep breath and stepped away from the chart.' },
+          { phrase: 'feel‿at peace', ipa: '/fiːl æt piːs/', stress: 'Nhấn: PEACE · Nối: l‿æ', trigger: 'Cảm thấy bình an', present: 'After a quiet walk, I feel at peace right away.', past: 'During the retreat, I felt at peace every morning.' }
+        ],
+        situations: [
+          { cue: 'Xưa hay thức khuya lướt điện thoại, giờ quen ngủ sớm.', model: "I used to stay up late scrolling, but now I've gotten used to sleeping early." },
+          { cue: 'Xưa hay lo lắng về tương lai, giờ thấy bình an hơn nhiều.', model: "I used to worry a lot, but now I feel at peace." },
+          { cue: 'Hôm nay hơi thấm mệt nên chọn nghỉ ngơi sớm.', model: "I'm feeling a bit worn out today, so I'm resting early." },
+          { cue: 'Khi căng thẳng, hít sâu một hơi để bình tĩnh lại ngay.', model: 'When I feel tense, I take a deep breath to calm down right away.' },
+          { cue: 'Xưa hay ăn ngọt, giờ quen ăn đồ lành mạnh hơn.', model: "I used to crave sweets, but now I've gotten used to clean food." }
+        ],
+        speakPrompt: "Kể 60 giây về 1 thay đổi tốt của bạn về sức khỏe hoặc tâm trạng (dùng 'used to')."
+      },
+      {
+        id: 'w3-mon', week: 3, day: 'Thứ 2', type: 'process', shortLabel: 'T3·T2: Di chuyển',
+        title: 'Di chuyển & Mua sắm hằng ngày',
+        unitInfo: 'Everyday Activities — Getting Around / Shopping',
+        chunks: [
+          { phrase: 'hop‿on my motorbike', ipa: '/hɑːp ɑːn maɪ ˈmoʊtərbaɪk/', stress: 'Nhấn: HOP ON · Nối: p‿ɑː', trigger: 'Lên xe máy đi ngay', present: 'I hop on my motorbike and ride to the market.', past: 'This morning, I hopped on my motorbike at 7 AM.' },
+          { phrase: 'run some errands', ipa: '/rʌn sʌm ˈɛrəndz/', stress: 'Nhấn: RUN, ER-rands', trigger: 'Đi làm việc lặt vặt bên ngoài', present: 'I usually run some errands before it gets hot.', past: 'Yesterday afternoon, I ran some errands near home.' },
+          { phrase: 'pick‿up fresh produce', ipa: '/pɪk ʌp frɛʃ ˈproʊduːs/', stress: 'Nhấn: PICK UP · Nối: k‿ʌ', trigger: 'Mua nhanh rau củ/trái cây tươi', present: 'I stop by the local market to pick up fresh produce.', past: 'I picked up fresh produce for the whole week.' },
+          { phrase: 'head back home', ipa: '/hɛd bæk hoʊm/', stress: 'Nhấn: BACK HOME', trigger: 'Quay về nhà', present: 'Once I finish shopping, I head back home right away.', past: 'By 8 AM, I headed back home to cook breakfast.' }
+        ],
+        steps: [
+          { ico: '🛵', text: 'Hop on my motorbike' },
+          { ico: '📋', text: 'Run some quick errands' },
+          { ico: '🥦', text: 'Pick up fresh produce' },
+          { ico: '🏠', text: 'Head back home' }
+        ],
+        speakPrompt: 'Kể 60 giây về lần gần nhất bạn ra ngoài đi chợ hoặc siêu thị mua đồ.'
+      },
+      {
+        id: 'w3-thu', week: 3, day: 'Thứ 5', type: 'structure', shortLabel: 'T3·T5: Du lịch',
+        title: 'Giao thông, Thời tiết & Du lịch',
+        unitInfo: 'English for Everyone L2 — "Transportation" (tr. 36), "What\'s the weather like?" (tr. 48), "Travel" (tr. 52) + Level 3 Past narrative',
+        formula: 'Last [time], I went to a [place]. The weather was [adj], so I [V-ed].',
+        chunks: [
+          { phrase: 'get‿to the place', ipa: '/ɡɛt tuː ðə pleɪs/', stress: 'Nhấn: GET, PLACE · Nối: t‿t', trigger: 'Đến nơi (luôn có to)', present: 'It takes twenty minutes to get to the park.', past: 'We got to the mountain early in the morning.' },
+          { phrase: "what's the weather like", ipa: '/wʌts ðə ˈwɛðər laɪk/', stress: 'Nhấn: WEA-ther', trigger: 'Thời tiết thế nào?', present: "What's the weather like in Saigon today?", past: 'The weather was cool and breezy all afternoon.' },
+          { phrase: 'take‿in the view', ipa: '/teɪk ɪn ðə vjuː/', stress: 'Nhấn: TAKE IN, VIEW · Nối: k‿ɪ', trigger: 'Ngắm trọn khung cảnh', present: 'I love sitting quietly to take in the view.', past: 'We stopped by the lake to take in the view.' },
+          { phrase: 'beat the crowd', ipa: '/biːt ðə kraʊd/', stress: 'Nhấn: BEAT, CROWD', trigger: 'Đi sớm tránh đông người', present: 'I always leave early to beat the crowd.', past: 'We arrived at 6 AM and beat the crowd.' }
+        ],
+        situations: [
+          { cue: 'Kể chuyến đi một nơi yên tĩnh gần đây và thời tiết hôm đó.', model: 'Last month, I went to a quiet retreat. The weather was cool, so I walked outside.' },
+          { cue: 'Nói mất 15 phút để đi đến công viên yêu thích.', model: 'It only takes fifteen minutes to get to my favorite park.' },
+          { cue: 'Đi sớm lúc 6 giờ sáng để tránh đông người.', model: 'I left at 6 AM to beat the crowd and enjoy the fresh air.' },
+          { cue: 'Ngồi yên lặng ngắm khung cảnh thiên nhiên.', model: 'I sat by the trees for ten minutes just to take in the view.' },
+          { cue: 'Hỏi bạn về thời tiết ở nơi họ sống.', model: "What's the weather like where you live this week?" }
+        ],
+        speakPrompt: 'Kể 60 giây về một chuyến đi ngắn bạn nhớ nhất (chú ý mạo từ a/the và get to).'
+      },
+      {
+        id: 'w4-mon', week: 4, day: 'Thứ 2', type: 'process', shortLabel: 'T4·T2: Tiền & Máy',
+        title: 'Quản lý tiền bạc & Thiết bị',
+        unitInfo: 'Everyday Activities — Managing Money / Using Technology',
+        chunks: [
+          { phrase: 'keep track‿of expenses', ipa: '/kiːp træk əv ɪkˈspɛnsɪz/', stress: 'Nhấn: TRACK · Nối: k‿ə', trigger: 'Theo dõi chi tiêu', present: 'I keep track of my expenses in a simple sheet.', past: 'Last month, I kept track of every small expense.' },
+          { phrase: 'set‿a clear budget', ipa: '/sɛt ə klɪr ˈbʌdʒɪt/', stress: 'Nhấn: CLEAR BUD-get · Nối: t‿ə', trigger: 'Đặt ngân sách rõ ràng', present: 'I set a clear budget at the start of each month.', past: 'In January, I set a clear budget for books and travel.' },
+          { phrase: 'back‿up my files', ipa: '/bæk ʌp maɪ faɪlz/', stress: 'Nhấn: BACK UP · Nối: k‿ʌ', trigger: 'Sao lưu dữ liệu', present: 'I back up my files to Google Drive once a week.', past: 'This morning, I backed up my Speaking Reflex JSON file.' },
+          { phrase: 'stick to the plan', ipa: '/stɪk tuː ðə plæn/', stress: 'Nhấn: STICK, PLAN', trigger: 'Bám sát kế hoạch', present: 'It is easier to stay calm when I stick to the plan.', past: 'Even during a noisy week, I stuck to the plan.' }
+        ],
+        steps: [
+          { ico: '📊', text: 'Keep track of monthly expenses' },
+          { ico: '🎯', text: 'Set a clear budget' },
+          { ico: '☁️', text: 'Back up my files to Drive' },
+          { ico: '✅', text: 'Stick to the plan' }
+        ],
+        speakPrompt: 'Kể 60 giây về cách bạn quản lý chi tiêu cá nhân hoặc sao lưu dữ liệu hằng tuần.'
+      },
+      {
+        id: 'w4-thu', week: 4, day: 'Thứ 5', type: 'structure', shortLabel: 'T4·T5: Quy trình',
+        title: 'Quy trình, Tài chính & Câu điều kiện If',
+        unitInfo: 'Business English L2 — "Money and finance", "Describing a process" + Level 3 Conditionals & Opinions',
+        formula: 'First, I [step 1]. If [condition], I [action]. Otherwise, I wait.',
+        chunks: [
+          { phrase: 'walk through the steps', ipa: '/wɔːk θruː ðə stɛps/', stress: 'Nhấn: WALK, STEPS', trigger: 'Đi qua từng bước quy trình', present: 'Before placing a trade, I walk through the steps calmly.', past: 'I walked through the steps and spotted a mistake early.' },
+          { phrase: "if it doesn't fit", ipa: '/ɪf ɪt ˈdʌzənt fɪt/', stress: 'Nhấn: DOES-n’t FIT', trigger: 'Nếu không khớp tiêu chí', present: "If it doesn't fit my rules, I simply skip it.", past: "It didn't fit my checklist, so I stayed out." },
+          { phrase: 'cut my losses', ipa: '/kʌt maɪ ˈlɔːsɪz/', stress: 'Nhấn: CUT, LOS-ses', trigger: 'Cắt lỗ dứt khoát', present: 'If a trade goes against me, I cut my losses right away.', past: 'Yesterday, I cut my losses early and felt relieved.' },
+          { phrase: 'pay‿off in the long run', ipa: '/peɪ ɔːf ɪn ðə lɔːŋ rʌn/', stress: 'Nhấn: OFF, LONG RUN · Nối: eɪ‿ɔː', trigger: 'Đem lại thành quả lâu dài', present: 'Strict risk control always pays off in the long run.', past: 'Testing my plan slowly paid off in the long run.' }
+        ],
+        situations: [
+          { cue: 'Mô tả bước đầu trước khi vào lệnh: kiểm tra xu hướng, khớp mới vào.', model: 'First, I check the trend. If the setup fits my rules, I enter. Otherwise, I wait.' },
+          { cue: 'Nếu giá đi ngược kế hoạch, cắt lỗ ngay lập tức.', model: 'If the market moves against me, I cut my losses right away.' },
+          { cue: 'Nếu kèo không khớp checklist, đứng ngoài không giao dịch.', model: "If a setup doesn't fit my checklist, I simply stay out." },
+          { cue: 'Kỷ luật quản trị rủi ro luôn mang lại thành quả lâu dài.', model: 'Strict risk management always pays off in the long run.' },
+          { cue: 'Trước khi tin chiến lược mới, đi qua từng bước kiểm chứng trước.', model: 'Before trusting a new strategy, I walk through the steps and test it out.' }
+        ],
+        speakPrompt: "Kể 60 giây về quy trình kỷ luật của bạn trong trading hoặc công việc."
+      }
+    ];
+
+    function createDefaultState() {
+      const today = getDateStr(0), in3 = getDateStr(3), in7 = getDateStr(7);
+      return {
+        streak: { count: 1, lastDate: today },
+        focusTopic: '02 - Phật Pháp & Thiền định · Vá nền Tuần 1',
+        weekly: ['found', 'deep', 'recycle', 'found', 'deep', 'recycle', 'none'],
+        audioPrefs: { voiceURI: '', speed: 1.0 },
+        week1Checks: {},
+        hideWeek1Guide: false,
+        foundationSessions: JSON.parse(JSON.stringify(DEFAULT_FOUNDATION_SESSIONS)),
+        foundationCompleted: {},
+        foundationPdfPages: {},
+        pushedFoundationSeeds: [],
+        weeklyMenus: JSON.parse(JSON.stringify(DEFAULT_WEEKLY_MENUS)),
+        completedMenuItems: {},
+        customLinks: [],
+        nightlyPhrases: [],
+        milestones: [
+          { id: 'm1', month: 'Chặng 1 · Khởi động v5', chunks: 'test‿it‿out, hold‿up, big claims, right‿away', note: 'Bắt đầu Bản Đóng Băng 30 Ngày với bài Kinh Trung Bộ số 76.' }
+        ],
+        lessons: [
+          {
+            id: 'sandaka-76',
+            category: '02 - Phật Pháp & Thiền định',
+            subtopic: 'Kinh Trung Bộ số 76 — Sandaka Sutta (True Path vs. Big Claims)',
+            source: 'Kinh Trung Bộ số 76 (Sandaka Sutta)',
+            angle: 'Myth -> Reality',
+            frame: "To me, [X] isn't about [A]. It's about [B].",
+            blueprint: ['test‿it‿out', 'hold‿up', 'real results'],
+            chunks: [
+              {
+                phrase: 'hold‿up', ipa: '/hoʊld ʌp/', stress: 'Nhấn: UP · Nối: d‿ʌ',
+                trigger: 'Đứng vững qua thử thách thời gian',
+                examples: { life: "A fancy promise doesn't hold up over time.", dhamma: "Blind faith doesn't hold up under real mindfulness.", trading: "A weak strategy doesn't hold up in a noisy market." },
+                srs: { stage: 0, nextDate: today, lapses: 0 }
+              },
+              {
+                phrase: 'test‿it‿out', ipa: '/tɛst ɪt aʊt/', stress: 'Nhấn: TEST & OUT · Nối: t‿ɪ‿aʊ',
+                trigger: 'Tự mình kiểm chứng thực tế',
+                examples: { life: 'Before you trust advice, test it out yourself.', dhamma: 'The Buddha invites us to test it out in daily life.', trading: 'I always test it out with a small account first.' },
+                srs: { stage: 0, nextDate: today, lapses: 0 }
+              },
+              {
+                phrase: 'big claims', ipa: '/bɪɡ kleɪmz/', stress: 'Nhấn: CLAIMS · Nguyên âm đôi /eɪ/',
+                trigger: 'Khẳng định to tát, nói kêu tai',
+                examples: { life: 'Anyone can make big claims, but actions matter more.', dhamma: 'In the Sandaka Sutta, Ananda warns against big claims.', trading: 'I ignore traders who make big claims about fast money.' },
+                srs: { stage: 0, nextDate: today, lapses: 0 }
+              },
+              {
+                phrase: 'real results', ipa: '/riːl rɪˈzʌlts/', stress: 'Nhấn: REAL & ZULTS',
+                trigger: 'Kết quả thật, thấy rõ được',
+                examples: { life: 'Simple daily habits bring real results over time.', dhamma: 'True practice brings real results, like less stress.', trading: 'I care about real results, not lucky screenshots.' },
+                srs: { stage: 0, nextDate: today, lapses: 0 }
+              }
+            ],
+            upgraded_chunks: [
+              {
+                phrase: 'fall‿for', ipa: '/fɔːl fɔːr/', stress: 'Nhấn: FALL · Nối: l‿f',
+                trigger: 'Tin vội, mắc bẫy lời nói kêu tai',
+                examples: { life: "I don't fall for big claims anymore.", dhamma: "Don't fall for blind promises without practice.", trading: 'Beginners often fall for get-rich-quick ads.' },
+                srs: { stage: 0, nextDate: today, lapses: 0 }
+              },
+              {
+                phrase: 'like I used‿to', ipa: '/laɪk aɪ ˈjuːst tuː/', stress: 'Nhấn: USED · Nối: t‿t',
+                trigger: 'So sánh thói quen cũ đã bỏ',
+                examples: { life: "I don't worry about the future like I used to.", dhamma: "I don't react with anger like I used to.", trading: "I don't chase entries like I used to." },
+                srs: { stage: 0, nextDate: today, lapses: 0 }
+              },
+              {
+                phrase: 'right‿away', ipa: '/raɪt əˈweɪ/', stress: 'Nhấn: WAY · Nối: t‿ə',
+                trigger: 'Ngay lập tức (tự nhiên hơn immediately)',
+                examples: { life: 'A morning walk helps me feel better right away.', dhamma: "Try one retreat, and you'll feel at peace right away.", trading: 'Cut a bad trade right away instead of hoping.' },
+                srs: { stage: 0, nextDate: today, lapses: 0 }
+              },
+              {
+                phrase: 'feel‿at peace', ipa: '/fiːl æt piːs/', stress: 'Nhấn: PEACE · Nối: l‿æ',
+                trigger: 'Cảm thấy bình an, nhẹ nhõm',
+                examples: { life: 'A clean room helps me feel at peace.', dhamma: 'Mindful breathing helps me feel at peace right away.', trading: 'Following my risk rules helps me feel at peace.' },
+                srs: { stage: 0, nextDate: today, lapses: 0 }
+              }
+            ],
+            qa_prompts: [
+              'To you, what makes a true path?',
+              "What's one big claim in trading or daily life that doesn't hold up over time?",
+              'What would you say if a friend thinks meditation is too slow to show real results?'
+            ],
+            recap: {
+              date: '2026-12-24',
+              core_idea: "Don't fall for big claims — test a path out yourself and look for real results that hold up over time.",
+              refined_ideas: [
+                "To me, a true path isn't about believing blindly. It's about deciding my own future.",
+                'I used to visit a fortune teller every New Year. Then I went on a meditation retreat, tested the teachings out, and applied them in daily life.',
+                "I don't fall for big claims like I used to.",
+                "Honestly, you can't get rich quick in trading — those big claims just don't hold up over time.",
+                'Try one retreat, and you\'ll feel at peace right away.'
+              ],
+              top_3_takeaways: {
+                grammar_and_phrasing: ['Dùng "go on a retreat", "fall for big claims" (bỏ "into"), "they don\'t hold up" (số nhiều).'],
+                pronunciation_checkpoints: ['path /pæθ/ (đầu lưỡi giữa hai răng), claims /kleɪmz/ (rõ /eɪ/), at peace (tránh trượt sang as peace).'],
+                priority_chunks_next_session: ['fall‿for', 'like I used‿to', 'right‿away']
+              }
+            },
+            reading: {
+              title: 'Testing a Path by Its Real Results (Sandaka Sutta — MN 76)',
+              level: 'B1/B2',
+              paragraphs: [
+                'In the Sandaka Sutta, the wanderer Sandaka asks Venerable Ananda how a wise person can recognize a true spiritual path. At that time, many teachers made big claims about knowing the past and future. However, Ananda suggests taking a practical and skeptical approach instead of following anyone blindly.',
+                "He explains that some teachings sound impressive at first, yet they do not hold up when examined closely. Beliefs that deny personal responsibility leave people confused. A trustworthy path should be clear, consistent, and open to honest questioning.",
+                "Ultimately, the Buddha's message is simple: do not fall for dramatic promises. You are invited to test it out in your own daily life—through mindful living or a quiet meditation retreat. When a practice genuinely brings real results and helps you feel at peace right away, you can verify its value yourself."
+              ],
+              vocab: [
+                { word: 'skeptical', ipa: '/ˈskɛptɪkəl/', meaning: 'hoài nghi lành mạnh', context: 'Ananda suggests taking a practical and skeptical approach.' },
+                { word: 'practical', ipa: '/ˈpræktɪkəl/', meaning: 'thực tế, áp dụng được', context: 'A practical method can be verified in daily life.' },
+                { word: 'consistent', ipa: '/kənˈsɪstənt/', meaning: 'nhất quán, trước sau như một', context: 'A trustworthy path should be clear and consistent.' }
+              ],
+              reflection_prompt: 'In 30 seconds, summarize Ananda’s practical test for a true path using your own words.'
+            }
+          },
+          {
+            id: 'life-morning-walk',
+            category: '01 - Đời sống & Bản thân',
+            subtopic: 'Morning Park Walk — Đi bộ công viên sáng sớm',
+            source: 'Đời sống hằng ngày',
+            angle: 'Before -> Now',
+            frame: 'What I love about [X] is that [reason].',
+            blueprint: ['clear my head', 'at my own pace', 'start fresh'],
+            chunks: [
+              {
+                phrase: 'clear my head', ipa: '/klɪr maɪ hɛd/', stress: 'Nhấn: CLEAR & HEAD',
+                trigger: 'Làm thoáng đầu óc',
+                examples: { life: 'A quiet walk helps me clear my head.', dhamma: 'Mindful breathing clears my head.', trading: 'I step away from charts to clear my head.' },
+                srs: { stage: 1, nextDate: in3, lapses: 0 }
+              }
+            ],
+            upgraded_chunks: [],
+            qa_prompts: ['Why do you enjoy walking in the morning?'],
+            recap: {
+              date: '2026-12-20',
+              core_idea: 'A simple morning walk clears my head and lets me start the day calmly.',
+              refined_ideas: ['What I love about my morning walk is that it clears my head right away.'],
+              top_3_takeaways: { grammar_and_phrasing: ['Dùng "at my own pace".'], pronunciation_checkpoints: ['pace /peɪs/ rõ nguyên âm đôi /eɪ/.'], priority_chunks_next_session: ['clear my head'] }
+            },
+            reading: {
+              title: 'Why a Quiet Morning Walk Resets the Mind',
+              level: 'B1',
+              paragraphs: [
+                'Many people start their morning by scrolling through notifications, which fills the mind with noise. Stepping outside for a short park walk offers a gentler alternative that helps you clear my head before daily demands begin.',
+                'Walking without headphones lets you enjoy natural morning sunlight and steady movement, lowering stress hormones and improving focus for hours afterward.'
+              ],
+              vocab: [
+                { word: 'alternative', ipa: '/ɔːlˈtɜːrnətɪv/', meaning: 'lựa chọn thay thế', context: 'A short walk offers a gentler alternative to scrolling.' },
+                { word: 'steady', ipa: '/ˈstɛdi/', meaning: 'đều đặn, ổn định', context: 'Steady movement improves focus throughout the morning.' }
+              ],
+              reflection_prompt: 'In 30 seconds, describe how a quiet morning routine changes your mood.'
+            }
+          },
+          {
+            id: 'trading-discipline',
+            category: '03 - Trading & Tài chính',
+            subtopic: 'Discipline Over Quick Profits — Kỷ luật hơn lợi nhuận nhanh',
+            source: 'Nhật ký giao dịch',
+            angle: 'Mistake -> Lesson',
+            frame: 'Whenever [situation], I try to [action].',
+            blueprint: ['stick‿to my rules', 'sit on my hands', 'manage risk'],
+            chunks: [
+              {
+                phrase: 'stick‿to my rules', ipa: '/stɪk tuː maɪ ruːlz/', stress: 'Nhấn: STICK & RULES · Nối: k‿t',
+                trigger: 'Bám sát nguyên tắc đã đặt ra',
+                examples: { life: 'I stick to my rules about sleeping early.', dhamma: 'Precepts help me stick to my rules.', trading: 'Good trading means I stick to my rules.' },
+                srs: { stage: 1, nextDate: in3, lapses: 0 }
+              }
+            ],
+            upgraded_chunks: [],
+            qa_prompts: ['What do you do when the market gets noisy?'],
+            recap: {
+              date: '2026-12-18',
+              core_idea: 'Sticking to your rules protects both your capital and your peace of mind.',
+              refined_ideas: ['Whenever the market gets noisy, I try to stick to my rules and sit on my hands.'],
+              top_3_takeaways: { grammar_and_phrasing: ['Dùng "stick to", không dùng "stick with".'], pronunciation_checkpoints: ['rules /ruːlz/ giữ âm /z/ cuối.'], priority_chunks_next_session: ['stick‿to my rules'] }
+            },
+            reading: {
+              title: 'Discipline Over Quick Profits in Volatile Markets',
+              level: 'B1/B2',
+              paragraphs: [
+                'In financial markets, excitement often leads to costly mistakes. Beginners frequently chase sudden price spikes hoping for easy gains, yet emotional decisions rarely produce lasting success.',
+                'Experienced traders know that protecting capital comes first. By choosing to stick to my rules and wait patiently for clear setups, a trader reduces anxiety and builds resilience.'
+              ],
+              vocab: [
+                { word: 'volatile', ipa: '/ˈvɑːlətəl/', meaning: 'biến động mạnh', context: 'Stay calm during volatile market sessions.' },
+                { word: 'resilience', ipa: '/rɪˈzɪliəns/', meaning: 'sự bền bỉ', context: 'Strict discipline builds resilience over time.' }
+              ],
+              reflection_prompt: 'In 30 seconds, explain why patience matters more than chasing a fast trade.'
+            }
+          },
+          {
+            id: 'health-steady-habits',
+            category: '04 - Sức khỏe & Bứt phá',
+            subtopic: 'Building Steady Habits — Xây dựng thói quen bền vững',
+            source: 'Sức khỏe & Thói quen',
+            angle: 'Myth -> Reality',
+            frame: 'I used to [A], but now I [B].',
+            blueprint: ['in the long run', 'small steps', 'pay‿off'],
+            chunks: [
+              {
+                phrase: 'pay‿off', ipa: '/peɪ ɔːf/', stress: 'Nhấn: OFF · Nối: eɪ‿ɔː',
+                trigger: 'Đem lại thành quả xứng đáng',
+                examples: { life: 'Daily habits pay off in the long run.', dhamma: 'Patient practice always pays off.', trading: 'Strict risk control pays off over time.' },
+                srs: { stage: 2, nextDate: in7, lapses: 0 }
+              }
+            ],
+            upgraded_chunks: [],
+            qa_prompts: ['What small habit has paid off for you in the long run?'],
+            recap: {
+              date: '2026-12-16',
+              core_idea: 'Small daily habits always pay off in the long run.',
+              refined_ideas: ['I used to think big changes happened overnight, but now I know small steps pay off.'],
+              top_3_takeaways: { grammar_and_phrasing: ['"pay off" không cần tân ngữ phía sau.'], pronunciation_checkpoints: ['pay /peɪ/ rõ vần /eɪ/.'], priority_chunks_next_session: ['pay‿off'] }
+            },
+            reading: {
+              title: 'Why Small Health Habits Outlast Intense Workouts',
+              level: 'B1',
+              paragraphs: [
+                'When people decide to get healthier, they often start with extreme routines that drain their energy within a week. Sustainable progress relies on manageable actions repeated almost every day.',
+                'Drinking enough water, stretching for ten minutes, and sleeping on schedule may feel modest at first. However, these small investments quietly pay off with stronger stamina.'
+              ],
+              vocab: [
+                { word: 'sustainable', ipa: '/səˈsteɪnəbəl/', meaning: 'bền vững', context: 'Sustainable progress relies on manageable daily actions.' },
+                { word: 'stamina', ipa: '/ˈstæmɪnə/', meaning: 'sức bền, thể lực', context: 'Consistent sleep builds stronger stamina.' }
+              ],
+              reflection_prompt: 'In 30 seconds, share one small health habit you want to keep up this month.'
+            }
+          },
+          {
+            id: 'books-experience',
+            category: '05 - Du lịch, Phụng sự & Sách - Podcast',
+            subtopic: 'Learning From Experience — Học qua trải nghiệm thật',
+            source: 'Sách & Podcast',
+            angle: 'Before -> Now',
+            frame: 'At the end of the day, [X] helps me [result].',
+            blueprint: ['let go‿of', 'put into practice', 'keep things simple'],
+            chunks: [
+              {
+                phrase: 'let go‿of', ipa: '/lɛt ɡoʊ əv/', stress: 'Nhấn: GO · Nối: oʊ‿ə',
+                trigger: 'Buông bỏ những thứ không cần thiết',
+                examples: { life: 'I try to let go of things I cannot control.', dhamma: 'Peace begins when you let go of clinging.', trading: 'Let go of a losing trade right away.' },
+                srs: { stage: 2, nextDate: in7, lapses: 0 }
+              }
+            ],
+            upgraded_chunks: [],
+            qa_prompts: ['What is one thing you learned to let go of recently?'],
+            recap: {
+              date: '2026-12-14',
+              core_idea: 'Keeping things simple helps you let go of stress and learn from real experience.',
+              refined_ideas: ['At the end of the day, keeping things simple helps me let go of stress.'],
+              top_3_takeaways: { grammar_and_phrasing: ['"let go of + noun/V-ing".'], pronunciation_checkpoints: ['clutter /ˈklʌtər/ nhẹ âm /t/.'], priority_chunks_next_session: ['let go‿of'] }
+            },
+            reading: {
+              title: 'Turning Books and Podcasts Into Lived Experience',
+              level: 'B1/B2',
+              paragraphs: [
+                'It is easy to consume dozens of books and podcasts while forgetting most of their insights a week later. Passive reading feels productive, yet real growth happens only when we apply a single idea in our own lives.',
+                'When you choose to let go of the pressure to finish everything quickly, learning becomes lighter. Pick one useful concept and test it in real conversations.'
+              ],
+              vocab: [
+                { word: 'insights', ipa: '/ˈɪnsaɪts/', meaning: 'góc nhìn sâu sắc', context: 'Apply one insight from each book you read.' },
+                { word: 'passive', ipa: '/ˈpæsɪv/', meaning: 'thụ động', context: 'Passive reading feels productive but fades quickly.' }
+              ],
+              reflection_prompt: 'In 30 seconds, talk about one idea from a book or podcast that you actually used.'
+            }
+          }
+        ]
+      };
+    }
+
+    /* =========================================================================
+       3. STATE MANAGEMENT & INDEXEDDB
+       ========================================================================= */
+    let state = loadState();
+    let currentTab = 'today', todayFilter = 'due', maskEnglish = false;
+    let warmupSec = 60, warmupId = null, warmupOn = false;
+
+    // Foundation state
+    let foundWeekFilter = 'all', activeFoundId = 'w1-mon', foundMaskText = false, foundTense = 'present';
+    let foundSitDone = {}, foundModelOpen = {};
+    let foundRec = false, foundLeft = 60, foundTimerId = null, foundMediaRec = null, foundRecChunks = [], foundRecUrl = null;
+
+    // Practice state
+    let practiceSub = 'drill', drillQueue = [], drillIdx = 0, drillRev = false, drillId = null, drillSec = 3;
+    let studioLessonId = 'sandaka-76', studioDur = 60, studioLeft = 60, studioRec = false, studioId = null;
+    let mediaRec = null, recChunks = [], recUrl = null, studioHits = {};
+    let shadowLessonId = 'sandaka-76', shadowSub = 'tts', shadowSpd = 0.85, shadowPause = 5;
+    let shadowOn = false, shadowCont = false, shadowIdx = 0, shadowPauseId = null;
+    let shadowMp3Url = null, shadowMp3Loop = false, shadowMp3Speed = 1.0;
+
+    // Vault & Reading state
+    let vaultSub = 'lessons', vaultCat = 'all', openLessons = { 'sandaka-76': true }, lessonInnerTab = {}, maskedMuc3 = {};
+    let readTtsLesson = null, readTtsIdx = -1, readTtsSpeed = 1.0, readMp3Urls = {};
+    let activeFrameId = 1, activeConnectorIdx = 0;
+
+    // Explore state
+    let exploreSub = 'review', activeWeekId = 'week-1', channelCat = 'Tất cả';
+    let evTimerSec = 30, evTimerId = null, evTimerOn = false;
+    let pendingConfirm = null, pendingRestoreData = null;
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.lessons) && parsed.lessons.length) {
+            const def = createDefaultState();
+            const merged = Object.assign(def, parsed);
+            if (!Array.isArray(merged.foundationSessions) || !merged.foundationSessions.length) merged.foundationSessions = def.foundationSessions;
+            if (!Array.isArray(merged.weeklyMenus) || !merged.weeklyMenus.length) merged.weeklyMenus = def.weeklyMenus;
+            saveState(merged);
+            return merged;
+          }
+        }
+      } catch (e) {}
+      const def = createDefaultState();
+      saveState(def);
+      return def;
+    }
+
+    function saveState(s = state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
+    }
+
+    function touchStreak() {
+      const today = getDateStr(0), yest = getDateStr(-1);
+      if (!state.streak) state.streak = { count: 1, lastDate: today };
+      else if (state.streak.lastDate !== today) {
+        state.streak.count = state.streak.lastDate === yest ? state.streak.count + 1 : 1;
+        state.streak.lastDate = today;
+      }
+      saveState();
+      renderHeader();
+    }
+
+    function getAllSeeds() {
+      const out = [];
+      (state.lessons || []).forEach(l => {
+        (l.chunks || []).forEach((c, i) => {
+          if (!c.srs) c.srs = { stage: 0, nextDate: getDateStr(0), lapses: 0 };
+          out.push({ key: `${l.id}::c::${i}`, lessonId: l.id, category: l.category, isUp: false, ref: c });
+        });
+        (l.upgraded_chunks || []).forEach((c, i) => {
+          if (!c.srs) c.srs = { stage: 0, nextDate: getDateStr(0), lapses: 0 };
+          out.push({ key: `${l.id}::u::${i}`, lessonId: l.id, category: l.category, isUp: true, ref: c });
+        });
+      });
+      (state.pushedFoundationSeeds || []).forEach((c, i) => {
+        if (!c.srs) c.srs = { stage: 0, nextDate: getDateStr(0), lapses: 0 };
+        out.push({ key: `found::${i}`, lessonId: 'foundation', category: '01 - Đời sống & Bản thân', isUp: false, ref: c });
+      });
+      return out;
+    }
+
+    /* --- IndexedDB --- */
+    function openAudioDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: 'audioKey' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function saveAudioToDB(audioKey, blob, filename) {
+      const db = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put({ audioKey, blob, filename, updatedAt: Date.now() });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    async function getAudioFromDB(audioKey) {
+      const db = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(audioKey);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function deleteAudioFromDB(audioKey) {
+      const db = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(audioKey);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    /* =========================================================================
+       4. WEB SPEECH ENGINE & MODALS
+       ========================================================================= */
+    let availableVoices = [], activeSpeakBtn = null;
+
+    function refreshVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      availableVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      availableVoices.sort((a, b) => (b.lang === 'en-US' ? 1 : 0) - (a.lang === 'en-US' ? 1 : 0));
+      populateVoiceDropdown();
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+      refreshVoices();
+    }
+
+    function populateVoiceDropdown() {
+      const sel = byId('audio-voice-select'), cnt = byId('diag-voice-count');
+      if (cnt) cnt.textContent = availableVoices.length + ' giọng';
+      if (!sel) return;
+      if (!availableVoices.length) {
+        sel.innerHTML = '<option value="">Không tìm thấy giọng tiếng Anh trên trình duyệt này</option>';
+        return;
+      }
+      sel.innerHTML = availableVoices.map(v => `<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+      if (state.audioPrefs?.voiceURI && availableVoices.some(v => v.voiceURI === state.audioPrefs.voiceURI)) {
+        sel.value = state.audioPrefs.voiceURI;
+      } else {
+        const best = availableVoices.find(v => v.lang === 'en-US') || availableVoices[0];
+        if (best) sel.value = best.voiceURI;
+      }
+    }
+
+    function clearActiveSpeakBtn() {
+      if (activeSpeakBtn) { activeSpeakBtn.classList.remove('speaking'); activeSpeakBtn = null; }
+    }
+
+    function speakText(text, rate = null, btnEl = null, onDone = null, onErr = null) {
+      clearActiveSpeakBtn();
+      if (!('speechSynthesis' in window)) {
+        toast('Trình duyệt không hỗ trợ Web Speech API.');
+        if (onErr) onErr('Không hỗ trợ Web Speech API');
+        if (onDone) onDone();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        if (!availableVoices.length) refreshVoices();
+        const u = new SpeechSynthesisUtterance(cleanSpeech(text));
+        u.lang = 'en-US';
+        u.rate = rate !== null ? rate : (state.audioPrefs?.speed || 1.0);
+        const chosen = availableVoices.find(v => v.voiceURI === state.audioPrefs?.voiceURI)
+          || availableVoices.find(v => v.lang === 'en-US') || availableVoices[0];
+        if (chosen) u.voice = chosen;
+        if (btnEl) { activeSpeakBtn = btnEl; btnEl.classList.add('speaking'); }
+        u.onend = () => { clearActiveSpeakBtn(); if (onDone) onDone(); };
+        u.onerror = (e) => { clearActiveSpeakBtn(); if (onErr) onErr(e.error || 'bị chặn'); if (onDone) onDone(); };
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        clearActiveSpeakBtn();
+        if (onErr) onErr(e.message);
+        if (onDone) onDone();
+      }
+    }
+
+    function openAudioModal() {
+      refreshVoices();
+      toggleClass('diag-iframe-warn', 'hidden', !isInIframe());
+      const st = byId('diag-api-status');
+      if (st) st.textContent = ('speechSynthesis' in window) ? 'Có hỗ trợ ✓' : 'Không hỗ trợ ✕';
+      setDefaultSpeedUI(state.audioPrefs?.speed || 1.0);
+      toggleClass('diag-test-feedback', 'hidden', true);
+      toggleClass('audio-modal', 'hidden', false);
+    }
+    function closeAudioModal() { toggleClass('audio-modal', 'hidden', true); }
+    function openBackupModal() { toggleClass('backup-modal', 'hidden', false); }
+    function closeBackupModal() { toggleClass('backup-modal', 'hidden', true); }
+
+    function saveAudioPrefs() {
+      if (!state.audioPrefs) state.audioPrefs = { voiceURI: '', speed: 1.0 };
+      const sel = byId('audio-voice-select');
+      if (sel) state.audioPrefs.voiceURI = sel.value;
+      saveState();
+    }
+    function setDefaultSpeed(spd) {
+      if (!state.audioPrefs) state.audioPrefs = { voiceURI: '', speed: 1.0 };
+      state.audioPrefs.speed = spd;
+      saveState();
+      setDefaultSpeedUI(spd);
+    }
+    function setDefaultSpeedUI(spd) {
+      const b1 = byId('pref-spd-100'), b2 = byId('pref-spd-085');
+      if (b1) b1.className = spd === 1.0 ? 'btn sm primary' : 'btn sm';
+      if (b2) b2.className = spd === 0.85 ? 'btn sm primary' : 'btn sm';
+    }
+    function testAmericanVoice() {
+      const fb = byId('diag-test-feedback'), btn = byId('btn-test-voice');
+      if (fb) {
+        fb.classList.remove('hidden');
+        fb.innerHTML = !availableVoices.length
+          ? '⚠️ Tìm thấy <strong>0 giọng tiếng Anh</strong>. Hãy đưa lên Netlify Drop / GitHub Pages và mở bằng Chrome.'
+          : '🔊 Đang phát: <em>"Test it out, and you\'ll see real results right away."</em>';
+      }
+      if (btn) btn.textContent = '🔊 Đang phát...';
+      speakText("Test it out, and you'll see real results right away.", state.audioPrefs?.speed || 1.0, null,
+        () => { if (btn) btn.textContent = '🔊 Nghe thử giọng Mỹ'; },
+        (err) => { if (fb) fb.innerHTML = '⚠️ Lỗi phát tiếng: ' + esc(err); }
+      );
+    }
+
+    function exportFullBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SpeakingReflexLab_Backup_${getDateStr(0)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast('Đã xuất file sao lưu JSON!');
+    }
+    function promptRestoreBackup(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || !Array.isArray(data.lessons)) throw new Error('Sai định dạng');
+          pendingRestoreData = data;
+          closeBackupModal();
+          openConfirmModal('restore');
+        } catch (err) { toast('File sao lưu không hợp lệ!'); }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    }
+    function openConfirmModal(action) {
+      pendingConfirm = action;
+      const t = byId('confirm-title'), d = byId('confirm-desc');
+      if (action === 'reset') {
+        if (t) t.textContent = 'Đặt lại dữ liệu mẫu?';
+        if (d) d.textContent = 'Toàn bộ tiến độ SRS và bài học thêm mới sẽ trở về 5 bài mẫu ban đầu.';
+      } else if (action === 'restore') {
+        if (t) t.textContent = 'Khôi phục bản sao lưu?';
+        if (d) d.textContent = 'Dữ liệu hiện tại sẽ được thay thế bằng file sao lưu bạn vừa chọn.';
+      }
+      toggleClass('confirm-modal', 'hidden', false);
+    }
+    function closeConfirmModal() { toggleClass('confirm-modal', 'hidden', true); pendingConfirm = null; }
+    function executeConfirmAction() {
+      if (pendingConfirm === 'reset') {
+        state = createDefaultState();
+        saveState();
+        toast('Đã đặt lại dữ liệu sạch ban đầu!');
+      } else if (pendingConfirm === 'restore' && pendingRestoreData) {
+        state = Object.assign(createDefaultState(), pendingRestoreData);
+        saveState();
+        pendingRestoreData = null;
+        toast('Đã khôi phục sao lưu thành công!');
+      }
+      closeConfirmModal();
+      switchTab(currentTab);
+    }
+
+    /* =========================================================================
+       5. NAVIGATION & TAB 1 (HÔM NAY)
+       ========================================================================= */
+    function renderHeader() {
+      const st = byId('header-streak'), dueEl = byId('header-due');
+      if (st) st.textContent = state.streak?.count || 1;
+      const due = getAllSeeds().filter(s => isDue(s.ref.srs.nextDate)).length;
+      if (dueEl) dueEl.textContent = due > 0 ? `${due} hạn` : 'Xong ✓';
+    }
+
+    function switchTab(tab) {
+      if (currentTab === 'practice' && tab !== 'practice') { clearInterval(drillId); stopTTSShadow(true); }
+      if (currentTab === 'vault' && tab !== 'vault') stopReadingTTS(true);
+      if (currentTab === 'foundation' && tab !== 'foundation' && foundRec) stopFoundRec();
+      currentTab = tab;
+      ['today', 'foundation', 'practice', 'vault', 'explore'].forEach(t => {
+        toggleClass(`tab-${t}`, 'hidden', t !== tab);
+        toggleClass(`dnav-${t}`, 'active', t === tab);
+        toggleClass(`mnav-${t}`, 'active', t === tab);
+      });
+      if (tab === 'today') renderToday();
+      if (tab === 'foundation') renderFoundation();
+      if (tab === 'practice') renderPractice();
+      if (tab === 'vault') renderVault();
+      if (tab === 'explore') renderExplore();
+    }
+
+    function renderToday() {
+      renderHeader();
+      renderWeek1Guide();
+      renderWarmupChunks();
+      renderWeekly();
+      renderTodaySeeds();
+    }
+
+    function renderWeek1Guide() {
+      const box = byId('week1-guide-card');
+      if (!box) return;
+      if (state.hideWeek1Guide) {
+        box.innerHTML = `<div class="row-between"><span class="small" style="font-weight:700; color:var(--primary);">📋 Bảng nhắc việc Tuần 1 đang ẩn</span><button class="btn sm soft-primary" onclick="toggleHideWeek1Guide()">Mở lại</button></div>`;
+        return;
+      }
+      const done = WEEK1_CHECKLIST.filter(i => state.week1Checks?.[i.id]).length;
+      box.innerHTML = `
+        <div class="row-between">
+          <div>
+            <span class="eyebrow">🚀 Bảng nhắc việc Tuần 1 (Làm quen nhẹ nhàng)</span>
+            <h3 class="h3" style="margin-top:2px;">Tiến độ Tuần 1: ${done}/${WEEK1_CHECKLIST.length}</h3>
+          </div>
+          <button class="btn sm" onclick="toggleHideWeek1Guide()">Ẩn bảng này khi đã quen</button>
+        </div>
+        <div class="stack-sm" style="gap:6px;">
+          ${WEEK1_CHECKLIST.map(i => {
+            const c = !!state.week1Checks?.[i.id];
+            return `<label class="subcard row" style="cursor:pointer; background:#fff; padding:8px 11px; ${c ? 'opacity:.65; text-decoration:line-through;' : ''}">
+              <input type="checkbox" ${c ? 'checked' : ''} onchange="toggleWeek1Check('${i.id}')" />
+              <span style="font-size:12.5px; flex:1;">${esc(i.text)}</span>
+            </label>`;
+          }).join('')}
+        </div>`;
+    }
+    function toggleWeek1Check(id) {
+      if (!state.week1Checks) state.week1Checks = {};
+      state.week1Checks[id] = !state.week1Checks[id];
+      saveState();
+      renderWeek1Guide();
+    }
+    function toggleHideWeek1Guide() { state.hideWeek1Guide = !state.hideWeek1Guide; saveState(); renderWeek1Guide(); }
+
+    function renderWarmupChunks() {
+      const grid = byId('warmup-chunks-grid');
+      if (!grid) return;
+      const priority = state.lessons[0]?.recap?.top_3_takeaways?.priority_chunks_next_session || ['fall‿for', 'like I used‿to', 'right‿away'];
+      const all = getAllSeeds();
+      grid.innerHTML = priority.slice(0, 3).map(p => {
+        const f = all.find(s => cleanSpeech(s.ref.phrase).toLowerCase() === cleanSpeech(p).toLowerCase());
+        return `<div class="subcard stack-sm" style="gap:4px;">
+          <div class="row-between">
+            <strong style="font-size:14px; color:var(--primary);">${esc(p)}</strong>
+            <button class="spk-btn" data-speak="${esc(p)}" title="Nghe cụm từ">🔊</button>
+          </div>
+          ${f?.ref?.ipa ? `<div class="ipa">${esc(f.ref.ipa)}</div>` : ''}
+          ${f?.ref?.stress ? `<div class="small">${esc(f.ref.stress)}</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    function toggleWarmup() {
+      const btn = byId('warmup-btn'), timeEl = byId('warmup-time');
+      if (warmupOn) { clearInterval(warmupId); warmupOn = false; if (btn) btn.textContent = 'Tiếp tục'; return; }
+      if (warmupSec <= 0) warmupSec = 60;
+      warmupOn = true; if (btn) btn.textContent = 'Tạm dừng';
+      warmupId = setInterval(() => {
+        warmupSec--;
+        if (timeEl) timeEl.textContent = warmupSec + 's';
+        if (warmupSec <= 0) {
+          clearInterval(warmupId); warmupOn = false;
+          if (btn) btn.textContent = 'Xong ✓';
+          touchStreak();
+          toast('Hoàn thành 60s Khởi động!');
+        }
+      }, 1000);
+    }
+    function resetWarmup() {
+      clearInterval(warmupId); warmupOn = false; warmupSec = 60;
+      if (byId('warmup-time')) byId('warmup-time').textContent = '60s';
+      if (byId('warmup-btn')) byId('warmup-btn').textContent = 'Bắt đầu';
+    }
+
+    function renderWeekly() {
+      const days = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+      const labels = { found: 'Vá nền', deep: 'Bài sâu', recycle: 'Ôn trộn', none: 'Nghỉ' };
+      const w = state.weekly || ['found','deep','recycle','found','deep','recycle','none'];
+      if (byId('focus-display')) byId('focus-display').textContent = state.focusTopic || '';
+      const grid = byId('weekly-grid');
+      if (grid) {
+        grid.innerHTML = days.map((d, i) => {
+          const t = w[i] || 'none';
+          return `<button class="day-pill ${t !== 'none' ? t : ''}" onclick="toggleDayType(${i})"><span>${d}</span><span class="sub">${labels[t] || 'Nghỉ'}</span></button>`;
+        }).join('');
+      }
+    }
+    function toggleDayType(i) {
+      const order = ['found', 'deep', 'recycle', 'none'];
+      const cur = state.weekly[i] || 'none';
+      state.weekly[i] = order[(order.indexOf(cur) + 1) % order.length];
+      saveState();
+      renderWeekly();
+    }
+    function toggleEditFocus() {
+      const disp = byId('focus-display'), inp = byId('focus-input'), btn = byId('focus-edit-btn');
+      if (!disp || !inp || !btn) return;
+      if (!inp.classList.contains('hidden')) {
+        state.focusTopic = inp.value.trim() || state.focusTopic;
+        saveState();
+        inp.classList.add('hidden'); disp.classList.remove('hidden'); disp.textContent = state.focusTopic; btn.textContent = 'Sửa';
+      } else {
+        inp.value = state.focusTopic || '';
+        disp.classList.add('hidden'); inp.classList.remove('hidden'); inp.focus(); btn.textContent = 'Lưu';
+      }
+    }
+
+    function copyGeminiLivePrompt() {
+      const all = getAllSeeds();
+      const stubborn = all.filter(s => (s.ref.srs.lapses || 0) > 0).slice(0, 3);
+      const due = all.filter(s => isDue(s.ref.srs.nextDate)).slice(0, 5);
+      const pick = [...new Set([...stubborn, ...due])].slice(0, 5).map(s => cleanSpeech(s.ref.phrase)).join(', ');
+      const prompt = `Let's do a 5-minute casual voice chat in American English (no long explanations). Ask me short, unexpected everyday questions one by one and nudge me to naturally use these chunks: ${pick}. Keep your replies short (1-2 sentences) so I speak 70% of the time.`;
+      copyText(prompt, 'Đã copy lệnh thoại 5p cho Gemini Live!');
+    }
+
+    function renderExampleGrid(ex) {
+      if (!ex) return '';
+      const rows = [['🌱 Đời sống', ex.life], ['🪷 Phật Pháp', ex.dhamma], ['📈 Trading', ex.trading]].filter(r => r[1]);
+      if (!rows.length) return '';
+      return `<div class="stack-sm" style="gap:6px; margin-top:6px;">
+        ${rows.map(([lbl, txt]) => `<div class="subcard ex-row" style="padding:7px 10px;">
+          <button class="spk-btn" data-speak="${esc(txt)}" title="Nghe ví dụ">🔊</button>
+          <div style="flex:1; font-size:13px;">
+            <span class="small" style="font-weight:700;">${lbl}:</span>
+            <span class="${maskEnglish ? 'blur-mask' : ''}" onclick="this.classList.toggle('revealed')"> ${esc(txt)}</span>
+          </div>
+        </div>`).join('')}
+      </div>`;
+    }
+
+    function renderTodaySeeds() {
+      const all = getAllSeeds();
+      const due = all.filter(s => isDue(s.ref.srs.nextDate));
+      const head = byId('today-due-heading');
+      if (head) head.textContent = due.length ? `${due.length} hạt giống đến hạn hôm nay` : 'Đã quét sạch hạt giống hôm nay ✓';
+
+      const filters = [
+        { id: 'due', label: `Đến hạn (${due.length})` },
+        { id: 'all', label: `Tất cả (${all.length})` },
+        { id: 'stubborn', label: `Hạt cứng đầu (${all.filter(s => (s.ref.srs.lapses || 0) > 0).length})` }
+      ];
+      if (byId('today-filters')) {
+        byId('today-filters').innerHTML = filters.map(f => `<button class="filter-pill ${todayFilter === f.id ? 'active' : ''}" onclick="setTodayFilter('${f.id}')">${f.label}</button>`).join('');
+      }
+      if (byId('btn-mask-en')) byId('btn-mask-en').textContent = maskEnglish ? '👁️ Hiện tiếng Anh' : '🙈 Che tiếng Anh';
+
+      let list = todayFilter === 'all' ? all : (todayFilter === 'stubborn' ? all.filter(s => (s.ref.srs.lapses || 0) > 0) : due);
+      const cont = byId('today-seeds-container');
+      if (!cont) return;
+      if (!list.length) {
+        cont.innerHTML = `<div class="card" style="text-align:center; padding:24px;"><div style="font-size:26px;">🎉</div><h3 class="h3" style="margin-top:4px;">Không còn hạt giống nào trong mục này!</h3></div>`;
+        return;
+      }
+
+      cont.innerHTML = list.map(item => {
+        const c = item.ref;
+        const stgIdx = Math.min(c.srs.stage || 0, SRS_LABELS.length - 1);
+        return `<div class="card stack-sm">
+          <div class="row-start">
+            <div style="flex:1; min-width:190px;">
+              <div class="row" style="gap:5px; margin-bottom:4px;">
+                <span class="badge ${stgIdx === 0 ? 'amber' : 'primary'}">${SRS_LABELS[stgIdx]}</span>
+                ${item.isUp ? '<span class="badge amber">Nâng cấp Mỹ</span>' : ''}
+                ${item.lessonId === 'foundation' ? '<span class="badge primary">Vá nền</span>' : ''}
+                ${(c.srs.lapses || 0) > 0 ? `<span class="badge danger">Vấp ${c.srs.lapses} lần</span>` : ''}
+              </div>
+              <div class="${maskEnglish ? 'blur-mask' : ''}" onclick="this.classList.toggle('revealed')">
+                <div style="font-size:17px; font-weight:800;">${esc(c.phrase)}</div>
+                <div class="row" style="gap:6px; margin-top:2px;">
+                  ${c.ipa ? `<span class="ipa">${esc(c.ipa)}</span>` : ''}
+                  ${c.stress ? `<span class="small">· ${esc(c.stress)}</span>` : ''}
+                </div>
+              </div>
+              <p class="muted" style="margin-top:4px;">💡 ${esc(c.trigger)}</p>
+            </div>
+            <div class="row" style="gap:5px;">
+              <button class="btn sm soft-primary" data-speak="${esc(c.phrase)}" data-rate="1.0">🔊 1.0x</button>
+              <button class="btn sm" data-speak="${esc(c.phrase)}" data-rate="0.85">🐢 0.85x</button>
+              <a class="btn sm soft-amber" href="${youglishLink(c.phrase)}" target="_blank" rel="noopener noreferrer">🎬 YouGlish ↗</a>
+            </div>
+          </div>
+          <details>
+            <summary><span class="small" style="color:var(--primary);">Xem ví dụ 1 Hạt – 3 Đất</span><span class="small">▾</span></summary>
+            ${renderExampleGrid(c.examples)}
+          </details>
+          <div class="grid-3" style="padding-top:8px; border-top:1px solid var(--border);">
+            <button class="btn sm soft-danger" onclick="rateSeed('${esc(item.key)}', 'forgot')">🔴 Quên (1d)</button>
+            <button class="btn sm soft-amber" onclick="rateSeed('${esc(item.key)}', 'hard')">🟡 Khựng (3d)</button>
+            <button class="btn sm soft-primary" onclick="rateSeed('${esc(item.key)}', 'easy')">🟢 Bật ngay</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    function setTodayFilter(f) { todayFilter = f; renderTodaySeeds(); }
+    function toggleMaskEnglish() { maskEnglish = !maskEnglish; renderTodaySeeds(); }
+
+    function rateSeed(key, rating) {
+      const item = getAllSeeds().find(s => s.key === key);
+      if (!item) return;
+      const srs = item.ref.srs;
+      if (rating === 'forgot') {
+        srs.stage = 0; srs.nextDate = getDateStr(1); srs.lapses = (srs.lapses || 0) + 1;
+      } else if (rating === 'hard') {
+        srs.stage = Math.max(1, srs.stage || 0); srs.nextDate = getDateStr(3); srs.lapses = (srs.lapses || 0) + 1;
+      } else {
+        srs.stage = Math.min((srs.stage || 0) + 1, SRS_INTERVALS.length - 1);
+        srs.nextDate = getDateStr(SRS_INTERVALS[srs.stage]);
+      }
+      saveState();
+      touchStreak();
+      renderTodaySeeds();
+      toast(rating === 'easy' ? '🟢 Bật ngay! Đã nâng mốc SRS.' : (rating === 'hard' ? '🟡 Hẹn ôn lại sau 3 ngày.' : '🔴 Ghim ôn lại ngày mai.'));
+    }
+    function startDueFlashcards() { switchTab('practice'); switchPracticeSub('drill'); }
+
+    /* =========================================================================
+       6. TAB 2: VÁ NỀN 15P (8 SESSIONS)
+       ========================================================================= */
+    function renderFoundation() {
+      const sessions = state.foundationSessions || [];
+      const doneCnt = sessions.filter(s => state.foundationCompleted?.[s.id]).length;
+      if (byId('found-progress-badge')) byId('found-progress-badge').textContent = `${doneCnt}/${sessions.length} buổi hoàn thành`;
+      if (byId('found-progress-bar')) byId('found-progress-bar').style.width = (sessions.length ? Math.round((doneCnt / sessions.length) * 100) : 0) + '%';
+
+      if (byId('found-week-filters')) {
+        byId('found-week-filters').innerHTML = ['all', 1, 2, 3, 4].map(w => `<button class="filter-pill ${foundWeekFilter === w ? 'active' : ''}" onclick="setFoundWeekFilter(${w === 'all' ? "'all'" : w})">${w === 'all' ? 'Tất cả 4 tuần' : 'Tuần ' + w}</button>`).join('');
+      }
+      const filtered = sessions.filter(s => foundWeekFilter === 'all' || s.week === foundWeekFilter);
+      if (!filtered.some(s => s.id === activeFoundId) && filtered.length) activeFoundId = filtered[0].id;
+
+      if (byId('found-session-list')) {
+        byId('found-session-list').innerHTML = filtered.map(s => {
+          const done = !!state.foundationCompleted?.[s.id];
+          return `<button class="filter-pill ${s.id === activeFoundId ? 'active' : ''}" style="${done && s.id !== activeFoundId ? 'background:var(--primary-soft); color:var(--primary); border-color:var(--primary-border);' : ''}" onclick="selectFoundSession('${s.id}')">${done ? '✓ ' : ''}${esc(s.shortLabel)}</button>`;
+        }).join('');
+      }
+      renderFoundStage();
+    }
+    function setFoundWeekFilter(w) { foundWeekFilter = w; renderFoundation(); }
+    function selectFoundSession(id) { if (foundRec) stopFoundRec(); activeFoundId = id; foundMaskText = false; foundTense = 'present'; renderFoundation(); }
+
+    function renderFoundStage() {
+      const stage = byId('found-session-stage');
+      if (!stage) return;
+      const s = (state.foundationSessions || []).find(x => x.id === activeFoundId);
+      if (!s) return;
+      const isDone = !!state.foundationCompleted?.[s.id];
+      const savedPage = state.foundationPdfPages?.[s.id] || '';
+      const pushedSet = new Set((state.pushedFoundationSeeds || []).map(x => cleanSpeech(x.phrase).toLowerCase()));
+
+      let stage2Html = '';
+      if (s.type === 'process') {
+        stage2Html = `<div class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <span class="eyebrow">Chặng 2 (6p) · Phản xạ tương tác</span>
+              <h3 class="h3">Che chữ → Kể 2 vòng (Hiện tại → Quá khứ)</h3>
+            </div>
+            <div class="row">
+              <button class="btn sm ${foundTense === 'present' ? 'primary' : ''}" onclick="setFoundTense('present')">Hiện tại (Every morning...)</button>
+              <button class="btn sm ${foundTense === 'past' ? 'primary' : ''}" onclick="setFoundTense('past')">Quá khứ (Yesterday...)</button>
+              <button class="btn sm soft-amber" onclick="toggleFoundMask()">${foundMaskText ? '👁️ Hiện chữ' : '🙈 Che chữ'}</button>
+            </div>
+          </div>
+          <div class="grid-4">
+            ${(s.steps || []).map((st, idx) => `<div class="step-card">
+              <div class="step-ico">${st.ico}</div>
+              <span class="small" style="font-weight:700;">Bước ${idx + 1}</span>
+              <div class="${foundMaskText ? 'blur-mask' : ''}" style="font-size:12.5px; font-weight:700;" onclick="this.classList.toggle('revealed')">${esc(st.text)}</div>
+            </div>`).join('')}
+          </div>
+        </div>`;
+      } else {
+        stage2Html = `<div class="card stack-sm">
+          <span class="eyebrow">Chặng 2 (6p) · Ép khung vào 5 tình huống thật</span>
+          <h3 class="h3">Khung mẫu: <span style="color:var(--primary);">${esc(s.formula || '')}</span></h3>
+          <div class="stack-sm">
+            ${(s.situations || []).map((sit, idx) => {
+              const k = `${s.id}-${idx}`, open = !!foundModelOpen[k], done = !!foundSitDone[k];
+              return `<div class="subcard stack-sm" style="gap:6px; ${done ? 'border-color:var(--primary); background:var(--primary-soft);' : ''}">
+                <div class="row-between">
+                  <span style="font-size:13px; font-weight:600; flex:1;">${idx + 1}. ${esc(sit.cue)}</span>
+                  <div class="row" style="gap:4px;">
+                    <button class="btn sm" onclick="toggleFoundModelOpen('${k}')">${open ? 'Ẩn mẫu' : '👁️ Xem mẫu'}</button>
+                    <button class="btn sm ${done ? 'primary' : 'soft-primary'}" onclick="toggleFoundSitDone('${k}')">${done ? '✓ Đã nói' : 'Xong'}</button>
+                  </div>
+                </div>
+                ${open ? `<div class="ex-row" style="padding-top:4px; border-top:1px dashed var(--border);">
+                  <button class="spk-btn" data-speak="${esc(sit.model)}">🔊</button>
+                  <span style="font-size:13px; font-weight:700; color:var(--primary);">${esc(sit.model)}</span>
+                </div>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }
+
+      stage.innerHTML = `
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <span class="eyebrow">Tuần ${s.week} · ${esc(s.day)}</span>
+              <h2 class="h2" style="margin-top:2px;">${esc(s.title)}</h2>
+              <p class="small" style="margin-top:2px;">📚 ${esc(s.unitInfo || '')}</p>
+            </div>
+            <button class="btn sm ${isDone ? 'primary' : 'soft-primary'}" onclick="toggleFoundComplete('${s.id}')">${isDone ? '✅ Đã hoàn thành buổi này' : '✅ Đánh dấu hoàn thành buổi này'}</button>
+          </div>
+          <div class="row" style="padding-top:6px; border-top:1px solid var(--border);">
+            <a class="btn sm soft-primary" href="${DRIVE_BOOKS_URL}" target="_blank" rel="noopener noreferrer">📄 Mở sách gốc (Drive) ↗</a>
+            <a class="btn sm soft-amber" href="https://www.dkefe.com/" target="_blank" rel="noopener noreferrer">🎧 Audio mẫu (dkefe.com) ↗</a>
+            <div class="pdf-page-wrap">
+              <span>📍 Trang PDF:</span>
+              <input class="pdf-page-input" value="${esc(savedPage)}" placeholder="VD: 16" onchange="saveFoundPdfPage('${s.id}', this.value)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card stack-sm">
+          <span class="eyebrow">Chặng 1 (4p) · Nghe & Lọc cụm vào SRS</span>
+          <div class="stack-sm">
+            ${(s.chunks || []).map((c, idx) => {
+              const pushed = pushedSet.has(cleanSpeech(c.phrase).toLowerCase());
+              return `<div class="subcard stack-sm" style="gap:6px;">
+                <div class="row-between">
+                  <div>
+                    <strong style="font-size:15px; color:var(--primary);">${esc(c.phrase)}</strong>
+                    <span class="ipa" style="margin-left:6px;">${esc(c.ipa || '')}</span>
+                    <div class="small">${esc(c.stress || '')} · 💡 ${esc(c.trigger)}</div>
+                  </div>
+                  <div class="row" style="gap:4px;">
+                    <button class="spk-btn" data-speak="${esc(c.phrase)}" title="Nghe cụm từ">🔊</button>
+                    <button class="btn sm ${pushed ? '' : 'soft-primary'}" ${pushed ? 'disabled' : ''} onclick="pushFoundSeedToSRS('${s.id}', ${idx})">${pushed ? '✓ Đã trong SRS' : '+ Đẩy vào SRS'}</button>
+                  </div>
+                </div>
+                <div class="ex-row"><button class="spk-btn" data-speak="${esc(c.present)}">🔊</button><span class="small" style="color:var(--text);"><strong>Hiện tại:</strong> ${esc(c.present)}</span></div>
+                <div class="ex-row"><button class="spk-btn" data-speak="${esc(c.past)}">🔊</button><span class="small" style="color:var(--text);"><strong>Quá khứ/Ngoại lệ:</strong> ${esc(c.past)}</span></div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        ${stage2Html}
+
+        <div class="card stack-sm" style="text-align:center;">
+          <span class="eyebrow">Chặng 3 (5p) · Nói 60s & Chốt buổi</span>
+          <p class="muted">${esc(s.speakPrompt)}</p>
+          <div id="found-timer-val" style="font-size:34px; font-weight:800; color:var(--primary);">${foundLeft}s</div>
+          <div class="row" style="justify-content:center;">
+            <button class="btn primary" onclick="toggleFoundRec()">${foundRec ? '⏹ Dừng thu âm' : '🎙️ Nói & Thu âm 60s'}</button>
+            <button class="btn soft-primary" onclick="toggleFoundComplete('${s.id}')">${isDone ? '✅ Đã hoàn thành' : '✅ Đánh dấu hoàn thành'}</button>
+          </div>
+          ${foundRecUrl ? `<div class="subcard" style="margin-top:8px;"><audio controls src="${foundRecUrl}" style="width:100%; height:38px;"></audio></div>` : ''}
+        </div>`;
+    }
+
+    function saveFoundPdfPage(id, val) {
+      if (!state.foundationPdfPages) state.foundationPdfPages = {};
+      state.foundationPdfPages[id] = val.trim();
+      saveState();
+      toast('Đã lưu số trang PDF!');
+    }
+    function pushFoundSeedToSRS(sessionId, idx) {
+      const s = (state.foundationSessions || []).find(x => x.id === sessionId);
+      if (!s || !s.chunks[idx]) return;
+      const c = s.chunks[idx];
+      if (!state.pushedFoundationSeeds) state.pushedFoundationSeeds = [];
+      if (state.pushedFoundationSeeds.some(x => cleanSpeech(x.phrase).toLowerCase() === cleanSpeech(c.phrase).toLowerCase())) return;
+      state.pushedFoundationSeeds.push({
+        phrase: c.phrase, ipa: c.ipa || '', stress: c.stress || '', trigger: c.trigger,
+        examples: { life: c.present, dhamma: '', trading: c.past },
+        srs: { stage: 0, nextDate: getDateStr(0), lapses: 0 }
+      });
+      saveState(); renderHeader(); renderFoundStage();
+      toast(`Đã đẩy "${c.phrase}" sang Tab Hôm nay!`);
+    }
+    function toggleFoundMask() { foundMaskText = !foundMaskText; renderFoundStage(); }
+    function setFoundTense(t) { foundTense = t; renderFoundStage(); }
+    function toggleFoundSitDone(k) { foundSitDone[k] = !foundSitDone[k]; renderFoundStage(); }
+    function toggleFoundModelOpen(k) { foundModelOpen[k] = !foundModelOpen[k]; renderFoundStage(); }
+    function toggleFoundComplete(id) {
+      if (!state.foundationCompleted) state.foundationCompleted = {};
+      state.foundationCompleted[id] = !state.foundationCompleted[id];
+      saveState(); if (state.foundationCompleted[id]) touchStreak();
+      renderFoundation();
+      toast(state.foundationCompleted[id] ? '🎉 Đã hoàn thành buổi Vá nền!' : 'Đã bỏ đánh dấu.');
+    }
+    async function toggleFoundRec() {
+      if (foundRec) { stopFoundRec(); return; }
+      foundLeft = 60; foundRec = true; foundRecChunks = [];
+      try {
+        if (navigator.mediaDevices?.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          foundMediaRec = new MediaRecorder(stream);
+          foundMediaRec.ondataavailable = e => { if (e.data.size) foundRecChunks.push(e.data); };
+          foundMediaRec.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            if (foundRecChunks.length) {
+              if (foundRecUrl) URL.revokeObjectURL(foundRecUrl);
+              foundRecUrl = URL.createObjectURL(new Blob(foundRecChunks, { type: 'audio/webm' }));
+              renderFoundStage();
+            }
+          };
+          foundMediaRec.start();
+        }
+      } catch (e) { toast('Micro bị chặn — chạy đồng hồ 60s.'); }
+      renderFoundStage();
+      foundTimerId = setInterval(() => {
+        foundLeft--;
+        if (byId('found-timer-val')) byId('found-timer-val').textContent = foundLeft + 's';
+        if (foundLeft <= 0) stopFoundRec();
+      }, 1000);
+    }
+    function stopFoundRec() {
+      clearInterval(foundTimerId); foundRec = false;
+      if (foundMediaRec && foundMediaRec.state !== 'inactive') { try { foundMediaRec.stop(); } catch (e) {} }
+      touchStreak(); renderFoundStage();
+    }
+
+    /* =========================================================================
+       7. TAB 3: PHÒNG TẬP (DRILL 3S, STUDIO 60S, SHADOW MỤC 3)
+       ========================================================================= */
+    function renderPractice() { switchPracticeSub(practiceSub); }
+    function switchPracticeSub(sub) {
+      if (practiceSub !== sub) { clearInterval(drillId); stopTTSShadow(true); }
+      practiceSub = sub;
+      ['drill', 'studio', 'shadow'].forEach(s => {
+        toggleClass(`practice-${s}`, 'hidden', s !== sub);
+        toggleClass(`pnav-${s}`, 'active', s === sub);
+      });
+      if (sub === 'drill') { populateDrillSelect(); if (!drillQueue.length) initDrill(); else renderDrillCard(); }
+      if (sub === 'studio') { populateStudioSelect(); renderStudioCues(); }
+      if (sub === 'shadow') { populateShadowSelect(); renderShadowArea(); }
+    }
+
+    /* --- 7A. Bật Chunk 3s --- */
+    function populateDrillSelect() {
+      const sel = byId('drill-select');
+      if (!sel) return;
+      const cur = sel.value || 'due';
+      sel.innerHTML = `<option value="due">Hạt đến hạn hôm nay</option><option value="all">Tất cả hạt giống</option>` +
+        state.lessons.map(l => `<option value="${esc(l.id)}">${esc(l.subtopic.slice(0, 42))}</option>`).join('');
+      if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+    }
+    function initDrill() {
+      clearInterval(drillId);
+      const val = byId('drill-select')?.value || 'due';
+      const all = getAllSeeds();
+      drillQueue = val === 'due' ? all.filter(s => isDue(s.ref.srs.nextDate)) : (val === 'all' ? [...all] : all.filter(s => s.lessonId === val));
+      drillIdx = 0; drillRev = false;
+      renderDrillCard();
+    }
+    function renderDrillCard() {
+      clearInterval(drillId);
+      const stage = byId('drill-stage'), cnt = byId('drill-count'), prog = byId('drill-prog');
+      if (!stage) return;
+      if (!drillQueue.length || drillIdx >= drillQueue.length) {
+        if (cnt) cnt.textContent = `${drillQueue.length}/${drillQueue.length}`;
+        if (prog) prog.style.width = '100%';
+        stage.innerHTML = `<div class="card" style="text-align:center; padding:26px;">
+          <div style="font-size:30px;">🏆</div>
+          <h3 class="h2" style="margin-top:6px;">Hoàn thành vòng Bật Chunk 3s!</h3>
+          <button class="btn primary" style="margin-top:12px;" onclick="initDrill()">↻ Ôn lại vòng mới</button>
+        </div>`;
+        return;
+      }
+      const item = drillQueue[drillIdx], c = item.ref;
+      if (cnt) cnt.textContent = `${drillIdx + 1}/${drillQueue.length}`;
+      if (prog) prog.style.width = Math.round((drillIdx / drillQueue.length) * 100) + '%';
+
+      if (!drillRev) {
+        drillSec = 3;
+        stage.innerHTML = `<div class="card stack-sm" style="text-align:center; padding:24px 16px;">
+          <span class="eyebrow">Tình huống (Bật tiếng Anh trong 3 giây!)</span>
+          <h2 class="h2" style="font-size:19px; margin:8px 0;">${esc(c.trigger)}</h2>
+          <div id="drill-cd" style="font-size:32px; font-weight:800; color:var(--amber);">${byId('drill-auto3s')?.checked ? '3s' : 'Sẵn sàng'}</div>
+          <button class="btn primary lg" style="margin:6px auto 0; min-width:190px;" onclick="revealDrill()">👁️ Lật đáp án</button>
+        </div>`;
+        if (byId('drill-auto3s')?.checked) {
+          drillId = setInterval(() => {
+            drillSec--;
+            if (byId('drill-cd')) byId('drill-cd').textContent = drillSec > 0 ? drillSec + 's' : 'Hết giờ!';
+            if (drillSec <= 0) clearInterval(drillId);
+          }, 1000);
+        }
+      } else {
+        stage.innerHTML = `<div class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <div style="font-size:20px; font-weight:800; color:var(--primary);">${esc(c.phrase)}</div>
+              <div class="row" style="gap:6px;"><span class="ipa">${esc(c.ipa || '')}</span><span class="small">${esc(c.stress || '')}</span></div>
+            </div>
+            <div class="row" style="gap:5px;">
+              <button class="btn sm soft-primary" data-speak="${esc(c.phrase)}" data-rate="1.0">🔊 1.0x</button>
+              <button class="btn sm" data-speak="${esc(c.phrase)}" data-rate="0.85">🐢 0.85x</button>
+            </div>
+          </div>
+          <p class="muted">💡 ${esc(c.trigger)}</p>
+          ${renderExampleGrid(c.examples)}
+          <div class="grid-3" style="padding-top:8px; border-top:1px solid var(--border);">
+            <button class="btn sm soft-danger" onclick="rateDrill('forgot')">🔴 Quên (1d)</button>
+            <button class="btn sm soft-amber" onclick="rateDrill('hard')">🟡 Khựng (3d)</button>
+            <button class="btn sm soft-primary" onclick="rateDrill('easy')">🟢 Bật ngay</button>
+          </div>
+        </div>`;
+      }
+    }
+    function revealDrill() { clearInterval(drillId); drillRev = true; renderDrillCard(); }
+    function rateDrill(rating) {
+      const item = drillQueue[drillIdx];
+      if (item) rateSeed(item.key, rating);
+      drillIdx++; drillRev = false;
+      renderDrillCard();
+    }
+
+    /* --- 7B. Nói 60s Ẩn Chữ --- */
+    function populateStudioSelect() {
+      const sel = byId('studio-select');
+      if (!sel) return;
+      sel.innerHTML = state.lessons.map(l => `<option value="${esc(l.id)}">${esc(l.subtopic)}</option>`).join('');
+      if (state.lessons.some(l => l.id === studioLessonId)) sel.value = studioLessonId;
+      else if (state.lessons[0]) studioLessonId = state.lessons[0].id;
+    }
+    function onStudioChange() {
+      studioLessonId = byId('studio-select')?.value || studioLessonId;
+      toggleClass('studio-review', 'hidden', true);
+      toggleClass('studio-muc3', 'hidden', true);
+      renderStudioCues();
+    }
+    function setStudioDur(d) {
+      studioDur = d; studioLeft = d;
+      if (byId('studio-timer-val')) byId('studio-timer-val').textContent = d + 's';
+      [30, 60, 90].forEach(x => toggleClass(`sdur-${x}`, 'active', x === d));
+    }
+    function renderStudioCues() {
+      const l = state.lessons.find(x => x.id === studioLessonId) || state.lessons[0];
+      if (!l) return;
+      if (byId('studio-angle')) byId('studio-angle').textContent = l.angle || '';
+      if (byId('studio-blueprint')) {
+        byId('studio-blueprint').innerHTML = (l.blueprint || []).map(k => `<span class="badge primary" style="font-size:13px; padding:4px 11px;">🔑 ${esc(k)}</span>`).join('');
+      }
+      if (byId('studio-questions')) {
+        byId('studio-questions').innerHTML = (l.qa_prompts || []).map(q => `<div class="ex-row">
+          <button class="spk-btn" data-speak="${esc(q)}">🔊</button>
+          <span style="font-size:13px; font-weight:600;">${esc(q)}</span>
+        </div>`).join('');
+      }
+      if (byId('studio-muc3')) {
+        byId('studio-muc3').innerHTML = (l.recap?.refined_ideas || []).map(line => `<div class="ex-row">
+          <button class="spk-btn" data-speak="${esc(line)}">🔊</button><span>${esc(line)}</span>
+        </div>`).join('');
+      }
+      studioHits = {};
+      renderStudioChecklist(l);
+    }
+    function renderStudioChecklist(l) {
+      const seeds = [...(l.chunks || []), ...(l.upgraded_chunks || [])];
+      const box = byId('studio-checklist'), sc = byId('studio-score');
+      const hitCnt = seeds.filter((_, i) => studioHits[i]).length;
+      if (sc) sc.textContent = `${hitCnt}/${seeds.length}`;
+      if (box) {
+        box.innerHTML = seeds.map((s, i) => `<button class="filter-pill ${studioHits[i] ? 'active' : ''}" onclick="toggleStudioHit(${i})">${studioHits[i] ? '✓ ' : ''}${esc(s.phrase)}</button>`).join('');
+      }
+    }
+    function toggleStudioHit(idx) {
+      studioHits[idx] = !studioHits[idx];
+      const l = state.lessons.find(x => x.id === studioLessonId);
+      if (l) renderStudioChecklist(l);
+    }
+    function toggleStudioReveal() { toggleClass('studio-muc3', 'hidden'); }
+
+    async function toggleStudioRec() {
+      const btn = byId('btn-studio-rec');
+      if (studioRec) { stopStudioRec(); return; }
+      studioLeft = studioDur; studioRec = true; recChunks = [];
+      if (byId('studio-timer-val')) byId('studio-timer-val').textContent = studioLeft + 's';
+      if (btn) { btn.textContent = '⏹ Dừng & Chấm điểm'; btn.className = 'btn lg danger'; }
+      try {
+        if (navigator.mediaDevices?.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRec = new MediaRecorder(stream);
+          mediaRec.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+          mediaRec.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            if (recChunks.length) {
+              if (recUrl) URL.revokeObjectURL(recUrl);
+              recUrl = URL.createObjectURL(new Blob(recChunks, { type: 'audio/webm' }));
+              if (byId('studio-player')) byId('studio-player').src = recUrl;
+              if (byId('studio-dl')) byId('studio-dl').href = recUrl;
+              toggleClass('studio-audio-box', 'hidden', false);
+            }
+          };
+          mediaRec.start();
+        }
+      } catch (e) { toast('Micro bị chặn — chạy đồng hồ đếm ngược.'); }
+      studioId = setInterval(() => {
+        studioLeft--;
+        if (byId('studio-timer-val')) byId('studio-timer-val').textContent = studioLeft + 's';
+        if (studioLeft <= 0) stopStudioRec();
+      }, 1000);
+    }
+    function stopStudioRec() {
+      clearInterval(studioId); studioRec = false;
+      const btn = byId('btn-studio-rec');
+      if (btn) { btn.textContent = '🎙️ Bắt đầu nói & Thu âm'; btn.className = 'btn lg primary'; }
+      if (mediaRec && mediaRec.state !== 'inactive') { try { mediaRec.stop(); } catch (e) {} }
+      toggleClass('studio-review', 'hidden', false);
+      touchStreak();
+    }
+
+    /* --- 7C. Shadow Mục 3 --- */
+    function populateShadowSelect() {
+      const sel = byId('shadow-select');
+      if (!sel) return;
+      sel.innerHTML = state.lessons.map(l => `<option value="${esc(l.id)}">${esc(l.subtopic)}</option>`).join('');
+      if (state.lessons.some(l => l.id === shadowLessonId)) sel.value = shadowLessonId;
+      else if (state.lessons[0]) shadowLessonId = state.lessons[0].id;
+    }
+    function onShadowLessonChange() { stopTTSShadow(true); shadowLessonId = byId('shadow-select')?.value || shadowLessonId; renderShadowArea(); }
+    function switchShadowSub(sub) {
+      shadowSub = sub;
+      toggleClass('shadow-panel-tts', 'hidden', sub !== 'tts');
+      toggleClass('shadow-panel-mp3', 'hidden', sub !== 'mp3');
+      toggleClass('shmode-tts', 'active', sub === 'tts');
+      toggleClass('shmode-mp3', 'active', sub === 'mp3');
+      if (sub === 'mp3') loadShadowMp3();
+    }
+    function setShadowSpeed(s) {
+      shadowSpd = s;
+      if (byId('sh-spd-85')) byId('sh-spd-85').className = s === 0.85 ? 'btn sm primary' : 'btn sm';
+      if (byId('sh-spd-100')) byId('sh-spd-100').className = s === 1.0 ? 'btn sm primary' : 'btn sm';
+    }
+    function setShadowPause(p) {
+      shadowPause = p;
+      [3, 5, 7].forEach(x => { if (byId(`sh-pau-${x}`)) byId(`sh-pau-${x}`).className = x === p ? 'btn sm primary' : 'btn sm'; });
+    }
+    function renderShadowArea() {
+      const l = state.lessons.find(x => x.id === shadowLessonId) || state.lessons[0];
+      if (!l) return;
+      const lines = l.recap?.refined_ideas || [];
+      if (byId('shadow-sentences')) {
+        byId('shadow-sentences').innerHTML = lines.map((line, i) => `<div id="sh-sent-${i}" class="shadow-sent">
+          <div style="flex:1; font-size:14px;"><strong>${i + 1}.</strong> ${esc(line)}</div>
+          <button class="spk-btn" data-speak="${esc(line)}" data-rate="${shadowSpd}">🔊</button>
+        </div>`).join('');
+      }
+      if (shadowSub === 'mp3') loadShadowMp3();
+    }
+    function startTTSShadow(continuous) {
+      stopTTSShadow(true);
+      const l = state.lessons.find(x => x.id === shadowLessonId);
+      const lines = l?.recap?.refined_ideas || [];
+      if (!lines.length) return;
+      shadowOn = true; shadowCont = continuous; shadowIdx = 0;
+      toggleClass('btn-tts-stop', 'hidden', false);
+      runNextShadowLine(lines);
+    }
+    function runNextShadowLine(lines) {
+      if (!shadowOn || shadowIdx >= lines.length) { stopTTSShadow(); touchStreak(); toast('Hoàn thành vòng Shadow Mục 3!'); return; }
+      lines.forEach((_, i) => toggleClass(`sh-sent-${i}`, 'active', i === shadowIdx));
+      toggleClass('shadow-live-bar', 'hidden', true);
+      speakText(lines[shadowIdx], shadowSpd, null, () => {
+        if (!shadowOn) return;
+        if (shadowCont) { shadowIdx++; runNextShadowLine(lines); return; }
+        let left = shadowPause;
+        toggleClass('shadow-live-bar', 'hidden', false);
+        if (byId('shadow-live-sec')) byId('shadow-live-sec').textContent = left + 's';
+        if (byId('shadow-live-prog')) byId('shadow-live-prog').style.width = '100%';
+        shadowPauseId = setInterval(() => {
+          left--;
+          if (byId('shadow-live-sec')) byId('shadow-live-sec').textContent = left + 's';
+          if (byId('shadow-live-prog')) byId('shadow-live-prog').style.width = Math.max(0, (left / shadowPause) * 100) + '%';
+          if (left <= 0) { clearInterval(shadowPauseId); shadowIdx++; runNextShadowLine(lines); }
+        }, 1000);
+      });
+    }
+    function stopTTSShadow(silent = false) {
+      shadowOn = false; clearInterval(shadowPauseId);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      toggleClass('btn-tts-stop', 'hidden', true);
+      toggleClass('shadow-live-bar', 'hidden', true);
+      document.querySelectorAll('.shadow-sent.active').forEach(el => el.classList.remove('active'));
+      if (!silent) toast('Đã dừng Shadow.');
+    }
+    function copyShadowScript() {
+      const l = state.lessons.find(x => x.id === shadowLessonId);
+      const txt = (l?.recap?.refined_ideas || []).join('\n\n');
+      copyText(txt, 'Đã copy kịch bản Mục 3 để dán vào Google AI Studio!');
+    }
+    async function handleShadowMp3Upload(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      try {
+        await saveAudioToDB(`shadow_${shadowLessonId}`, file, file.name);
+        await loadShadowMp3();
+        toast('Đã lưu file Audio Shadow bền vững!');
+      } catch (e) { toast('Không thể lưu file vào IndexedDB.'); }
+      ev.target.value = '';
+    }
+    async function loadShadowMp3() {
+      try {
+        const rec = await getAudioFromDB(`shadow_${shadowLessonId}`);
+        if (!rec || !rec.blob) {
+          toggleClass('mp3-empty-state', 'hidden', false);
+          toggleClass('mp3-player-card', 'hidden', true);
+          return;
+        }
+        if (shadowMp3Url) URL.revokeObjectURL(shadowMp3Url);
+        shadowMp3Url = URL.createObjectURL(rec.blob);
+        const el = byId('mp3-audio-el');
+        if (el) { el.src = shadowMp3Url; el.playbackRate = shadowMp3Speed; el.loop = shadowMp3Loop; }
+        if (byId('mp3-filename')) byId('mp3-filename').textContent = rec.filename || 'shadow.mp3';
+        toggleClass('mp3-empty-state', 'hidden', true);
+        toggleClass('mp3-player-card', 'hidden', false);
+      } catch (e) {}
+    }
+    async function removeShadowMp3() {
+      try { await deleteAudioFromDB(`shadow_${shadowLessonId}`); await loadShadowMp3(); toast('Đã xóa file Audio.'); } catch (e) {}
+    }
+    function seekAudioEl(id, delta) { const el = byId(id); if (el) el.currentTime = Math.max(0, (el.currentTime || 0) + delta); }
+    function setShadowMp3Speed(spd) {
+      shadowMp3Speed = spd;
+      const el = byId('mp3-audio-el'); if (el) el.playbackRate = spd;
+      [[0.75,'075'],[0.85,'085'],[1.0,'100'],[1.15,'115']].forEach(([v, k]) => {
+        if (byId(`mp3-spd-${k}`)) byId(`mp3-spd-${k}`).className = v === spd ? 'btn sm primary' : 'btn sm';
+      });
+    }
+    function toggleShadowMp3Loop() {
+      shadowMp3Loop = !shadowMp3Loop;
+      const el = byId('mp3-audio-el'); if (el) el.loop = shadowMp3Loop;
+      if (byId('mp3-loop-btn')) byId('mp3-loop-btn').textContent = shadowMp3Loop ? '🔁 Lặp: Bật' : '🔁 Lặp: Tắt';
+    }
+
+    /* =========================================================================
+       8. TAB 4: KHO & KHUNG (LESSONS, READING, FRAMES, JSON v2)
+       ========================================================================= */
+    function renderVault() { switchVaultSub(vaultSub); }
+    function switchVaultSub(sub) {
+      if (vaultSub !== sub) stopReadingTTS(true);
+      vaultSub = sub;
+      ['lessons', 'frames', 'merge'].forEach(s => {
+        toggleClass(`vault-${s}`, 'hidden', s !== sub);
+        toggleClass(`vnav-${s}`, 'active', s === sub);
+      });
+      if (sub === 'lessons') renderVaultLessons();
+      if (sub === 'frames') renderFramesBuilder();
+      if (sub === 'merge') showSampleJson('lesson');
+    }
+
+    function highlightSeedsInText(text, lesson) {
+      const phrases = [...(lesson.chunks || []), ...(lesson.upgraded_chunks || [])]
+        .map(c => cleanSpeech(c.phrase)).filter(Boolean).sort((a, b) => b.length - a.length);
+      if (!phrases.length) return esc(text);
+      const pattern = phrases.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+      const re = new RegExp('(' + pattern + ')', 'gi');
+      return text.split(re).map((part, idx) => idx % 2 === 1 ? `<span class="seed-hl">${esc(part)}</span>` : esc(part)).join('');
+    }
+
+    function renderVaultLessons() {
+      if (byId('vault-cat-pills')) {
+        const allCats = ['all', ...CATEGORIES];
+        byId('vault-cat-pills').innerHTML = allCats.map((c, idx) => `<button class="filter-pill ${vaultCat === c ? 'active' : ''}" onclick="setVaultCatIdx(${idx})">${c === 'all' ? 'Tất cả 5 nhánh' : esc(c.slice(0, 24))}</button>`).join('');
+      }
+      const q = (byId('vault-search')?.value || '').trim().toLowerCase();
+      const list = state.lessons.filter(l => {
+        if (vaultCat !== 'all' && l.category !== vaultCat) return false;
+        if (!q) return true;
+        const hay = (l.subtopic + ' ' + (l.chunks || []).map(c => c.phrase).join(' ') + ' ' + (l.upgraded_chunks || []).map(c => c.phrase).join(' ')).toLowerCase();
+        return hay.includes(q);
+      });
+      const cont = byId('vault-lessons-list');
+      if (!cont) return;
+      if (!list.length) {
+        cont.innerHTML = `<div class="card small" style="text-align:center; padding:20px;">Không tìm thấy bài học phù hợp.</div>`;
+        return;
+      }
+
+      cont.innerHTML = list.map(l => {
+        const isOpen = !!openLessons[l.id];
+        const inner = lessonInnerTab[l.id] || 'recap';
+        const isM3Masked = !!maskedMuc3[l.id];
+        const allC = [...(l.chunks || []), ...(l.upgraded_chunks || [])];
+
+        let bodyHtml = '';
+        if (isOpen) {
+          bodyHtml = `<div class="stack-sm" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+            <div class="seg-bar cols-2">
+              <button class="seg-btn ${inner === 'recap' ? 'active' : ''}" onclick="setLessonInnerTab('${l.id}', 'recap')">📝 Tổng kết 4 mục + 3 Q&A</button>
+              <button class="seg-btn ${inner === 'reading' ? 'active' : ''}" onclick="setLessonInnerTab('${l.id}', 'reading')">📖 Bài đọc & Audio (Reading)</button>
+            </div>`;
+
+          if (inner === 'recap') {
+            bodyHtml += `
+              <div class="subcard" style="background:var(--primary-soft); border-color:var(--primary-border);">
+                <div class="ex-row" style="justify-content:space-between;">
+                  <div><div class="eyebrow">Mục 1 · Ý cốt lõi</div><p style="font-weight:700; margin-top:2px;">${esc(l.recap?.core_idea || '')}</p></div>
+                  <button class="spk-btn" data-speak="${esc(l.recap?.core_idea || '')}">🔊</button>
+                </div>
+              </div>
+              <div class="subcard stack-sm">
+                <div class="eyebrow">Mục 2 · Khung câu & Kho hạt giống (${allC.length})</div>
+                <p class="small"><strong>Khung:</strong> ${esc(l.frame || '')}</p>
+                ${allC.map(c => `<div class="subcard stack-sm" style="background:#fff; gap:4px;">
+                  <div class="row-between">
+                    <div><strong>${esc(c.phrase)}</strong> <span class="ipa">${esc(c.ipa || '')}</span> <span class="small">${esc(c.stress || '')}</span></div>
+                    <button class="spk-btn" data-speak="${esc(c.phrase)}">🔊</button>
+                  </div>
+                  <div class="small">💡 ${esc(c.trigger)}</div>
+                  ${renderExampleGrid(c.examples)}
+                </div>`).join('')}
+              </div>
+              <div class="subcard stack-sm">
+                <div class="row-between">
+                  <div class="eyebrow">Mục 3 · Dòng chảy ý tinh gọn</div>
+                  <div class="row" style="gap:4px;">
+                    <button class="btn sm" onclick="toggleMaskMuc3('${l.id}')">${isM3Masked ? '👁️ Hiện Mục 3' : '🙈 Che Mục 3'}</button>
+                    <button class="btn sm soft-primary" onclick="jumpToShadow('${l.id}')">🎧 Shadow bài này</button>
+                  </div>
+                </div>
+                <div class="stack-sm ${isM3Masked ? 'blur-mask' : ''}" onclick="this.classList.remove('blur-mask')">
+                  ${(l.recap?.refined_ideas || []).map(line => `<div class="ex-row"><button class="spk-btn" data-speak="${esc(line)}">🔊</button><span style="font-size:13.5px;">${esc(line)}</span></div>`).join('')}
+                </div>
+              </div>
+              <div class="subcard stack-sm" style="background:var(--amber-soft); border-color:var(--amber-border);">
+                <div class="eyebrow amber">Mục 4 · 3 Điểm cần ghim</div>
+                <p class="small" style="color:var(--text);"><strong>Ngữ pháp:</strong> ${esc((l.recap?.top_3_takeaways?.grammar_and_phrasing || []).join(' '))}</p>
+                <p class="small" style="color:var(--text);"><strong>Phát âm:</strong> ${esc((l.recap?.top_3_takeaways?.pronunciation_checkpoints || []).join(' '))}</p>
+                <p class="small" style="color:var(--text);"><strong>3 cụm ưu tiên:</strong> ${esc((l.recap?.top_3_takeaways?.priority_chunks_next_session || []).join(', '))}</p>
+              </div>
+              <div class="subcard stack-sm">
+                <div class="eyebrow">Mục 5 · 3 Câu hỏi mồi phản xạ</div>
+                ${(l.qa_prompts || []).map(q => `<div class="ex-row"><button class="spk-btn" data-speak="${esc(q)}">🔊</button><span style="font-size:13px; font-weight:600;">${esc(q)}</span></div>`).join('')}
+              </div>`;
+          } else {
+            const r = l.reading;
+            if (!r) {
+              bodyHtml += `<div class="subcard small">Chưa có bài Reading cho bài học này.</div>`;
+            } else {
+              bodyHtml += `
+                <div class="subcard stack-sm" style="background:#fff;">
+                  <div class="row-between">
+                    <div><span class="badge primary">${esc(r.level || 'B1/B2')}</span> <strong style="font-size:15px; margin-left:4px;">${esc(r.title)}</strong></div>
+                    <div class="row" style="gap:4px;">
+                      <button class="btn sm soft-primary" onclick="startReadingTTS('${l.id}', 0.85)">🐢 0.85x</button>
+                      <button class="btn sm primary" onclick="startReadingTTS('${l.id}', 1.0)">▶ Đọc 1.0x</button>
+                      <button class="btn sm soft-danger" onclick="stopReadingTTS()">⏹</button>
+                    </div>
+                  </div>
+                  <div class="subcard row-between" style="background:var(--primary-soft); border-color:var(--primary-border);">
+                    <span class="small" style="font-weight:700;">🎵 File Audio Reading thật (IndexedDB):</span>
+                    <label class="btn sm primary" style="cursor:pointer;"><span>📂 Nạp MP3</span><input type="file" accept="audio/*,.mp3,.m4a,.wav" style="display:none;" onchange="handleReadingMp3Upload(event, '${l.id}')" /></label>
+                  </div>
+                  <div id="read-mp3-box-${l.id}" class="hidden subcard stack-sm">
+                    <div class="row-between"><strong id="read-mp3-name-${l.id}" class="small"></strong><button class="btn sm soft-danger" onclick="removeReadingMp3('${l.id}')">✕ Xóa</button></div>
+                    <audio id="read-mp3-el-${l.id}" controls style="width:100%; height:38px;"></audio>
+                  </div>
+                  <div class="stack-sm">
+                    ${(r.paragraphs || []).map((p, pi) => `<div id="rpara-${l.id}-${pi}" class="read-para">${highlightSeedsInText(p, l)}</div>`).join('')}
+                  </div>
+                  <div class="subcard stack-sm" style="background:var(--bg);">
+                    <div class="eyebrow">Từ vựng văn viết (Chỉ nhận mặt — KHÔNG đẩy vào SRS nói)</div>
+                    ${(r.vocab || []).map(v => `<div class="ex-row">
+                      <button class="spk-btn" data-speak="${esc(v.word)}">🔊</button>
+                      <div style="font-size:13px;"><strong>${esc(v.word)}</strong> <span class="ipa">${esc(v.ipa || '')}</span> — ${esc(v.meaning)}<div class="small"><em>"${esc(v.context || '')}"</em></div></div>
+                    </div>`).join('')}
+                  </div>
+                  <div class="subcard" style="background:var(--amber-soft); border-color:var(--amber-border);">
+                    <div class="eyebrow amber">Gợi ý tóm tắt 30s</div>
+                    <p style="font-size:13px; font-weight:600; margin-top:2px;">${esc(r.reflection_prompt || '')}</p>
+                  </div>
+                </div>`;
+            }
+          }
+          bodyHtml += `</div>`;
+        }
+
+        return `<div class="card">
+          <div class="row-between" style="cursor:pointer;" onclick="toggleOpenLesson('${l.id}')">
+            <div style="flex:1; min-width:200px;">
+              <div class="row" style="gap:6px; margin-bottom:3px;">
+                <span class="badge primary">${esc(l.category)}</span>
+                <span class="small">${esc(l.recap?.date || '')}</span>
+              </div>
+              <h3 class="h3">${esc(l.subtopic)}</h3>
+            </div>
+            <span class="btn sm">${isOpen ? 'Thu gọn ▴' : 'Mở bài ▾'}</span>
+          </div>
+          ${bodyHtml}
+        </div>`;
+      }).join('');
+
+      list.forEach(l => { if (openLessons[l.id] && lessonInnerTab[l.id] === 'reading') loadReadingMp3(l.id); });
+    }
+
+    function setVaultCatIdx(idx) {
+      const allCats = ['all', ...CATEGORIES];
+      vaultCat = allCats[idx] || 'all';
+      renderVaultLessons();
+    }
+    function toggleOpenLesson(id) { openLessons[id] = !openLessons[id]; renderVaultLessons(); }
+    function setLessonInnerTab(id, tab) { stopReadingTTS(true); lessonInnerTab[id] = tab; renderVaultLessons(); }
+    function toggleMaskMuc3(id) { maskedMuc3[id] = !maskedMuc3[id]; renderVaultLessons(); }
+    function jumpToShadow(id) { shadowLessonId = id; switchTab('practice'); switchPracticeSub('shadow'); }
+
+    function startReadingTTS(lessonId, spd) {
+      stopReadingTTS(true);
+      const l = state.lessons.find(x => x.id === lessonId);
+      const paras = l?.reading?.paragraphs || [];
+      if (!paras.length) return;
+      readTtsLesson = lessonId; readTtsIdx = 0; readTtsSpeed = spd;
+      runNextReadPara(paras);
+    }
+    function runNextReadPara(paras) {
+      if (!readTtsLesson || readTtsIdx >= paras.length) { stopReadingTTS(true); return; }
+      paras.forEach((_, i) => toggleClass(`rpara-${readTtsLesson}-${i}`, 'active', i === readTtsIdx));
+      speakText(paras[readTtsIdx], readTtsSpeed, null, () => {
+        if (!readTtsLesson) return;
+        readTtsIdx++;
+        runNextReadPara(paras);
+      });
+    }
+    function stopReadingTTS(silent = false) {
+      readTtsLesson = null; readTtsIdx = -1;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.querySelectorAll('.read-para.active').forEach(el => el.classList.remove('active'));
+      if (!silent) toast('Đã dừng đọc.');
+    }
+    async function handleReadingMp3Upload(ev, lessonId) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      try { await saveAudioToDB(`reading_${lessonId}`, file, file.name); await loadReadingMp3(lessonId); toast('Đã lưu Audio Reading!'); } catch (e) {}
+      ev.target.value = '';
+    }
+    async function loadReadingMp3(lessonId) {
+      try {
+        const rec = await getAudioFromDB(`reading_${lessonId}`);
+        if (!rec || !rec.blob) { toggleClass(`read-mp3-box-${lessonId}`, 'hidden', true); return; }
+        if (readMp3Urls[lessonId]) URL.revokeObjectURL(readMp3Urls[lessonId]);
+        readMp3Urls[lessonId] = URL.createObjectURL(rec.blob);
+        if (byId(`read-mp3-name-${lessonId}`)) byId(`read-mp3-name-${lessonId}`).textContent = rec.filename || 'reading.mp3';
+        if (byId(`read-mp3-el-${lessonId}`)) byId(`read-mp3-el-${lessonId}`).src = readMp3Urls[lessonId];
+        toggleClass(`read-mp3-box-${lessonId}`, 'hidden', false);
+      } catch (e) {}
+    }
+    async function removeReadingMp3(lessonId) {
+      try { await deleteAudioFromDB(`reading_${lessonId}`); await loadReadingMp3(lessonId); toast('Đã xóa Audio Reading.'); } catch (e) {}
+    }
+
+    /* --- 8B. 5 Frames & 6 Connectors --- */
+    function renderFramesBuilder() {
+      if (byId('frames-picker')) {
+        byId('frames-picker').innerHTML = FRAMES.map(f => `<div class="subcard row-between" style="cursor:pointer; ${f.id === activeFrameId ? 'border-color:var(--primary); background:var(--primary-soft);' : ''}" onclick="if(!event.target.closest('[data-speak]')) selectFrame(${f.id})">
+          <span style="font-size:13px; font-weight:700; flex:1;">${f.id}. ${esc(f.tpl)}</span>
+          <button type="button" class="spk-btn" data-speak="${esc(f.build(Object.fromEntries(f.fields)))}" title="Nghe câu mẫu">🔊</button>
+        </div>`).join('');
+      }
+      if (byId('fb-connectors')) {
+        byId('fb-connectors').innerHTML = CONNECTORS.map((c, idx) => `<button class="filter-pill ${activeConnectorIdx === idx ? 'active' : ''}" onclick="selectConnector(${idx})">${esc(c)}</button>`).join('');
+      }
+      const f = FRAMES.find(x => x.id === activeFrameId) || FRAMES[0];
+      if (byId('fb-label')) byId('fb-label').textContent = `Thực hành Khung ${f.id}`;
+      if (byId('fb-inputs')) {
+        byId('fb-inputs').innerHTML = f.fields.map(([k, def]) => `<div><label class="small" style="font-weight:700;">[${k}]</label><input id="fbinp-${k}" class="input" value="${esc(def)}" oninput="updateFrameOutput()" /></div>`).join('');
+      }
+      if (byId('angle-cutters-grid')) {
+        byId('angle-cutters-grid').innerHTML = ANGLE_CUTTERS.map(a => `<div class="subcard stack-sm" style="gap:5px;">
+          <div class="row-between"><strong style="font-size:13.5px; color:var(--amber-dark);">${esc(a.name)}</strong><button class="spk-btn" data-speak="${esc(a.sample)}">🔊</button></div>
+          <p class="small">${esc(a.desc)}</p>
+          <p class="small" style="color:var(--text);"><em>"${esc(a.sample)}"</em></p>
+        </div>`).join('');
+      }
+      updateFrameOutput();
+    }
+    function selectFrame(id) { activeFrameId = id; renderFramesBuilder(); }
+    function selectConnector(idx) { activeConnectorIdx = idx; renderFramesBuilder(); }
+    function updateFrameOutput() {
+      const f = FRAMES.find(x => x.id === activeFrameId) || FRAMES[0];
+      const vals = {};
+      f.fields.forEach(([k, def]) => { vals[k] = byId(`fbinp-${k}`)?.value?.trim() || def; });
+      let sent = f.build(vals);
+      const conn = CONNECTORS[activeConnectorIdx] || 'Không dùng';
+      if (conn !== 'Không dùng') sent = `${conn} ${sent.charAt(0).toLowerCase()}${sent.slice(1)}`;
+      if (byId('fb-output')) byId('fb-output').textContent = sent;
+      if (byId('fb-speak-btn')) byId('fb-speak-btn').setAttribute('data-speak', sent);
+    }
+
+    /* --- 8C. JSON Smart Merge v2 --- */
+    const SAMPLE_JSONS = {
+      lesson: { category: '02 - Phật Pháp & Thiền định', subtopic: 'Tên bài học mới', source: 'Nguồn', angle: 'Before -> Now', frame: "To me, [X] isn't about [A]. It's about [B].", blueprint: ['kw1', 'kw2', 'kw3'], chunks: [{ phrase: 'test‿it‿out', ipa: '/tɛst ɪt aʊt/', stress: 'Nhấn: TEST', trigger: 'Tự kiểm chứng', examples: { life: 'Test it out.', dhamma: 'Test it out.', trading: 'Test it out.' } }], upgraded_chunks: [], qa_prompts: ['Question 1?'], recap: { date: getDateStr(0), core_idea: 'Core idea.', refined_ideas: ['Sentence 1.'], top_3_takeaways: { grammar_and_phrasing: ['Note'], pronunciation_checkpoints: ['IPA'], priority_chunks_next_session: ['test‿it‿out'] } }, reading: { title: 'Reading title', level: 'B1/B2', paragraphs: ['Paragraph with test it out.'], vocab: [{ word: 'practical', ipa: '/ˈpræktɪkəl/', meaning: 'thực tế', context: 'A practical test.' }], reflection_prompt: 'Summarize in 30s.' } },
+      menu: { type: 'weekly_menu', id: 'week-5', label: 'Tuần 5: Chủ đề mới', items: [{ id: 'w5-1', type: '📖 Đọc', level: 'B1+', dur: '8 phút', title: 'Tên bài đọc', url: 'https://suttacentral.net/', prompt30s: 'Summarize in 30s.' }] },
+      foundation: { type: 'foundation_weeks', sessions: [{ id: 'w5-mon', week: 5, day: 'Thứ 2', type: 'process', shortLabel: 'T5·T2: Chủ đề', title: 'Tiêu đề buổi', unitInfo: 'Everyday Activities · Unit X', chunks: [{ phrase: 'wake‿up', ipa: '/weɪk ʌp/', stress: 'Nhấn: UP', trigger: 'Thức dậy', present: 'I wake up early.', past: 'I woke up early.' }], steps: [{ ico: '☀️', text: 'Wake up early' }], speakPrompt: 'Kể 60s.' }] }
+    };
+    function showSampleJson(type) { if (byId('sample-json-preview')) byId('sample-json-preview').textContent = JSON.stringify(SAMPLE_JSONS[type], null, 2); }
+    function copySampleJson(type) { showSampleJson(type); copyText(JSON.stringify(SAMPLE_JSONS[type], null, 2), 'Đã copy mẫu JSON!'); }
+
+    function handleMergeFile(ev) {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = e => { if (byId('merge-textarea')) byId('merge-textarea').value = e.target.result; };
+      r.readAsText(f);
+      ev.target.value = '';
+    }
+    function handleSmartMerge() {
+      const raw = (byId('merge-textarea')?.value || '').trim();
+      if (!raw) { toast('Hãy dán mã JSON vào ô trước.'); return; }
+      try {
+        const data = JSON.parse(raw);
+        if (data.type === 'weekly_menu' && Array.isArray(data.items)) {
+          const idx = state.weeklyMenus.findIndex(w => w.id === data.id);
+          if (idx >= 0) state.weeklyMenus[idx] = data; else state.weeklyMenus.push(data);
+          saveState();
+          toast('Đã gộp Thực đơn tuần mới!');
+          byId('merge-textarea').value = '';
+          return;
+        }
+        if (data.type === 'foundation_weeks' && Array.isArray(data.sessions)) {
+          data.sessions.forEach(ns => {
+            const idx = state.foundationSessions.findIndex(s => s.id === ns.id);
+            if (idx >= 0) state.foundationSessions[idx] = ns; else state.foundationSessions.push(ns);
+          });
+          saveState();
+          toast('Đã gộp Lộ trình Vá nền mới!');
+          byId('merge-textarea').value = '';
+          return;
+        }
+        // Lesson JSON Smart Merge (preserve existing SRS by phrase)
+        if (!data.subtopic || !Array.isArray(data.chunks)) throw new Error('Thiếu trường subtopic/chunks');
+        const existingSrsMap = {};
+        getAllSeeds().forEach(s => { existingSrsMap[cleanSpeech(s.ref.phrase).toLowerCase()] = s.ref.srs; });
+        const today = getDateStr(0);
+        const attachSrs = arr => (arr || []).map(c => ({
+          ...c,
+          srs: existingSrsMap[cleanSpeech(c.phrase).toLowerCase()] || { stage: 0, nextDate: today, lapses: 0 }
+        }));
+        const lessonObj = {
+          ...data,
+          id: data.id || ('lesson-' + Date.now()),
+          chunks: attachSrs(data.chunks),
+          upgraded_chunks: attachSrs(data.upgraded_chunks)
+        };
+        const existIdx = state.lessons.findIndex(l => l.id === lessonObj.id || l.subtopic === lessonObj.subtopic);
+        if (existIdx >= 0) state.lessons[existIdx] = lessonObj; else state.lessons.unshift(lessonObj);
+        saveState();
+        renderHeader();
+        byId('merge-textarea').value = '';
+        toast('Đã gộp Bài học mới & bảo toàn lịch SRS cũ!');
+      } catch (e) {
+        toast('JSON không hợp lệ: ' + e.message);
+      }
+    }
+
+    /* =========================================================================
+       9. TAB 5: MỞ RỘNG & REVIEW (DASHBOARD, WEEKLY MENU, CHANNELS, LENSES)
+       ========================================================================= */
+    function renderExplore() { switchExploreSub(exploreSub); }
+    function switchExploreSub(sub) {
+      exploreSub = sub;
+      ['review', 'menu', 'channels', 'lens'].forEach(s => {
+        toggleClass(`explore-${s}`, 'hidden', s !== sub);
+        toggleClass(`enav-${s}`, 'active', s === sub);
+      });
+      if (sub === 'review') { renderReviewDashboard(); renderMilestones(); }
+      if (sub === 'menu') { renderWeeklyMenu(); renderNightlyPhrases(); }
+      if (sub === 'channels') renderChannels();
+      if (sub === 'lens') renderLenses();
+    }
+
+    /* --- 9A. Review & Chặng (Tier 1 & Tier 2) --- */
+    function renderReviewDashboard() {
+      const box = byId('review-dashboard');
+      if (!box) return;
+      const all = getAllSeeds();
+      const due = all.filter(s => isDue(s.ref.srs.nextDate)).length;
+      const mastered = all.filter(s => (s.ref.srs.stage || 0) >= 2).length;
+      const foundDone = (state.foundationSessions || []).filter(s => state.foundationCompleted?.[s.id]).length;
+      const menuDone = Object.values(state.completedMenuItems || {}).filter(Boolean).length;
+
+      const stubborn = all.filter(s => (s.ref.srs.lapses || 0) > 0)
+        .sort((a, b) => (b.ref.srs.lapses || 0) - (a.ref.srs.lapses || 0));
+
+      const catStats = CATEGORIES.map(cat => {
+        const lCnt = state.lessons.filter(l => l.category === cat).length;
+        const sCnt = all.filter(s => s.category === cat).length;
+        return { cat, lCnt, sCnt };
+      });
+      const maxSeeds = Math.max(1, ...catStats.map(c => c.sCnt));
+
+      const errors = [];
+      state.lessons.forEach(l => {
+        const g = (l.recap?.top_3_takeaways?.grammar_and_phrasing || []).join(' ');
+        const p = (l.recap?.top_3_takeaways?.pronunciation_checkpoints || []).join(' ');
+        if (g || p) errors.push({ title: l.subtopic, g, p });
+      });
+
+      box.innerHTML = `
+        <div class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <span class="eyebrow">Tầng 1 · Sức khỏe học tập tự động</span>
+              <h2 class="h2" style="margin-top:2px;">Tổng quan tiến bộ & Chấm chặng</h2>
+            </div>
+            <button class="btn primary sm" onclick="exportCheckpointReport()">📊 Xuất Báo cáo chặng gửi Gemini</button>
+          </div>
+          <div class="grid-4">
+            <div class="stat-box"><div class="stat-val">${all.length}</div><div class="small">Tổng hạt giống</div></div>
+            <div class="stat-box"><div class="stat-val" style="color:var(--amber-dark);">${due}</div><div class="small">Đến hạn hôm nay</div></div>
+            <div class="stat-box"><div class="stat-val">${mastered}</div><div class="small">Đạt mốc 7d/21d+</div></div>
+            <div class="stat-box"><div class="stat-val">${foundDone}/${(state.foundationSessions || []).length}</div><div class="small">Vá nền 15p · Menu: ${menuDone}</div></div>
+          </div>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="row-between">
+            <h3 class="h3">🎯 Hạt cứng đầu (Stubborn Seeds — Vấp nhiều nhất)</h3>
+            ${stubborn.length ? `<button class="btn sm soft-amber" onclick="setTodayFilter('stubborn'); switchTab('today');">Ôn ngay</button>` : ''}
+          </div>
+          ${stubborn.length ? `<div class="stack-sm" style="gap:6px;">
+            ${stubborn.slice(0, 6).map(s => `<div class="subcard row-between" style="padding:8px 11px;">
+              <div><strong>${esc(s.ref.phrase)}</strong> <span class="ipa">${esc(s.ref.ipa || '')}</span> <span class="badge danger" style="margin-left:4px;">Vấp ${s.ref.srs.lapses} lần</span></div>
+              <button class="spk-btn" data-speak="${esc(s.ref.phrase)}">🔊</button>
+            </div>`).join('')}
+          </div>` : `<p class="small">Chưa có hạt cứng đầu nào — mỗi khi bạn bấm 🔴 Quên hoặc 🟡 Khựng, hệ thống sẽ tự lọc vào đây.</p>`}
+        </div>
+
+        <div class="card stack-sm">
+          <h3 class="h3">⚖️ Độ cân bằng 5 nhánh chủ đề</h3>
+          <div class="stack-sm" style="gap:8px;">
+            ${catStats.map(c => `<div>
+              <div class="row-between small"><strong>${esc(c.cat)}</strong><span>${c.lCnt} bài · ${c.sCnt} hạt</span></div>
+              <div class="progress-track" style="margin-top:4px;"><div class="progress-fill" style="width:${Math.round((c.sCnt / maxSeeds) * 100)}%;"></div></div>
+            </div>`).join('')}
+          </div>
+        </div>
+
+        <div class="card stack-sm">
+          <h3 class="h3">📌 Sổ lỗi nền lặp lại (Gom từ Mục 4 các bài đã học)</h3>
+          <div class="stack-sm" style="gap:6px;">
+            ${errors.map(e => `<div class="subcard small" style="color:var(--text);">
+              <strong style="color:var(--primary);">${esc(e.title)}</strong>
+              ${e.g ? `<div>• <strong>Ngữ pháp:</strong> ${esc(e.g)}</div>` : ''}
+              ${e.p ? `<div>• <strong>Phát âm:</strong> ${esc(e.p)}</div>` : ''}
+            </div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    function exportCheckpointReport() {
+      const all = getAllSeeds();
+      const mastered = all.filter(s => (s.ref.srs.stage || 0) >= 2).length;
+      const foundDone = (state.foundationSessions || []).filter(s => state.foundationCompleted?.[s.id]).length;
+      const stubborn = all.filter(s => (s.ref.srs.lapses || 0) > 0)
+        .sort((a, b) => (b.ref.srs.lapses || 0) - (a.ref.srs.lapses || 0))
+        .slice(0, 6).map(s => `${s.ref.phrase} (vấp ${s.ref.srs.lapses} lần)`).join(', ') || 'Chưa có';
+      const errors = state.lessons.slice(0, 4).map(l => `- ${l.subtopic}: ${(l.recap?.top_3_takeaways?.grammar_and_phrasing || []).join(' ')} | ${(l.recap?.top_3_takeaways?.pronunciation_checkpoints || []).join(' ')}`).join('\n');
+
+      const report = `Chấm chặng Speaking Reflex Lab (${getDateStr(0)}):
+1. Số liệu: Tổng ${all.length} hạt giống · Đạt mốc 7d/21d+: ${mastered} · Vá nền 15p: ${foundDone}/${(state.foundationSessions || []).length} buổi · Chuỗi ngày: ${state.streak?.count || 1}.
+2. Hạt cứng đầu (Stubborn Seeds): ${stubborn}.
+3. Lỗi nền Mục 4 gần đây:\n${errors}
+
+Hãy đóng vai coach:
+- Chỉ ra 3 điểm tiến bộ thật & 2 điểm nghẽn cần xử lý dứt điểm.
+- Tổ chức ngay bài test phản xạ nói 2 phút (3 câu hỏi tiếng Anh ngắn nhắm thẳng vào các Hạt cứng đầu trên).
+- Chốt mục tiêu trọng tâm cho 2 tuần tiếp theo.`;
+      copyText(report, 'Đã copy Báo cáo chặng! Dán sang Gemini để chấm chặng ngay.');
+    }
+
+    function renderMilestones() {
+      const list = byId('milestones-list');
+      if (!list) return;
+      list.innerHTML = (state.milestones || []).map(m => `<div class="subcard stack-sm" style="gap:4px;">
+        <div class="row-between"><strong style="color:var(--primary); font-size:13.5px;">${esc(m.month)}</strong><button class="btn sm" onclick="deleteMilestone('${m.id}')">✕</button></div>
+        ${m.chunks ? `<div class="small"><strong>Hạt đã bật:</strong> ${esc(m.chunks)}</div>` : ''}
+        <p class="small" style="color:var(--text);">${esc(m.note)}</p>
+      </div>`).join('');
+    }
+    function addMilestone() {
+      const month = byId('m-month')?.value.trim(), chunks = byId('m-chunks')?.value.trim(), note = byId('m-note')?.value.trim();
+      if (!month || !note) { toast('Hãy nhập tên chặng và ghi chú tiến bộ.'); return; }
+      if (!state.milestones) state.milestones = [];
+      state.milestones.unshift({ id: 'm-' + Date.now(), month, chunks, note });
+      saveState();
+      byId('m-month').value = ''; byId('m-chunks').value = ''; byId('m-note').value = '';
+      renderMilestones();
+      toast('Đã lưu Mốc chặng!');
+    }
+    function deleteMilestone(id) { state.milestones = (state.milestones || []).filter(m => m.id !== id); saveState(); renderMilestones(); }
+
+    /* --- 9B. Thực đơn tuần & Đồng hồ 30s --- */
+    function renderWeeklyMenu() {
+      const menus = state.weeklyMenus || [];
+      if (!menus.some(w => w.id === activeWeekId) && menus[0]) activeWeekId = menus[0].id;
+      if (byId('week-pills')) {
+        byId('week-pills').innerHTML = menus.map(w => `<button class="filter-pill ${w.id === activeWeekId ? 'active' : ''}" onclick="selectWeekMenu('${w.id}')">${esc(w.label)}</button>`).join('');
+      }
+      const cur = menus.find(w => w.id === activeWeekId);
+      const list = byId('week-items-list');
+      if (!list || !cur) return;
+      list.innerHTML = (cur.items || []).map(it => {
+        const done = !!state.completedMenuItems?.[it.id];
+        return `<div class="subcard stack-sm" style="gap:6px; ${done ? 'opacity:.7; background:var(--surface);' : ''}">
+          <div class="row-between">
+            <div class="row" style="gap:5px;">
+              <span class="badge primary">${esc(it.type)}</span>
+              <span class="badge amber">${esc(it.level)}</span>
+              <span class="small">${esc(it.dur)}</span>
+            </div>
+            <label class="row small" style="cursor:pointer; font-weight:700;">
+              <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleMenuItemDone('${it.id}')" /><span>Đã xong</span>
+            </label>
+          </div>
+          <div class="row-between">
+            <strong style="font-size:14px; flex:1;">${esc(it.title)}</strong>
+            <a class="btn sm primary" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">Mở bài ↗</a>
+          </div>
+          <p class="small">🗣️ <strong>Tóm tắt 30s:</strong> ${esc(it.prompt30s)}</p>
+        </div>`;
+      }).join('');
+    }
+    function selectWeekMenu(id) { activeWeekId = id; renderWeeklyMenu(); }
+    function toggleMenuItemDone(id) {
+      if (!state.completedMenuItems) state.completedMenuItems = {};
+      state.completedMenuItems[id] = !state.completedMenuItems[id];
+      saveState(); renderWeeklyMenu();
+    }
+    function copyGeminiWeeklyMenuPrompt() {
+      copyText('Lên thực đơn Nghe & Đọc tuần mới (3–4 bài chuẩn B1/B2 có link trực tiếp, chủ đề Phật Pháp / Giao tiếp Mỹ / Trading) và xuất JSON chuẩn "type": "weekly_menu" để mình dán vào Speaking Reflex Lab v5.', 'Đã copy lệnh nhờ Gemini lên thực đơn mới!');
+    }
+    function toggleEveningTimer() {
+      const btn = byId('ev-timer-btn'), el = byId('ev-timer');
+      if (evTimerOn) { clearInterval(evTimerId); evTimerOn = false; if (btn) btn.textContent = 'Tiếp tục'; return; }
+      if (evTimerSec <= 0) evTimerSec = 30;
+      evTimerOn = true; if (btn) btn.textContent = 'Dừng';
+      evTimerId = setInterval(() => {
+        evTimerSec--;
+        if (el) el.textContent = evTimerSec + 's';
+        if (evTimerSec <= 0) { clearInterval(evTimerId); evTimerOn = false; if (btn) btn.textContent = 'Xong ✓'; touchStreak(); toast('Hoàn thành tóm tắt 30 giây!'); }
+      }, 1000);
+    }
+    function resetEveningTimer() {
+      clearInterval(evTimerId); evTimerOn = false; evTimerSec = 30;
+      if (byId('ev-timer')) byId('ev-timer').textContent = '30s';
+      if (byId('ev-timer-btn')) byId('ev-timer-btn').textContent = '⏱️ Nói 30s';
+    }
+    function renderNightlyPhrases() {
+      const box = byId('ev-phrases-list');
+      if (!box) return;
+      box.innerHTML = (state.nightlyPhrases || []).map((p, i) => `<div class="subcard row-between" style="background:#fff; padding:7px 10px;">
+        <span style="font-size:13px;">✨ ${esc(p)}</span>
+        <div class="row" style="gap:4px;">
+          <button class="spk-btn" data-speak="${esc(p.split('—')[0])}">🔊</button>
+          <button class="btn sm" onclick="removeNightlyPhrase(${i})">✕</button>
+        </div>
+      </div>`).join('');
+    }
+    function addNightlyPhrase() {
+      const inp = byId('ev-phrase-input');
+      const val = inp?.value.trim();
+      if (!val) return;
+      if (!state.nightlyPhrases) state.nightlyPhrases = [];
+      state.nightlyPhrases.unshift(val);
+      saveState(); inp.value = ''; renderNightlyPhrases();
+    }
+    function removeNightlyPhrase(i) { state.nightlyPhrases.splice(i, 1); saveState(); renderNightlyPhrases(); }
+
+    /* --- 9C. Kho kênh trực tiếp --- */
+    function renderChannels() {
+      const cats = ['Tất cả', 'Phật Pháp', 'Tiếng Anh Mỹ', 'Trading', 'Đời sống'];
+      if (byId('channels-cat-pills')) {
+        byId('channels-cat-pills').innerHTML = cats.map(c => `<button class="filter-pill ${channelCat === c ? 'active' : ''}" onclick="setChannelCat('${c}')">${c}</button>`).join('');
+      }
+      const all = [...(state.customLinks || []), ...CURATED_CHANNELS].filter(c => channelCat === 'Tất cả' || c.cat === channelCat);
+      if (byId('channels-grid')) {
+        byId('channels-grid').innerHTML = all.map(c => `<div class="subcard stack-sm" style="gap:5px;">
+          <div class="row-between">
+            <span class="badge primary">${esc(c.cat)} · ${esc(c.type)}</span>
+            ${c.isCustom ? `<button class="btn sm" onclick="deleteCustomLink('${c.id}')">✕</button>` : ''}
+          </div>
+          <strong style="font-size:13.5px;">${esc(c.name)}</strong>
+          <p class="small">${esc(c.note || '')}</p>
+          <a class="btn sm soft-primary" style="align-self:flex-start;" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Mở trực tiếp ↗</a>
+        </div>`).join('');
+      }
+    }
+    function setChannelCat(c) { channelCat = c; renderChannels(); }
+    function toggleCustomLinkForm() { toggleClass('custom-link-form', 'hidden'); }
+    function saveCustomLink() {
+      const name = byId('cl-name')?.value.trim(), url = byId('cl-url')?.value.trim();
+      if (!name || !url) { toast('Hãy nhập tên nguồn và đường link.'); return; }
+      if (!state.customLinks) state.customLinks = [];
+      state.customLinks.unshift({ id: 'cl-' + Date.now(), name, url, cat: byId('cl-cat')?.value || 'Đời sống', type: byId('cl-type')?.value || 'YouTube', note: byId('cl-note')?.value.trim() || '', isCustom: true });
+      saveState();
+      byId('cl-name').value = ''; byId('cl-url').value = ''; byId('cl-note').value = '';
+      toggleCustomLinkForm(); renderChannels(); toast('Đã thêm nguồn cá nhân!');
+    }
+    function deleteCustomLink(id) { state.customLinks = (state.customLinks || []).filter(c => c.id !== id); saveState(); renderChannels(); }
+
+    /* --- 9D. 4 Lăng kính --- */
+    function renderLenses() {
+      sparkRandomTopic();
+      if (byId('lens-all-grid')) {
+        byId('lens-all-grid').innerHTML = LENS_TOPICS.map(t => `<div class="subcard stack-sm" style="gap:5px;">
+          <span class="badge amber">${esc(t.lens)}</span>
+          <strong style="font-size:13.5px;">${esc(t.title)}</strong>
+          <div class="ex-row"><button class="spk-btn" data-speak="${esc(t.q)}">🔊</button><span class="small" style="color:var(--text);">${esc(t.q)}</span></div>
+        </div>`).join('');
+      }
+    }
+    function sparkRandomTopic() {
+      const t = LENS_TOPICS[Math.floor(Math.random() * LENS_TOPICS.length)];
+      if (byId('lens-spark-box')) {
+        byId('lens-spark-box').innerHTML = `<div class="eyebrow">${esc(t.lens)} · ${esc(t.cat)}</div>
+          <h3 class="h3" style="margin:3px 0 6px;">${esc(t.title)}</h3>
+          <div class="ex-row"><button class="spk-btn" data-speak="${esc(t.q)}">🔊</button><strong style="font-size:13.5px; color:var(--primary);">${esc(t.q)}</strong></div>`;
+      }
+    }
+
+    /* =========================================================================
+       10. BOOTSTRAP ON LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      if (isInIframe()) toggleClass('iframe-alert', 'hidden', false);
+      renderToday();
+    });
+  </script>
+</body>
+</html>
