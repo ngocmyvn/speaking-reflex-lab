@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Speaking Reflex Lab v5 — Bản Đóng Băng 30 Ngày</title>
+  <title>Speaking Reflex Lab v6 — Bản 80/20 Cốt Lõi</title>
   <style>
     :root {
       --bg: #f7f6f2;
@@ -284,6 +284,20 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     details summary { cursor: pointer; font-weight: 700; font-size: 13px; list-style: none; display: flex; align-items: center; justify-content: space-between; }
     details summary::-webkit-details-marker { display: none; }
+
+    /* v6 80/20 Additions */
+    .slot-box { background: var(--primary-soft); border: 1px dashed var(--primary-border); border-radius: var(--radius-md); padding: 10px 12px; }
+    .slot-blank { display: inline-block; background: #fff; color: var(--primary); border: 1.5px solid var(--primary); border-radius: 7px; padding: 1px 8px; font-weight: 800; }
+    .swap-pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #fff; border: 1px solid var(--border-strong); color: var(--text); transition: .15s; }
+    .swap-pill:hover, .swap-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .swap-pill.user-swap { border-color: var(--amber); background: var(--amber-soft); color: var(--amber-dark); }
+    .swap-pill.user-swap.active { background: var(--amber); color: #fff; border-color: var(--amber); }
+    .skeleton-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; }
+    .pron-cue { background: var(--danger-soft); border: 1px solid var(--danger-border); border-radius: var(--radius-sm); padding: 6px 10px; font-size: 12.5px; color: var(--danger); font-weight: 600; }
+    .timer-flash { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--amber-dark); font-weight: 800; font-size: 12.5px; }
+    .seg-bar.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .mobile-nav-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
   </style>
 </head>
 <body>
@@ -296,15 +310,15 @@
           <div class="brand-logo">SR</div>
           <div style="min-width:0;">
             <div class="brand-title">Speaking Reflex Lab</div>
-            <span class="brand-badge">v5 · 30-Day Freeze</span>
+            <span class="brand-badge">v6 · 80/20 Cốt Lõi</span>
           </div>
         </div>
         <div class="header-actions">
           <button class="icon-pill primary" onclick="openAudioModal()" title="Cài đặt Âm thanh">
             <span>🔊</span><span class="hide-xs">Âm thanh</span>
           </button>
-          <button class="icon-pill" onclick="openBackupModal()" title="Sao lưu & Khôi phục">
-            <span>💾</span><span class="hide-xs">Sao lưu</span>
+          <button id="header-sync-btn" class="icon-pill" onclick="openBackupModal()" title="Sao lưu & Đồng bộ Cloud">
+            <span id="header-sync-ico">💾</span><span id="header-sync-txt" class="hide-xs">Sao lưu</span>
           </button>
           <div class="icon-pill amber" title="Chuỗi ngày & Hạt đến hạn">
             <span>🔥</span><span id="header-streak">1</span>
@@ -315,12 +329,11 @@
       </div>
 
       <nav class="desktop-nav">
-        <div class="seg-bar cols-5">
+        <div class="seg-bar cols-4">
           <button id="dnav-today" class="seg-btn active" onclick="switchTab('today')">☀️ Hôm nay</button>
           <button id="dnav-foundation" class="seg-btn" onclick="switchTab('foundation')">🧱 Vá nền 15p</button>
           <button id="dnav-practice" class="seg-btn" onclick="switchTab('practice')">🎙️ Phòng Tập</button>
-          <button id="dnav-vault" class="seg-btn" onclick="switchTab('vault')">📚 Kho & Khung</button>
-          <button id="dnav-explore" class="seg-btn" onclick="switchTab('explore')">🧭 Mở rộng & Review</button>
+          <button id="dnav-vault" class="seg-btn" onclick="switchTab('vault')">📚 Kho & Review</button>
         </div>
       </nav>
     </div>
@@ -349,8 +362,8 @@
         <div class="row-start">
           <div>
             <span class="eyebrow">⚡ 60s Khởi động (Carryover Warm-up)</span>
-            <h2 class="h2" style="margin-top:2px;">Ép dùng lại 3 cụm ưu tiên từ bài Kinh 76</h2>
-            <p class="small">Nói liền mạch câu ngắn 8–12 từ trong 60 giây trước khi nạp mới.</p>
+            <h2 class="h2" style="margin-top:2px;">Ép dùng lại 2–3 cụm ưu tiên từ bài gần nhất</h2>
+            <p class="small">Nói câu ngắn <strong>≤8 từ + từ nối 1 chữ</strong> (Still, So, Honestly...) trong 60 giây trước khi nạp mới.</p>
           </div>
           <div class="row" style="background:var(--primary-soft); border:1px solid var(--primary-border); padding:5px 9px; border-radius:12px;">
             <strong id="warmup-time" style="font-size:17px; color:var(--primary); min-width:36px; text-align:center;">60s</strong>
@@ -362,10 +375,13 @@
         <div class="subcard" style="background:var(--amber-soft); border-color:var(--amber-border);">
           <div class="ex-row" style="justify-content:space-between; align-items:center;">
             <div style="flex:1;">
-              <div class="eyebrow amber">Câu hỏi khởi động</div>
-              <p id="warmup-question" style="font-size:13.5px; font-weight:700; margin-top:2px;">What's one habit you don't do anymore like you used to, or one big claim you don't fall for?</p>
+              <div class="row-between" style="gap:6px;">
+                <div class="eyebrow amber">Câu hỏi khởi động · <span id="warmup-lesson-tag">Bài mới nhất</span></div>
+                <button class="btn sm soft-amber" style="padding:2px 8px; font-size:11.5px;" onclick="nextWarmupQuestion()">🎲 Đổi câu</button>
+              </div>
+              <p id="warmup-question" style="font-size:13.5px; font-weight:700; margin-top:4px;"></p>
             </div>
-            <button class="spk-btn" data-speak="What's one habit you don't do anymore like you used to, or one big claim you don't fall for?" title="Nghe câu hỏi">🔊</button>
+            <button id="warmup-question-speak" class="spk-btn" data-speak="" title="Nghe câu hỏi">🔊</button>
           </div>
         </div>
       </div>
@@ -392,17 +408,30 @@
         <div id="weekly-grid" class="grid-7"></div>
       </div>
 
-      <!-- 4. Hạt giống đến hạn SRS (1-3-7-21) -->
+      <!-- 4. Hàng đợi SRS Thống Nhất 1-3-7-21 (Chunks + Vá nền + Từ rơi âm đuôi) -->
       <div class="stack-sm">
         <div class="card stack-sm">
           <div class="row-between">
             <div>
-              <span class="eyebrow">Lịch ôn giãn cách SRS 1–3–7–21</span>
-              <h2 id="today-due-heading" class="h2" style="margin-top:2px;">8 hạt giống đến hạn hôm nay</h2>
+              <span class="eyebrow">Hàng đợi SRS Thống nhất 1–3–7–21 · Chống quá tải (Tối đa 5 thẻ/ngày)</span>
+              <h2 id="today-due-heading" class="h2" style="margin-top:2px;">Thẻ đến hạn hôm nay</h2>
             </div>
             <div class="row">
               <button class="btn primary sm" onclick="startDueFlashcards()">⚡ Bật Chunk 3s</button>
               <button id="btn-mask-en" class="btn sm" onclick="toggleMaskEnglish()">🙈 Che tiếng Anh</button>
+              <button class="btn sm soft-amber" onclick="toggleAddPronForm()">+ Từ âm đuôi</button>
+            </div>
+          </div>
+          <div id="add-pron-form" class="hidden subcard stack-sm" style="background:var(--amber-soft); border-color:var(--amber-border);">
+            <div class="eyebrow amber">Thêm từ dễ rơi âm đuôi vào SRS 1–3–7–21</div>
+            <div class="grid-3">
+              <input id="pron-word-inp" class="input" style="background:#fff;" placeholder="Từ/Cụm (VD: growth, small wins)" />
+              <input id="pron-ipa-inp" class="input" style="background:#fff;" placeholder="IPA / Âm (VD: /ɡroʊθ/ · âm /θ/)" />
+              <input id="pron-cue-inp" class="input" style="background:#fff;" placeholder="Mẹo lưỡi/răng (VD: đặt đầu lưỡi giữa 2 răng thổi nhẹ)" />
+            </div>
+            <div class="row">
+              <button class="btn sm primary" onclick="saveCustomPronCard()">+ Lưu vào hàng đợi SRS</button>
+              <button class="btn sm" onclick="toggleAddPronForm()">Đóng</button>
             </div>
           </div>
           <div id="today-filters" class="pill-scroll" style="padding-top:6px; border-top:1px solid var(--border);"></div>
@@ -416,8 +445,8 @@
       <div class="card soft-primary stack-sm">
         <div class="row-between">
           <div>
-            <span class="eyebrow">🧱 Vá nền 15 phút · 4 Tuần (8 buổi)</span>
-            <h2 class="h2" style="margin-top:2px;">Thứ 2: Everyday Activities · Thứ 5: English for Everyone</h2>
+            <span class="eyebrow">🧱 Vá nền 15 phút · Ưu tiên 8 Cấu trúc Cốt lõi (80/20)</span>
+            <h2 class="h2" style="margin-top:2px;">Sửa đúng lỗi thật từ ghi âm · Ổ cắm điền trống 1 chỗ</h2>
           </div>
           <span id="found-progress-badge" class="badge primary">0/8 buổi hoàn thành</span>
         </div>
@@ -465,16 +494,37 @@
 
       <!-- SUB 2: Nói 60s Ẩn Chữ -->
       <div id="practice-studio" class="hidden stack-sm">
+        <div class="card soft-primary stack-sm">
+          <div class="row-between">
+            <div>
+              <span class="eyebrow">🔥 Khởi động miệng 2 phút (Trước khi bấm Thu)</span>
+              <p class="small" style="margin-top:2px;">1) Đọc to 2 cụm mục tiêu 3 lần → 2) Nói ổ cắm điền trống → 3) Bấm Thu ngay, không học thuộc lòng.</p>
+            </div>
+            <div class="row" style="background:#fff; border:1px solid var(--primary-border); padding:5px 9px; border-radius:12px;">
+              <strong id="mouth-warmup-time" style="font-size:16px; color:var(--primary); min-width:44px; text-align:center;">02:00</strong>
+              <button id="mouth-warmup-btn" class="btn sm primary" onclick="toggleMouthWarmup()">Bắt đầu</button>
+              <button class="btn sm" onclick="resetMouthWarmup()" title="Đặt lại 2 phút">↻</button>
+            </div>
+          </div>
+        </div>
+
         <div class="card stack-sm">
           <div class="row-between">
             <span class="small" style="font-weight:700;">Chọn bài học:</span>
             <select id="studio-select" class="select" style="max-width:360px;" onchange="onStudioChange()"></select>
           </div>
           <div class="row-between">
-            <span class="eyebrow">3 Từ khóa Blueprint (Ẩn Mục 3)</span>
-            <span id="studio-angle" class="badge"></span>
+            <span class="eyebrow">3 Từ neo cụ thể (3-Word Pegs · chỉ Danh từ / Động từ)</span>
+            <div class="row" style="gap:5px;">
+              <span id="studio-angle" class="badge"></span>
+              <button class="btn sm" onclick="toggleEditPegs()">✏️ Sửa từ neo</button>
+            </div>
           </div>
           <div id="studio-blueprint" class="row"></div>
+          <div id="studio-pegs-editor" class="hidden row" style="gap:6px;">
+            <input id="studio-pegs-input" class="input" style="flex:1;" placeholder="Nhập 3 từ neo cách nhau bằng dấu phẩy (VD: know, thankful, grow)" />
+            <button class="btn sm primary" onclick="saveStudioPegs()">Lưu</button>
+          </div>
           <div class="subcard" style="background:var(--amber-soft); border-color:var(--amber-border);">
             <div class="eyebrow amber" style="margin-bottom:6px;">3 Câu hỏi mồi phản xạ</div>
             <div id="studio-questions" class="stack-sm" style="gap:6px;"></div>
@@ -488,7 +538,7 @@
             <button id="sdur-90" class="filter-pill" onclick="setStudioDur(90)">90s</button>
           </div>
           <div id="studio-timer-val" style="font-size:42px; font-weight:800; color:var(--primary); line-height:1.1;">60s</div>
-          <p class="small" style="margin:6px 0 14px;">Nói câu ngắn 8–12 từ. Vấp cứ lướt tiếp, không dừng sửa giữa chừng.</p>
+          <p class="small" style="margin:6px 0 14px;">Nói câu ngắn <strong>≤8 từ + từ nối 1 chữ</strong>. Khựng quá 2 giây là nhảy ngay sang từ neo tiếp theo.</p>
           <button id="btn-studio-rec" class="btn lg primary" style="min-width:210px;" onclick="toggleStudioRec()">🎙️ Bắt đầu nói & Thu âm</button>
         </div>
 
@@ -508,6 +558,10 @@
             <audio id="studio-player" controls style="width:100%; height:40px;"></audio>
           </div>
           <div id="studio-checklist" class="row"></div>
+          <div class="subcard stack-sm" style="background:var(--amber-soft); border-color:var(--amber-border);">
+            <div class="eyebrow amber">🎯 3 Điểm chốt Phát âm cá nhân (Tự check sau khi nghe lại)</div>
+            <div id="studio-pron-checks" class="stack-sm" style="gap:6px;"></div>
+          </div>
           <div style="border-top:1px solid var(--border); padding-top:10px;">
             <button class="btn sm soft-primary full" onclick="toggleStudioReveal()">👁️ Hiện / Ẩn Mục 3 để đối chiếu</button>
             <div id="studio-muc3" class="hidden subcard stack-sm" style="margin-top:10px; font-size:13px;"></div>
@@ -608,10 +662,11 @@
 
     <!-- ==================== TAB 4: KHO & KHUNG ==================== -->
     <section id="tab-vault" class="hidden stack">
-      <div class="seg-bar cols-3">
-        <button id="vnav-lessons" class="seg-btn active" onclick="switchVaultSub('lessons')">📖 Kho Bài học & Reading</button>
-        <button id="vnav-frames" class="seg-btn" onclick="switchVaultSub('frames')">🧩 5 Khung câu & 6 Cụm nối</button>
-        <button id="vnav-merge" class="seg-btn" onclick="switchVaultSub('merge')">🔌 Cầu nối JSON v2</button>
+      <div class="seg-bar cols-4">
+        <button id="vnav-lessons" class="seg-btn active" onclick="switchVaultSub('lessons')">📖 Bài học & Reading</button>
+        <button id="vnav-frames" class="seg-btn" onclick="switchVaultSub('frames')">🧩 3 Bộ Xương & Khung</button>
+        <button id="vnav-merge" class="seg-btn" onclick="switchVaultSub('merge')">🔌 Nạp JSON v2</button>
+        <button id="vnav-review" class="seg-btn" onclick="switchVaultSub('review')">📊 Chấm chặng</button>
       </div>
 
       <!-- SUB 1: Kho Bài học & Reading -->
@@ -623,8 +678,29 @@
         <div id="vault-lessons-list" class="stack-sm"></div>
       </div>
 
-      <!-- SUB 2: 5 Khung câu, 6 Cụm nối & 3 Angle Cutters -->
+      <!-- SUB 2: 3 Bộ Xương, 6 Từ nối 1 chữ & 5 Khung câu -->
       <div id="vault-frames" class="hidden stack-sm">
+        <div class="card soft-primary stack-sm">
+          <span class="eyebrow">🦴 3 Bộ Xương Câu Cốt Lõi (80% giao tiếp hằng ngày)</span>
+          <p class="small">Khi bí ý hoặc đang trả lời phản xạ nhanh, chỉ cần quay về 1 trong 3 khung ngắn ≤8 từ này:</p>
+          <div class="grid-3">
+            <div class="skeleton-card stack-sm" style="gap:5px;">
+              <strong style="color:var(--primary); font-size:14.5px;">1. I'm + [cảm giác / trạng thái]</strong>
+              <div class="ex-row"><button class="spk-btn" data-speak="I'm at peace with my pace.">🔊</button><span class="small" style="color:var(--text);">I'm at peace with my pace.</span></div>
+              <div class="ex-row"><button class="spk-btn" data-speak="I'm thankful for my health.">🔊</button><span class="small" style="color:var(--text);">I'm thankful for my health.</span></div>
+            </div>
+            <div class="skeleton-card stack-sm" style="gap:5px;">
+              <strong style="color:var(--primary); font-size:14.5px;">2. I + [động từ] + [tân ngữ]</strong>
+              <div class="ex-row"><button class="spk-btn" data-speak="I stick with my morning run.">🔊</button><span class="small" style="color:var(--text);">I stick with my morning run.</span></div>
+              <div class="ex-row"><button class="spk-btn" data-speak="I focus on small wins.">🔊</button><span class="small" style="color:var(--text);">I focus on small wins.</span></div>
+            </div>
+            <div class="skeleton-card stack-sm" style="gap:5px;">
+              <strong style="color:var(--primary); font-size:14.5px;">3. It's / It makes me + [tính/động từ]</strong>
+              <div class="ex-row"><button class="spk-btn" data-speak="It makes me feel calm.">🔊</button><span class="small" style="color:var(--text);">It makes me feel calm.</span></div>
+              <div class="ex-row"><button class="spk-btn" data-speak="It's simple, and it works.">🔊</button><span class="small" style="color:var(--text);">It's simple, and it works.</span></div>
+            </div>
+          </div>
+        </div>
         <div class="card stack-sm">
           <span class="eyebrow">5 Khung câu giao tiếp hằng ngày</span>
           <div id="frames-picker" class="stack-sm"></div>
@@ -685,16 +761,14 @@
           </details>
         </div>
       </div>
-    </section>
-
-    <!-- ==================== TAB 5: MỞ RỘNG & REVIEW ==================== -->
-    <section id="tab-explore" class="hidden stack">
-      <div class="seg-bar cols-4">
-        <button id="enav-review" class="seg-btn active" onclick="switchExploreSub('review')">📊 Review & Chặng</button>
-        <button id="enav-menu" class="seg-btn" onclick="switchExploreSub('menu')">📅 Thực đơn tuần</button>
-        <button id="enav-channels" class="seg-btn" onclick="switchExploreSub('channels')">🌐 Kho kênh</button>
-        <button id="enav-lens" class="seg-btn" onclick="switchExploreSub('lens')">🔎 4 Lăng kính</button>
-      </div>
+      <!-- SUB 4: Chấm chặng & Mở rộng -->
+      <div id="vault-review" class="hidden stack-sm">
+        <div class="seg-bar cols-4">
+          <button id="enav-review" class="seg-btn active" onclick="switchExploreSub('review')">📊 Chấm chặng</button>
+          <button id="enav-menu" class="seg-btn" onclick="switchExploreSub('menu')">📅 Thực đơn tuần</button>
+          <button id="enav-channels" class="seg-btn" onclick="switchExploreSub('channels')">🌐 Kho kênh</button>
+          <button id="enav-lens" class="seg-btn" onclick="switchExploreSub('lens')">🔎 4 Lăng kính</button>
+        </div>
 
       <!-- SUB 1 (DEFAULT): Review & Chặng -->
       <div id="explore-review" class="stack-sm">
@@ -808,18 +882,18 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
   </main>
 
   <!-- ==================== MOBILE BOTTOM NAV ==================== -->
   <nav class="mobile-nav">
-    <div class="mobile-nav-grid">
+    <div class="mobile-nav-grid cols-4">
       <button id="mnav-today" class="mobile-nav-btn active" onclick="switchTab('today')"><span class="ico">☀️</span><span>Hôm nay</span></button>
       <button id="mnav-foundation" class="mobile-nav-btn" onclick="switchTab('foundation')"><span class="ico">🧱</span><span>Vá nền</span></button>
       <button id="mnav-practice" class="mobile-nav-btn" onclick="switchTab('practice')"><span class="ico">🎙️</span><span>Phòng Tập</span></button>
-      <button id="mnav-vault" class="mobile-nav-btn" onclick="switchTab('vault')"><span class="ico">📚</span><span>Kho</span></button>
-      <button id="mnav-explore" class="mobile-nav-btn" onclick="switchTab('explore')"><span class="ico">🧭</span><span>Review</span></button>
+      <button id="mnav-vault" class="mobile-nav-btn" onclick="switchTab('vault')"><span class="ico">📚</span><span>Kho & Review</span></button>
     </div>
   </nav>
 
@@ -857,10 +931,37 @@
   <div id="backup-modal" class="hidden modal-backdrop" onclick="if(event.target===this) closeBackupModal()">
     <div class="modal-box stack-sm">
       <div class="row-between">
-        <h3 class="h2">💾 Sao lưu & Đưa web lên Internet</h3>
+        <h3 class="h2">☁️ Đồng bộ đa thiết bị & Sao lưu</h3>
         <button class="btn sm" onclick="closeBackupModal()">✕</button>
       </div>
-      <p class="small">Xuất toàn bộ tiến độ SRS, bài học, Vá nền 15p, Thực đơn tuần và Nhật ký thành 1 file <code>.json</code> để chuyển giữa điện thoại & máy tính bảng.</p>
+
+      <!-- GitHub Gist Auto-Sync -->
+      <div class="subcard stack-sm" style="background:var(--primary-soft); border-color:var(--primary-border);">
+        <div class="row-between">
+          <strong style="color:var(--primary); font-size:13.5px;">☁️ Đồng bộ tự động qua GitHub Gist (Miễn phí)</strong>
+          <span id="sync-status-badge" class="badge">Chưa kết nối</span>
+        </div>
+        <p class="small">Tự động đồng bộ Bài học, Lịch SRS 1–3–7–21, Vá nền và Từ neo giữa <strong>Điện thoại · Honor Pad · Máy tính</strong>. Token chỉ lưu riêng trên máy bạn, không bao giờ gửi vào file sao lưu.</p>
+        <input id="sync-token-inp" type="password" class="input" style="background:#fff;" placeholder="Dán GitHub Token (chỉ cần quyền gist)..." />
+        <input id="sync-gist-inp" class="input" style="background:#fff; font-size:12px;" placeholder="Gist ID (để trống: tự tìm hoặc tự tạo Gist riêng tư)" />
+        <div class="row" style="gap:6px;">
+          <button id="btn-sync-connect" class="btn sm primary" onclick="syncConnectOrRun()">☁️ Kết nối & Đồng bộ ngay</button>
+          <button id="btn-sync-pull" class="btn sm soft-primary hidden" onclick="syncPullFromGist(true)">⬇️ Kéo về</button>
+          <button id="btn-sync-push" class="btn sm soft-amber hidden" onclick="syncPushToGist(true)">⬆️ Đẩy lên</button>
+          <button id="btn-sync-off" class="btn sm soft-danger hidden" onclick="syncDisconnect()">Ngắt</button>
+        </div>
+        <div id="sync-meta-msg" class="small" style="color:var(--text-muted);"></div>
+        <details>
+          <summary><span class="small" style="color:var(--primary);">📖 Cách lấy GitHub Token trong 1 phút (chỉ làm 1 lần)</span><span class="small">▾</span></summary>
+          <div class="stack-sm small" style="margin-top:6px; gap:4px; color:var(--text);">
+            <p><strong>1.</strong> Vào <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:700; text-decoration:underline;">github.com/settings/tokens/new ↗</a> (đăng nhập tài khoản <code>ngocmyvn</code>).</p>
+            <p><strong>2.</strong> Đặt tên <code>SpeakingReflexSync</code> → Expiration chọn <strong>No expiration</strong> → chỉ tick đúng 1 ô duy nhất: <strong><code>gist</code></strong> → bấm <strong>Generate token</strong>.</p>
+            <p><strong>3.</strong> Copy mã <code>ghp_...</code> dán vào ô trên ở Điện thoại, Honor Pad và Máy tính → bấm <strong>Kết nối & Đồng bộ ngay</strong> (máy thứ 2 trở đi tự nhận diện cùng 1 Gist, không cần copy Gist ID).</p>
+          </div>
+        </details>
+      </div>
+
+      <p class="small">Hoặc sao lưu / khôi phục thủ công bằng file <code>.json</code>:</p>
       <div class="grid-2">
         <button class="btn primary full" onclick="exportFullBackup()">⬇️ Xuất sao lưu (.json)</button>
         <label class="btn soft-primary full" style="cursor:pointer;">
@@ -1008,7 +1109,7 @@
       { id: 5, tpl: 'At the end of the day, [X] helps me [result].', fields: [['X','daily practice'],['result','feel at peace']], build: v => `At the end of the day, ${v.X} helps me ${v.result}.` }
     ];
 
-    const CONNECTORS = ['Không dùng', 'Actually,', 'The thing is,', 'On top of that,', 'Honestly,', "That's why", 'Looking back,'];
+    const CONNECTORS = ['Không dùng', 'Still,', 'So,', 'Honestly,', 'Actually,', 'Also,', "That's why"];
 
     const ANGLE_CUTTERS = [
       { name: 'Before -> Now', desc: 'So sánh thói quen/suy nghĩ cũ và hiện tại.', sample: "I used to worry a lot, but now I feel at peace." },
@@ -1228,6 +1329,157 @@
       }
     ];
 
+
+    const CORE8_DIAGNOSTIC_SESSIONS = [{"id": "w5-tue", "group": "core8", "week": 1, "day": "Cốt lõi 1/8", "shortLabel": "T1·T3: 3 bộ xương câu (I'm / I + V / It's)", "title": "T1·T3: 3 bộ xương câu (I'm / I + V / It's)", "mode": "efe_structure", "unitInfo": "English for Everyone L2 - Basic Sentences (I'm / I + V / It's)", "chunks": [{"phrase": "I'm awake", "display": "I'm‿awake", "ipa": "/aɪm əˈweɪk/", "stress": "WAKE", "linking": "m‿ə", "trigger": "not sleeping anymore; keep crisp final /k/ (đã tỉnh giấc) | Simple: I'm up", "sample": "I'm awake. It's quiet.", "slot_frame": "I'm awake at [___].", "swaps": ["5 AM", "sunrise", "6 AM sharp", "dawn"]}, {"phrase": "sit still", "display": "sit still", "ipa": "/sɪt stɪl/", "stress": "STILL", "linking": "t‿s", "trigger": "to stay calm and not move during meditation (ngồi yên) | Simple: don't move", "sample": "I sit still. It's peaceful.", "slot_frame": "I sit still for [___].", "swaps": ["10 minutes", "half an hour", "a quiet moment", "my morning meditation"]}, {"phrase": "stuck in traffic", "display": "stuck‿in traffic", "ipa": "/stʌk ɪn ˈtræfɪk/", "stress": "STUCK", "linking": "k‿ɪ", "trigger": "unable to move because of many cars (bị kẹt xe) | Simple: in bad traffic", "sample": "I'm stuck in traffic. It's noisy.", "slot_frame": "I'm stuck in traffic [___].", "swaps": ["on my way home", "near the park", "every evening", "in the rain"]}, {"phrase": "change my clothes", "display": "change my clothes", "ipa": "/tʃeɪndʒ maɪ kloʊz/", "stress": "CLOTHES", "linking": "smooth", "trigger": "to put on different clothes; plural always (thay quần áo) | Simple: put on fresh clothes", "sample": "I'm changing my clothes.", "slot_frame": "I change my clothes after [___].", "swaps": ["my morning run", "work", "the rain", "a long walk"]}], "prompts": ["Morning wake-up: I'm... / I... / It's...", "Checking your phone: I'm... / I... / It's...", "Drinking water (no 'a water'): I'm... / I... / It's...", "Stuck in traffic: I'm... / I... / It's...", "Meditation in the living room: I'm... / I... / It's..."], "speakPrompt": "Chọn 2–3 cụm trên, nói 45–60s về đời thật của bạn (câu ≤8 từ + từ nối 1 chữ)."}, {"id": "w5-thu", "group": "core8", "week": 1, "day": "Cốt lõi 2/8", "shortLabel": "T1·T5: Quá khứ đơn kể chuyện (V-ed / bất quy tắc)", "title": "T1·T5: Quá khứ đơn kể chuyện (V-ed / bất quy tắc)", "mode": "everyday_activities", "unitInfo": "English for Everyone L2 - Past Simple Storytelling", "chunks": [{"phrase": "argued with", "display": "argued with", "ipa": "/ˈɑːrɡjuːd wɪð/", "stress": "AR-gued", "linking": "d‿w", "trigger": "disagreed angrily with someone in the past (đã cãi nhau với) | Simple: fought with", "sample": "I argued with my sister. I felt stressed.", "slot_frame": "Yesterday, I argued with [___].", "swaps": ["my sister", "a friend", "myself", "a coworker"]}, {"phrase": "went home", "display": "went home", "ipa": "/wɛnt hoʊm/", "stress": "HOME", "linking": "smooth", "trigger": "returned to your house in the past (đã về nhà) | Simple: got home", "sample": "I ran fast. Then I went home.", "slot_frame": "I finished [___]. Then I went home.", "swaps": ["my run", "my errands", "my shift", "coffee"]}, {"phrase": "spent an hour", "display": "spent‿an‿hour", "ipa": "/spɛnt ən ˈaʊər/", "stress": "HOUR", "linking": "t‿ə, n‿aʊ", "trigger": "used sixty minutes doing something in the past (đã dành một tiếng) | Simple: used one hour", "sample": "I spent an hour studying charts.", "slot_frame": "I spent an hour [___].", "swaps": ["studying charts", "walking outside", "practicing English", "reading a sutra"]}, {"phrase": "felt calm", "display": "felt calm", "ipa": "/fɛlt kɑːm/", "stress": "CALM", "linking": "smooth", "trigger": "experienced peace in the past (đã thấy bình tĩnh) | Simple: was calm", "sample": "I meditated. I felt calm after.", "slot_frame": "I [___]. I felt calm after.", "swaps": ["meditated", "took a walk", "breathed deeply", "wrote it down"]}], "prompts": ["Tell 1 thing that happened this morning (past simple).", "Tell about your run or walk yesterday.", "Tell about a stressful moment this week.", "Tell what you ate for dinner yesterday.", "Tell 1 thing you did before bed last night."], "speakPrompt": "Chọn 2–3 cụm trên, nói 45–60s về đời thật của bạn (câu ≤8 từ + từ nối 1 chữ)."}, {"id": "w6-tue", "group": "core8", "week": 2, "day": "Cốt lõi 3/8", "shortLabel": "T2·T3: Cầu nối make / let / help + O", "title": "T2·T3: Cầu nối make / let / help + O", "mode": "efe_structure", "unitInfo": "English for Everyone L2/L3 - Causative Verb Patterns", "chunks": [{"phrase": "makes me calm", "display": "makes me calm", "ipa": "/meɪks mi kɑːm/", "stress": "MAKES, CALM", "linking": "smooth", "trigger": "causes me to feel peaceful; no 'being' after object (giúp tôi bình tĩnh) | Simple: keeps me calm", "sample": "Meditation makes me calm.", "slot_frame": "[___] makes me calm.", "swaps": ["Meditation", "A quiet morning", "Deep breathing", "A park walk"]}, {"phrase": "lets me stay", "display": "lets me stay", "ipa": "/lɛts mi steɪ/", "stress": "STAY", "linking": "smooth", "trigger": "allows me to remain; bare verb after object (cho phép tôi giữ) | Simple: helps me stay", "sample": "Investing lets me stay free.", "slot_frame": "[___] lets me stay free.", "swaps": ["Investing", "A simple life", "Good discipline", "Remote work"]}, {"phrase": "helps me grow", "display": "helps me grow", "ipa": "/hɛlps mi ɡroʊ/", "stress": "GROW", "linking": "smooth", "trigger": "supports me to improve; drop 'to' in US English (giúp tôi tiến bộ) | Simple: makes me better", "sample": "English helps me grow every day.", "slot_frame": "[___] helps me grow every day.", "swaps": ["English", "Reading", "Daily practice", "Honest feedback"]}, {"phrase": "puts me in charge of", "display": "puts me‿in charge‿of", "ipa": "/pʊts mi ɪn tʃɑːrdʒ əv/", "stress": "CHARGE", "linking": "i‿ɪ, dʒ‿ə", "trigger": "gives me control over something (giúp tôi làm chủ) | Simple: lets me control", "sample": "Investing puts me in charge of my time.", "slot_frame": "My routine puts me in charge of [___].", "swaps": ["my time", "my energy", "my day", "my risk"]}], "prompts": ["What makes you calm on busy days? (no 'being')", "What makes you stressed after work?", "What lets you control your own schedule?", "What helps you sleep well at night?", "What helps you stay patient in trading?"], "speakPrompt": "Chọn 2–3 cụm trên, nói 45–60s về đời thật của bạn (câu ≤8 từ + từ nối 1 chữ)."}, {"id": "w6-thu", "group": "core8", "week": 2, "day": "Cốt lõi 4/8", "shortLabel": "T2·T5: Giới từ & sở thích + V-ing", "title": "T2·T5: Giới từ & sở thích + V-ing", "mode": "efe_structure", "unitInfo": "English for Everyone L2 - Gerunds After Prepositions & Verbs", "chunks": [{"phrase": "about being", "display": "about being", "ipa": "/əˈbaʊt ˈbiːɪŋ/", "stress": "BOUT, BE-ing", "linking": "smooth", "trigger": "always V-ing after 'about', never 'to be' (về việc trở thành/là) | Simple: about how I live", "sample": "Happiness isn't about being rich.", "slot_frame": "Happiness isn't about being [___].", "swaps": ["rich", "perfect", "busy", "famous"]}, {"phrase": "love meditating", "display": "love meditating", "ipa": "/lʌv ˈmɛdɪteɪtɪŋ/", "stress": "MED-i-tat-ing", "linking": "smooth", "trigger": "enjoy sitting quietly to observe the mind (thích ngồi thiền) | Simple: enjoy sitting still", "sample": "I love meditating in the morning.", "slot_frame": "I love meditating [___].", "swaps": ["in the morning", "before work", "at the park", "before bed"]}, {"phrase": "stop worrying", "display": "stop worrying", "ipa": "/stɑːp ˈwɜːriɪŋ/", "stress": "WOR-ry-ing", "linking": "smooth", "trigger": "end anxious thoughts; V-ing after 'stop' (ngừng lo lắng) | Simple: don't worry", "sample": "I try to stop worrying about small things.", "slot_frame": "I try to stop worrying about [___].", "swaps": ["small things", "the market", "the future", "other people"]}, {"phrase": "good at", "display": "good‿at", "ipa": "/ɡʊd æt/", "stress": "GOOD", "linking": "d‿æ", "trigger": "skilled at doing something; follow with V-ing (giỏi về việc) | Simple: able to", "sample": "I'm getting good at staying patient.", "slot_frame": "I'm getting good at [___].", "swaps": ["staying patient", "speaking short", "letting go", "keeping calm"]}], "prompts": ["Happiness isn't about [V-ing]. It's about [V-ing].", "Name 2 things you love doing every morning (parallel V-ing).", "What should you stop doing when trading?", "What are you good at doing in daily life?", "Finish: I'm tired of [V-ing]."], "speakPrompt": "Chọn 2–3 cụm trên, nói 45–60s về đời thật của bạn (câu ≤8 từ + từ nối 1 chữ)."}, {"id": "w7-tue", "group": "core8", "week": 3, "day": "Cốt lõi 5/8", "shortLabel": "T3·T3: Âm đuôi /s/, /z/ ở Hiện tại đơn", "title": "T3·T3: Âm đuôi /s/, /z/ ở Hiện tại đơn", "mode": "everyday_activities", "unitInfo": "English for Everyday Activities - Daily Habits (3rd Person -s)", "chunks": [{"phrase": "keeps me grounded", "display": "keeps me grounded", "ipa": "/kiːps mi ˈɡraʊndɪd/", "stress": "KEEPS, GROUND-ed", "linking": "smooth", "trigger": "helps me stay calm and balanced; hit final /s/ (giữ tâm vững) | Simple: keeps me calm", "sample": "My morning walk keeps me grounded.", "slot_frame": "[___] keeps me grounded.", "swaps": ["My morning walk", "Gratitude", "Meditation", "My simple routine"]}, {"phrase": "takes time", "display": "takes time", "ipa": "/teɪks taɪm/", "stress": "TIME", "linking": "s‿t", "trigger": "needs patience and many days; hit final /s/ (cần thời gian) | Simple: is slow", "sample": "Learning English takes time.", "slot_frame": "[___] takes time.", "swaps": ["Learning English", "Real growth", "Building discipline", "Healing"]}, {"phrase": "gives me freedom", "display": "gives me freedom", "ipa": "/ɡɪvz mi ˈfriːdəm/", "stress": "FREE-dom", "linking": "smooth", "trigger": "provides independence; clear /z/ ending (mang lại tự do) | Simple: lets me be free", "sample": "My work gives me freedom.", "slot_frame": "[___] gives me freedom.", "swaps": ["My work", "Good health", "Simple living", "Financial discipline"]}, {"phrase": "matters most", "display": "matters most", "ipa": "/ˈmætərz moʊst/", "stress": "MAT-ters MOST", "linking": "smooth", "trigger": "is the most important thing; clear /z/ and /st/ (quan trọng nhất) | Simple: is #1", "sample": "Peace of mind matters most.", "slot_frame": "[___] matters most to me.", "swaps": ["Peace of mind", "Good health", "Family", "Daily consistency"]}], "prompts": ["Say 1 sentence about what keeps you grounded (hit /s/).", "Say 1 skill that takes time (hit /s/).", "Say 1 habit that gives you energy (hit /z/).", "Say what matters most in your life (hit /z/ and /st/).", "Say 1 thing that makes your mom smile (hit /s/)."], "speakPrompt": "Chọn 2–3 cụm trên, nói 45–60s về đời thật của bạn (câu ≤8 từ + từ nối 1 chữ)."}, {"id": "w7-thu", "group": "core8", "week": 3, "day": "Cốt lõi 6/8", "shortLabel": "T3·T5: Tách câu tương phản (bỏ even though... but...)", "title": "T3·T5: Tách câu tương phản (bỏ even though... but...)", "mode": "efe_structure", "unitInfo": "English for Everyone L3 - Short Contrast & Glue Words", "chunks": [{"phrase": "Still,", "display": "Still,", "ipa": "/stɪl/", "stress": "STILL", "linking": "standalone", "trigger": "despite that; starts a fresh short sentence (dù vậy) | Simple: But", "sample": "It's not easy. Still, I stick with it.", "slot_frame": "It's not easy. Still, I [___].", "swaps": ["stick with it", "keep going", "stay calm", "show up daily"]}, {"phrase": "Honestly,", "display": "Honestly,", "ipa": "/ˈɑːnɪstli/", "stress": "HON-est-ly", "linking": "standalone", "trigger": "to be truthful; smooth sentence opener (thật lòng mà nói) | Simple: Actually", "sample": "Honestly, I feel peaceful today.", "slot_frame": "Honestly, I feel [___] today.", "swaps": ["peaceful", "grateful", "more confident", "a bit tired"]}, {"phrase": "That's why", "display": "That's why", "ipa": "/ðæts waɪ/", "stress": "WHY", "linking": "s‿w", "trigger": "shows the result clearly in a new sentence (đó là lý do) | Simple: So", "sample": "I want freedom. That's why I trade.", "slot_frame": "I want [___]. That's why I practice.", "swaps": ["freedom", "clarity", "inner peace", "fluency"]}, {"phrase": "Also,", "display": "Also,", "ipa": "/ˈɔːlsoʊ/", "stress": "AL-so", "linking": "standalone", "trigger": "adds one more idea cleanly (ngoài ra) | Simple: Plus", "sample": "I love English. Also, I love traveling.", "slot_frame": "I love English. Also, I love [___].", "swaps": ["traveling", "running", "meditation", "good books"]}], "prompts": ["Investing is hard. [Still,] ...", "I used to feel stressed. [Honestly,] ...", "I love learning. [That's why] ...", "I meditate every day. [Also,] ...", "Running makes my legs sore. [Still,] ..."], "speakPrompt": "Chọn 2–3 cụm trên, nói 45–60s về đời thật của bạn (câu ≤8 từ + từ nối 1 chữ)."}, {"id": "w8-tue", "group": "core8", "week": 4, "day": "Cốt lõi 7/8", "shortLabel": "T4·T3: Phủ định dứt khoát (can vs can't, don't, didn't)", "title": "T4·T3: Phủ định dứt khoát (can vs can't, don't, didn't)", "mode": "efe_structure", "unitInfo": "English for Everyone L2 - Clear Negatives & Final /t/", "chunks": [{"phrase": "can't control", "display": "can't control", "ipa": "/kænt kənˈtroʊl/", "stress": "CAN'T, TROL", "linking": "t‿k", "trigger": "not able to manage; stress CAN'T and stop /t/ (không thể kiểm soát) | Simple: cannot control", "sample": "I can't control the market.", "slot_frame": "I can't control [___].", "swaps": ["the market", "other people", "the weather", "the past"]}, {"phrase": "don't chase", "display": "don't chase", "ipa": "/doʊnt tʃeɪs/", "stress": "DON'T, CHASE", "linking": "t‿tʃ", "trigger": "avoid running after fast moves or trends (không chạy theo) | Simple: don't run after", "sample": "I don't chase big trades.", "slot_frame": "I don't chase [___] anymore.", "swaps": ["big trades", "perfection", "fast results", "big claims"]}, {"phrase": "didn't quit", "display": "didn't quit", "ipa": "/ˈdɪdənt kwɪt/", "stress": "DID-n't, QUIT", "linking": "t‿k", "trigger": "did not stop trying in the past (đã không bỏ cuộc) | Simple: kept going", "sample": "I failed once. Still, I didn't quit.", "slot_frame": "It was hard. Still, I didn't quit [___].", "swaps": ["my run", "my English", "my plan", "learning"]}, {"phrase": "isn't about", "display": "isn't‿about", "ipa": "/ˈɪzənt əˈbaʊt/", "stress": "IS-n't, BOUT", "linking": "t‿ə", "trigger": "does not depend on; follow with V-ing (không nằm ở) | Simple: doesn't mean", "sample": "Happiness isn't about having more.", "slot_frame": "To me, life isn't about [___].", "swaps": ["having more", "being perfect", "rushing", "proving myself"]}], "prompts": ["Say 1 thing you CAN'T control (stress CAN'T).", "Say 1 thing you DON'T do when angry.", "Say 1 hard thing you DIDN'T quit.", "Say 1 thing happiness ISN'T about (+ V-ing).", "Contrast: I can control [X]. I can't control [Y]."], "speakPrompt": "Chọn 2–3 cụm trên, nói 45–60s về đời thật của bạn (câu ≤8 từ + từ nối 1 chữ)."}, {"id": "w8-thu", "group": "core8", "week": 4, "day": "Cốt lõi 8/8", "shortLabel": "T4·T5: Tổng hợp 5 tình huống đời thật (≤8 từ/câu)", "title": "T4·T5: Tổng hợp 5 tình huống đời thật (≤8 từ/câu)", "mode": "everyday_activities", "unitInfo": "Personal Synthesis Review - Weeks 5 to 8", "chunks": [{"phrase": "at peace with", "display": "at peace with", "ipa": "/æt piːs wɪð/", "stress": "PEACE", "linking": "t‿p", "trigger": "calm and accepting of your situation (bình yên với) | Simple: okay with", "sample": "I'm at peace with my life.", "slot_frame": "I'm at peace with [___].", "swaps": ["my life", "my pace", "my past", "this quiet morning"]}, {"phrase": "stick with it", "display": "stick with‿it", "ipa": "/stɪk wɪð ɪt/", "stress": "STICK", "linking": "ð‿ɪ", "trigger": "keep going even when hard (kiên trì theo đuổi) | Simple: keep doing it", "sample": "It's hard. Still, I stick with it.", "slot_frame": "My goal is [___]. I'll stick with it.", "swaps": ["fluency", "daily running", "clean trading", "inner peace"]}, {"phrase": "give back", "display": "give back", "ipa": "/ɡɪv bæk/", "stress": "BACK", "linking": "smooth", "trigger": "help others or volunteer (phụng sự, cho đi) | Simple: help people", "sample": "I love to give back on Saturdays.", "slot_frame": "I love to give back to [___].", "swaps": ["my community", "my family", "new learners", "people around me"]}], "prompts": ["Your morning routine (3 short sentences, past or present).", "Your family moment this week (use past simple).", "Your investing discipline (use 'can't control' + 'Still,').", "Your Saturday volunteering (use 'give back' + 'makes me').", "Your view of happiness (use 'isn't about + V-ing')."], "speakPrompt": "Chọn 2–3 cụm trên, nói 45–60s về đời thật của bạn (câu ≤8 từ + từ nối 1 chữ)."}];
+
+    const DEFAULT_PRONUNCIATION_CARDS = [
+      { id: 'p-peace', phrase: 'peace', ipa: '/piːs/', stress: 'Âm đuôi /s/', cue: 'Xì nhẹ đầu lưỡi sau răng cửa trên, không nuốt đuôi /s/ (tránh nghe thành pea).', sample: "I'm at peace with my pace." },
+      { id: 'p-small-wins', phrase: 'small wins', ipa: '/smɔːl wɪnz/', stress: 'Âm đuôi /z/', cue: 'Rung nhẹ cổ họng ở đuôi /z/ trong "wins" để số nhiều nghe rõ và tự nhiên.', sample: 'I celebrate small wins every day.' },
+      { id: 'p-risk', phrase: 'risk', ipa: '/rɪsk/', stress: 'Cụm đuôi /sk/', cue: 'Xì /s/ rồi bật nhẹ /k/ dứt khoát ở cuối (risk, không rơi thành ris).', sample: 'I manage my risk before I enter.' },
+      { id: 'p-thankful', phrase: 'thankful', ipa: '/ˈθæŋkfəl/', stress: 'Âm /θ/ + /k/', cue: 'Đặt đầu lưỡi giữa 2 răng thổi nhẹ /θ/, rồi bật rõ /k/ trước -ful.', sample: "I'm thankful for my health." },
+      { id: 'p-growth', phrase: 'growth', ipa: '/ɡroʊθ/', stress: 'Âm đuôi /θ/', cue: 'Giữ nguyên âm tròn /oʊ/ rồi đưa nhẹ đầu lưỡi ra giữa 2 răng thổi hơi /θ/.', sample: 'Daily practice brings steady growth.' },
+      { id: 'p-health', phrase: 'health', ipa: '/hɛlθ/', stress: 'Âm /l/ + /θ/', cue: 'Đẩy lưỡi lên /l/ rồi thổi nhẹ /θ/ ở cuối (không nuốt thành heo).', sample: 'Good health comes from simple habits.' },
+      { id: 'p-lifelong', phrase: 'lifelong', ipa: '/ˈlaɪflɔːŋ/', stress: 'Âm giữa /f/', cue: 'Răng trên chạm nhẹ môi dưới tạo hơi /f/ rõ giữa life-long.', sample: 'Learning English is a lifelong habit.' },
+      { id: 'p-cant', phrase: "can vs. can't", ipa: '/kən/ vs /kænt/', stress: 'Nhấn âm + bật /t/', cue: 'Can đọc lướt nhẹ /kən/; Can\'t mở rộng miệng /kæ/ và chặn/bật rõ đuôi /t/.', sample: "I can't control the market, but I can control my risk." }
+    ];
+
+    const DEFAULT_PRON_CHECKPOINTS = [
+      'Giữ rõ âm đuôi /s/, /z/, /sk/ (peace, small wins, risk)',
+      'Đặt lưỡi rõ âm /θ/ & /k/ (thankful, growth, health)',
+      'Câu ngắn ≤8 từ + dùng từ nối 1 chữ (Still, So, Honestly...)'
+    ];
+
+
+    const KINH_77_LESSON = {
+      id: 'mn-77-inner-peace',
+      category: '02 - Phật Pháp & Thiền định',
+      subtopic: 'Majjhima Nikaya 77: Inner Peace Over Outward Appearances',
+      source: 'Kinh Trung Bộ 77 (Mahāsakuludāyisutta) & bài giảng Kinh 77.m4a',
+      angle: 'Myth -> Reality',
+      frame: "To me, [X] isn't about [A]. It's about [B].",
+      blueprint: ['outward appearance', 'calm mind', 'seawater metaphor'],
+      chunks: [
+        {
+          phrase: 'get caught up in',
+          display: 'get caught‿up‿in',
+          ipa: '/ɡɛt kɔːt ʌp ɪn/',
+          stress: 'CAUGHT UP',
+          linking: 't‿ʌ, p‿ɪ',
+          trigger: 'to become too focused or trapped in something (bị cuốn vào / mắc kẹt vào) | Simple: care too much about',
+          slot_frame: "I try not to get caught up in [___].",
+          swaps: ['what people think', 'the noise', 'small drama', 'outward appearances'],
+          examples: {
+            life: "Don't get caught up in what people think of you.",
+            dhamma: "I don't get caught up in how people look.",
+            trading: 'I got caught up in the noise and missed my plan.'
+          }
+        },
+        {
+          phrase: 'let go of',
+          display: 'let‿go‿of',
+          ipa: '/lɛt ɡoʊ əv/',
+          stress: 'GO',
+          linking: 'oʊ‿ə',
+          trigger: 'to stop holding onto a feeling, habit, or expectation (buông bỏ / thôi bám víu) | Simple: stop holding onto / drop',
+          slot_frame: "I'm learning to let go of [___].",
+          swaps: ['anger', 'FOMO', 'old regrets', "things I can't control"],
+          examples: {
+            life: "I'm learning to let go of things I can't control.",
+            dhamma: 'A peaceful person can let go of negative feelings.',
+            trading: 'Let go of FOMO before you place a trade.'
+          }
+        },
+        {
+          phrase: 'when things get tough',
+          display: 'when things get‿tough',
+          ipa: '/wɛn θɪŋz ɡɛt tʌf/',
+          stress: 'THINGS, TOUGH',
+          linking: 't‿t',
+          trigger: 'when a situation becomes difficult or stressful (khi mọi chuyện trở nên khó khăn) | Simple: when hard things happen',
+          slot_frame: 'I try to [___] when things get tough.',
+          swaps: ['stay patient', 'breathe deeply', 'stick to my rules', 'let go of anger'],
+          examples: {
+            life: 'I try to stay patient when things get tough.',
+            dhamma: 'A peaceful person can let go of anger when things get tough.',
+            trading: 'Stick to your rules when things get tough.'
+          }
+        }
+      ],
+      recap: {
+        date: '2026-12-28',
+        core_idea: "Real peace doesn't come from how you look on the outside. It comes from a calm, free mind inside.",
+        frame_used: "To me, [X] isn't about [A]. It's about [B]. / Whenever [situation], I try to [action].",
+        refined_ideas: [
+          "I don't get caught up in how people look.",
+          'I care more about how they live and treat others.',
+          'To me, a peaceful person can let go of negative feelings when things get tough.',
+          'Whenever someone criticizes me, I try to calm down first.',
+          "Once I'm calm, I check if what they said is right. If it is, I'll fix it.",
+          'The seawater metaphor encourages me to practice every day, because I can feel at peace right away.'
+        ],
+        flow_lines: [
+          "I don't get caught up in how people look.",
+          'I care more about how they live and treat others.',
+          'To me, a peaceful person can let go of negative feelings when things get tough.',
+          'Whenever someone criticizes me, I try to calm down first.',
+          "Once I'm calm, I check if what they said is right. If it is, I'll fix it.",
+          'The seawater metaphor encourages me to practice every day, because I can feel at peace right away.'
+        ],
+        upgrades: [
+          {
+            original: 'Their experience is not important. I just caught up in how they live.',
+            upgraded: "I don't get caught up in how people look. I care more about how they live and treat others.",
+            note: 'Phân biệt appearance (vẻ bề ngoài) vs. experience (kinh nghiệm); get caught up in mang sắc thái tiêu cực nên gắn với vẻ bề ngoài.'
+          },
+          {
+            original: "When I'm calm, I will consider their adjustment is right or wrong.",
+            upgraded: "Once I'm calm, I check if what they said is right. If it is, I'll fix it.",
+            note: "Dùng Once I'm... để nối bước gọn hơn và dùng what they said thay cho adjustment."
+          },
+          {
+            original: 'It courage me to practice every day because I can feel at peace right away when I having to practice.',
+            upgraded: 'It encourages me to practice every day, because I can feel at peace right away.',
+            note: 'Động từ là encourages; giữ nguyên cụm feel at peace right away rất tự nhiên của bạn.'
+          }
+        ],
+        key_fixes: {
+          grammar: 'Phân biệt appearance vs. experience; dùng get caught up in cho thứ không đáng bận tâm; dùng what they said thay cho adjustment.',
+          pronunciation: 'Thả lỏng lưỡi khi ngắt hơi để bỏ âm /s/ thừa cuối từ (for me, to me, I know, let go of).',
+          next_warmup_chunks: ['get caught up in', 'let go of', 'when things get tough']
+        },
+        top_3_takeaways: {
+          grammar_and_phrasing: ['Phân biệt appearance vs. experience; dùng get caught up in cho thứ không đáng bận tâm; dùng what they said thay cho adjustment.'],
+          pronunciation_checkpoints: ['Thả lỏng lưỡi khi ngắt hơi để bỏ âm /s/ thừa cuối từ (for me, to me, I know, let go of).'],
+          priority_chunks_next_session: ['get caught up in', 'let go of', 'when things get tough']
+        }
+      },
+      reading: {
+        title: 'One Sip of the Ocean: The Heart of Majjhima Nikaya 77',
+        level: 'B1/B2',
+        paragraphs: [
+          "In Majjhima Nikaya 77, a wanderer wondered why the Buddha's students were so calm and respectful. Like many people today, it was easy for him to get caught up in outward appearances. He guessed the respect came from extreme austerity, such as eating very little or wearing worn-out robes. The Buddha gently pointed out that real spiritual strength has nothing to do with how someone looks on the outside. What truly matters is pure ethics, clear wisdom, and a steady, honest mind.",
+          "This teaching feels deeply practical in daily life. Even when things get tough, a peaceful person does not blame others for their pain. Instead, they pause, see that hurt feelings are impermanent, and slowly let go of anger and clinging. The Buddha also shared a memorable seawater metaphor: you do not need to drink the whole ocean to know it is salty. Just one small sip is enough. In the same way, every small moment of mindfulness today lets you taste real peace right here and now."
+        ],
+        vocab: [
+          { word: 'austerity', ipa: '/ɔːˈstɛrəti/', meaning: 'a very strict, simple way of living without comfort (lối sống khổ hạnh)', example: 'Extreme austerity alone does not bring inner freedom.' },
+          { word: 'impermanent', ipa: '/ɪmˈpɜːrmənənt/', meaning: 'not lasting forever; always changing (vô thường, không bền lâu)', example: 'Remembering that anger is impermanent helps you stay calm.' },
+          { word: 'metaphor', ipa: '/ˈmɛtəfɔːr/', meaning: 'a vivid image used to explain an idea clearly (ẩn dụ, hình ảnh ví von)', example: 'The seawater metaphor makes the teaching easy to remember.' }
+        ],
+        reflection_prompt: 'Think of one tough moment this week. How could you let go of stress and feel at peace right away?'
+      },
+      qa_prompts: [
+        'Why do people get caught up in how others look?',
+        'How do you let go of anger when things get tough?',
+        'What helps you feel at peace right away today?'
+      ]
+    };
+
+    function makeKinh77WithSrs(today) {
+      const k = JSON.parse(JSON.stringify(KINH_77_LESSON));
+      k.chunks = k.chunks.map(c => ({ ...c, srs: { stage: 0, nextDate: today, lapses: 0 } }));
+      return k;
+    }
+
     function createDefaultState() {
       const today = getDateStr(0), in3 = getDateStr(3), in7 = getDateStr(7);
       return {
@@ -1237,7 +1489,10 @@
         audioPrefs: { voiceURI: '', speed: 1.0 },
         week1Checks: {},
         hideWeek1Guide: false,
-        foundationSessions: JSON.parse(JSON.stringify(DEFAULT_FOUNDATION_SESSIONS)),
+        foundationSessions: [...JSON.parse(JSON.stringify(CORE8_DIAGNOSTIC_SESSIONS)), ...JSON.parse(JSON.stringify(DEFAULT_FOUNDATION_SESSIONS)).map(s => ({ ...s, group: 'book' }))],
+        pronunciationCards: DEFAULT_PRONUNCIATION_CARDS.map(p => ({ ...p, srs: { stage: 0, nextDate: today, lapses: 0 } })),
+        pronCheckpoints: [...DEFAULT_PRON_CHECKPOINTS],
+        customSwaps: {},
         foundationCompleted: {},
         foundationPdfPages: {},
         pushedFoundationSeeds: [],
@@ -1249,6 +1504,7 @@
           { id: 'm1', month: 'Chặng 1 · Khởi động v5', chunks: 'test‿it‿out, hold‿up, big claims, right‿away', note: 'Bắt đầu Bản Đóng Băng 30 Ngày với bài Kinh Trung Bộ số 76.' }
         ],
         lessons: [
+          makeKinh77WithSrs(today),
           {
             id: 'sandaka-76',
             category: '02 - Phật Pháp & Thiền định',
@@ -1506,11 +1762,13 @@
        3. STATE MANAGEMENT & INDEXEDDB
        ========================================================================= */
     let state = loadState();
-    let currentTab = 'today', todayFilter = 'due', maskEnglish = false;
+    let currentTab = 'today', todayFilter = 'due5', maskEnglish = false;
     let warmupSec = 60, warmupId = null, warmupOn = false;
 
     // Foundation state
-    let foundWeekFilter = 'all', activeFoundId = 'w1-mon', foundMaskText = false, foundTense = 'present';
+    let foundWeekFilter = 'core8', activeFoundId = 'w5-tue', foundMaskText = false, foundTense = 'present';
+    let activeSlotChoice = {}, foundPromptTimerId = null, foundPromptTimerIdx = -1, foundPromptSec = 0;
+    let mouthWarmupSec = 120, mouthWarmupId = null, mouthWarmupOn = false, studioPronHits = {};
     let foundSitDone = {}, foundModelOpen = {};
     let foundRec = false, foundLeft = 60, foundTimerId = null, foundMediaRec = null, foundRecChunks = [], foundRecUrl = null;
 
@@ -1546,8 +1804,33 @@
           if (parsed && Array.isArray(parsed.lessons) && parsed.lessons.length) {
             const def = createDefaultState();
             const merged = Object.assign(def, parsed);
-            if (!Array.isArray(merged.foundationSessions) || !merged.foundationSessions.length) merged.foundationSessions = def.foundationSessions;
+            if (!Array.isArray(merged.foundationSessions) || !merged.foundationSessions.length) {
+              merged.foundationSessions = def.foundationSessions;
+            } else {
+              // Ensure all 8 Core Diagnostic Sessions (v6) are present without erasing existing progress
+              const existingIds = new Set(merged.foundationSessions.map(s => s.id));
+              const missingCore = CORE8_DIAGNOSTIC_SESSIONS.filter(cs => !existingIds.has(cs.id));
+              if (missingCore.length) {
+                merged.foundationSessions = [...JSON.parse(JSON.stringify(missingCore)), ...merged.foundationSessions];
+              }
+              const coreMap = Object.fromEntries(CORE8_DIAGNOSTIC_SESSIONS.map(cs => [cs.id, cs]));
+              merged.foundationSessions = merged.foundationSessions.map(s => {
+                if (coreMap[s.id]) return JSON.parse(JSON.stringify(coreMap[s.id]));
+                if (!s.group) s.group = 'book';
+                return s;
+              });
+            }
+            if (!Array.isArray(merged.pronunciationCards) || !merged.pronunciationCards.length) merged.pronunciationCards = def.pronunciationCards;
+            if (!Array.isArray(merged.pronCheckpoints) || !merged.pronCheckpoints.length) merged.pronCheckpoints = def.pronCheckpoints;
+            if (!merged.customSwaps || typeof merged.customSwaps !== 'object') merged.customSwaps = {};
             if (!Array.isArray(merged.weeklyMenus) || !merged.weeklyMenus.length) merged.weeklyMenus = def.weeklyMenus;
+            // Ensure Kinh Trung Bộ 77 is present without overwriting if user already imported it
+            const hasKinh77 = merged.lessons.some(l =>
+              l.id === 'mn-77-inner-peace' || (l.subtopic && l.subtopic.toLowerCase().includes('77'))
+            );
+            if (!hasKinh77) {
+              merged.lessons.unshift(makeKinh77WithSrs(getDateStr(0)));
+            }
             saveState(merged);
             return merged;
           }
@@ -1558,8 +1841,10 @@
       return def;
     }
 
-    function saveState(s = state) {
+    function saveState(s = state, skipCloud = false) {
+      if (s && typeof s === 'object' && !skipCloud) s.updatedAt = Date.now();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
+      if (!skipCloud) scheduleCloudPush();
     }
 
     function touchStreak() {
@@ -1587,7 +1872,13 @@
       });
       (state.pushedFoundationSeeds || []).forEach((c, i) => {
         if (!c.srs) c.srs = { stage: 0, nextDate: getDateStr(0), lapses: 0 };
-        out.push({ key: `found::${i}`, lessonId: 'foundation', category: '01 - Đời sống & Bản thân', isUp: false, ref: c });
+        out.push({ key: `found::${i}`, lessonId: 'foundation', category: '01 - Đời sống & Bản thân', isUp: false, kind: 'foundation', ref: c });
+      });
+      (state.pronunciationCards || []).forEach((p, i) => {
+        if (!p.srs) p.srs = { stage: 0, nextDate: getDateStr(0), lapses: 0 };
+        if (!p.trigger) p.trigger = p.cue || 'Luyện âm đuôi rõ nét';
+        if (!p.examples) p.examples = { life: p.sample || '' };
+        out.push({ key: `pron::${i}`, lessonId: 'pronunciation', category: 'Phát âm đuôi', isUp: false, kind: 'pron', ref: p });
       });
       return out;
     }
@@ -1709,7 +2000,198 @@
       toggleClass('audio-modal', 'hidden', false);
     }
     function closeAudioModal() { toggleClass('audio-modal', 'hidden', true); }
-    function openBackupModal() { toggleClass('backup-modal', 'hidden', false); }
+
+    /* --- GitHub Gist Cross-Device Cloud Sync (Token stored ONLY locally) --- */
+    const SYNC_CFG_KEY = 'srl_gist_sync_cfg';
+    const SYNC_FILENAME = 'srl_v6_sync.json';
+    let syncPushTimer = null, syncBusy = false;
+
+    function getSyncCfg() {
+      try { return JSON.parse(localStorage.getItem(SYNC_CFG_KEY) || 'null') || { token: '', gistId: '', lastSyncAt: 0 }; }
+      catch (e) { return { token: '', gistId: '', lastSyncAt: 0 }; }
+    }
+    function setSyncCfg(cfg) {
+      try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+      renderSyncUI();
+    }
+    function renderSyncUI(statusText = null, isErr = false) {
+      const cfg = getSyncCfg();
+      const connected = !!(cfg.token && cfg.gistId);
+      const badge = byId('sync-status-badge');
+      const meta = byId('sync-meta-msg');
+      const hBtn = byId('header-sync-btn');
+      const hTxt = byId('header-sync-txt');
+      if (badge) {
+        badge.className = 'badge ' + (isErr ? 'danger' : (connected ? 'primary' : ''));
+        badge.textContent = statusText || (connected ? 'Đã kết nối ✓' : 'Chưa kết nối');
+      }
+      if (hBtn) {
+        hBtn.classList.toggle('primary', connected && !isErr);
+      }
+      if (hTxt) hTxt.textContent = connected ? 'Đã đồng bộ' : 'Sao lưu';
+      if (byId('header-sync-ico')) byId('header-sync-ico').textContent = connected ? '☁️' : '💾';
+      toggleClass('btn-sync-pull', 'hidden', !connected);
+      toggleClass('btn-sync-push', 'hidden', !connected);
+      toggleClass('btn-sync-off', 'hidden', !connected);
+      if (meta) {
+        if (connected && cfg.lastSyncAt) {
+          const t = new Date(cfg.lastSyncAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+          meta.textContent = `Gist riêng tư: ${cfg.gistId.slice(0, 8)}… · Đồng bộ gần nhất lúc ${t}`;
+        } else if (connected) {
+          meta.textContent = `Gist riêng tư: ${cfg.gistId.slice(0, 8)}…`;
+        } else {
+          meta.textContent = 'Chưa bật đồng bộ tự động (đang lưu cục bộ trên máy này).';
+        }
+      }
+    }
+    function scheduleCloudPush() {
+      const cfg = getSyncCfg();
+      if (!cfg.token || !cfg.gistId) return;
+      clearTimeout(syncPushTimer);
+      syncPushTimer = setTimeout(() => { syncPushToGist(false); }, 2500);
+    }
+    async function findExistingSyncGist(token) {
+      const res = await fetch('https://api.github.com/gists?per_page=30', {
+        headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' }
+      });
+      if (!res.ok) throw new Error('Token không hợp lệ hoặc thiếu quyền gist (HTTP ' + res.status + ')');
+      const list = await res.json();
+      const hit = (list || []).find(g => g.files && g.files[SYNC_FILENAME]);
+      return hit ? hit.id : null;
+    }
+    async function syncConnectOrRun() {
+      if (syncBusy) return;
+      const token = (byId('sync-token-inp')?.value || '').trim();
+      let gistId = (byId('sync-gist-inp')?.value || '').trim();
+      if (!token) { toast('Hãy dán GitHub Token có quyền gist trước.'); return; }
+      syncBusy = true;
+      renderSyncUI('Đang kết nối...');
+      try {
+        if (!gistId) {
+          const foundId = await findExistingSyncGist(token);
+          if (foundId) {
+            gistId = foundId;
+            setSyncCfg({ token, gistId, lastSyncAt: Date.now() });
+            if (byId('sync-gist-inp')) byId('sync-gist-inp').value = gistId;
+            syncBusy = false;
+            await syncPullFromGist(true);
+            return;
+          }
+          // Create new private Gist on 1st device
+          const res = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers: {
+              Authorization: 'Bearer ' + token,
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              description: 'Speaking Reflex Lab v6 — Private Cross-Device Sync',
+              public: false,
+              files: { [SYNC_FILENAME]: { content: JSON.stringify(state) } }
+            })
+          });
+          if (!res.ok) throw new Error('Không tạo được Gist mới (HTTP ' + res.status + ')');
+          const created = await res.json();
+          gistId = created.id;
+          setSyncCfg({ token, gistId, lastSyncAt: Date.now() });
+          if (byId('sync-gist-inp')) byId('sync-gist-inp').value = gistId;
+          toast('☁️ Đã tạo Gist riêng tư & đẩy dữ liệu lên Cloud!');
+        } else {
+          setSyncCfg({ token, gistId, lastSyncAt: Date.now() });
+          syncBusy = false;
+          await syncPullFromGist(true);
+          return;
+        }
+      } catch (e) {
+        renderSyncUI('Lỗi kết nối', true);
+        toast('Lỗi đồng bộ: ' + e.message);
+      } finally {
+        syncBusy = false;
+        renderSyncUI();
+      }
+    }
+    async function syncPullFromGist(manual = false) {
+      const cfg = getSyncCfg();
+      if (!cfg.token || !cfg.gistId || syncBusy) return;
+      syncBusy = true;
+      renderSyncUI('Đang kéo...');
+      try {
+        const res = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId), {
+          headers: { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error('Không đọc được Gist (HTTP ' + res.status + ')');
+        const gist = await res.json();
+        const fileObj = gist.files && gist.files[SYNC_FILENAME];
+        if (!fileObj) throw new Error('Không thấy file ' + SYNC_FILENAME + ' trong Gist.');
+        let rawContent = fileObj.content;
+        if (fileObj.truncated && fileObj.raw_url) {
+          const r2 = await fetch(fileObj.raw_url);
+          rawContent = await r2.text();
+        }
+        const remote = JSON.parse(rawContent);
+        const remoteTs = remote?.updatedAt || 0;
+        const localTs = state?.updatedAt || 0;
+        if (manual || remoteTs > localTs) {
+          const def = createDefaultState();
+          state = Object.assign(def, remote);
+          saveState(state, true);
+          switchTab(currentTab);
+          if (manual) toast('☁️ Đã kéo dữ liệu mới nhất từ Cloud!');
+          else toast('☁️ Đã tự đồng bộ dữ liệu mới từ thiết bị khác!');
+        }
+        setSyncCfg({ ...cfg, lastSyncAt: Date.now() });
+      } catch (e) {
+        renderSyncUI('Lỗi kéo', true);
+        if (manual) toast('Lỗi kéo Cloud: ' + e.message);
+      } finally {
+        syncBusy = false;
+        renderSyncUI();
+      }
+    }
+    async function syncPushToGist(manual = false) {
+      const cfg = getSyncCfg();
+      if (!cfg.token || !cfg.gistId || syncBusy) return;
+      syncBusy = true;
+      renderSyncUI('Đang đẩy...');
+      try {
+        const res = await fetch('https://api.github.com/gists/' + encodeURIComponent(cfg.gistId), {
+          method: 'PATCH',
+          headers: {
+            Authorization: 'Bearer ' + cfg.token,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            files: { [SYNC_FILENAME]: { content: JSON.stringify(state) } }
+          })
+        });
+        if (!res.ok) throw new Error('Không cập nhật được Gist (HTTP ' + res.status + ')');
+        setSyncCfg({ ...cfg, lastSyncAt: Date.now() });
+        if (manual) toast('☁️ Đã đẩy dữ liệu mới nhất lên Cloud!');
+      } catch (e) {
+        renderSyncUI('Lỗi đẩy', true);
+        if (manual) toast('Lỗi đẩy Cloud: ' + e.message);
+      } finally {
+        syncBusy = false;
+        renderSyncUI();
+      }
+    }
+    function syncDisconnect() {
+      clearTimeout(syncPushTimer);
+      setSyncCfg({ token: '', gistId: '', lastSyncAt: 0 });
+      if (byId('sync-token-inp')) byId('sync-token-inp').value = '';
+      if (byId('sync-gist-inp')) byId('sync-gist-inp').value = '';
+      toast('Đã ngắt đồng bộ Cloud trên máy này.');
+    }
+
+    function openBackupModal() {
+      const cfg = getSyncCfg();
+      if (byId('sync-token-inp')) byId('sync-token-inp').value = cfg.token || '';
+      if (byId('sync-gist-inp')) byId('sync-gist-inp').value = cfg.gistId || '';
+      renderSyncUI();
+      toggleClass('backup-modal', 'hidden', false);
+    }
     function closeBackupModal() { toggleClass('backup-modal', 'hidden', true); }
 
     function saveAudioPrefs() {
@@ -1814,8 +2296,9 @@
       if (currentTab === 'practice' && tab !== 'practice') { clearInterval(drillId); stopTTSShadow(true); }
       if (currentTab === 'vault' && tab !== 'vault') stopReadingTTS(true);
       if (currentTab === 'foundation' && tab !== 'foundation' && foundRec) stopFoundRec();
+      if (tab === 'explore') { tab = 'vault'; vaultSub = 'review'; }
       currentTab = tab;
-      ['today', 'foundation', 'practice', 'vault', 'explore'].forEach(t => {
+      ['today', 'foundation', 'practice', 'vault'].forEach(t => {
         toggleClass(`tab-${t}`, 'hidden', t !== tab);
         toggleClass(`dnav-${t}`, 'active', t === tab);
         toggleClass(`mnav-${t}`, 'active', t === tab);
@@ -1824,7 +2307,6 @@
       if (tab === 'foundation') renderFoundation();
       if (tab === 'practice') renderPractice();
       if (tab === 'vault') renderVault();
-      if (tab === 'explore') renderExplore();
     }
 
     function renderToday() {
@@ -1869,10 +2351,38 @@
     }
     function toggleHideWeek1Guide() { state.hideWeek1Guide = !state.hideWeek1Guide; saveState(); renderWeek1Guide(); }
 
+    let warmupQIdx = 0;
+    function getWarmupQuestionPool() {
+      const pool = [];
+      (state.lessons || []).forEach(l => {
+        (l.qa_prompts || []).forEach(q => {
+          if (q) pool.push({ q, lesson: l.subtopic || 'Bài học' });
+        });
+      });
+      if (!pool.length) {
+        pool.push({ q: "What's one small habit that helps you feel at peace today?", lesson: 'Khởi động' });
+      }
+      return pool;
+    }
+    function renderWarmupQuestion() {
+      const pool = getWarmupQuestionPool();
+      const item = pool[warmupQIdx % pool.length];
+      if (byId('warmup-question')) byId('warmup-question').textContent = item.q;
+      if (byId('warmup-question-speak')) byId('warmup-question-speak').setAttribute('data-speak', item.q);
+      if (byId('warmup-lesson-tag')) byId('warmup-lesson-tag').textContent = item.lesson;
+    }
+    function nextWarmupQuestion() {
+      warmupQIdx++;
+      renderWarmupQuestion();
+    }
     function renderWarmupChunks() {
       const grid = byId('warmup-chunks-grid');
       if (!grid) return;
-      const priority = state.lessons[0]?.recap?.top_3_takeaways?.priority_chunks_next_session || ['fall‿for', 'like I used‿to', 'right‿away'];
+      const latest = state.lessons?.[0];
+      const priority = latest?.recap?.top_3_takeaways?.priority_chunks_next_session
+        || latest?.recap?.key_fixes?.next_warmup_chunks
+        || (latest?.chunks || []).map(c => c.display || c.phrase)
+        || ['get caught‿up‿in', 'let‿go‿of', 'when things get‿tough'];
       const all = getAllSeeds();
       grid.innerHTML = priority.slice(0, 3).map(p => {
         const f = all.find(s => cleanSpeech(s.ref.phrase).toLowerCase() === cleanSpeech(p).toLowerCase());
@@ -1885,6 +2395,7 @@
           ${f?.ref?.stress ? `<div class="small">${esc(f.ref.stress)}</div>` : ''}
         </div>`;
       }).join('');
+      renderWarmupQuestion();
     }
 
     function toggleWarmup() {
@@ -1943,12 +2454,22 @@
     }
 
     function copyGeminiLivePrompt() {
-      const all = getAllSeeds();
-      const stubborn = all.filter(s => (s.ref.srs.lapses || 0) > 0).slice(0, 3);
-      const due = all.filter(s => isDue(s.ref.srs.nextDate)).slice(0, 5);
-      const pick = [...new Set([...stubborn, ...due])].slice(0, 5).map(s => cleanSpeech(s.ref.phrase)).join(', ');
-      const prompt = `Let's do a 5-minute casual voice chat in American English (no long explanations). Ask me short, unexpected everyday questions one by one and nudge me to naturally use these chunks: ${pick}. Keep your replies short (1-2 sentences) so I speak 70% of the time.`;
-      copyText(prompt, 'Đã copy lệnh thoại 5p cho Gemini Live!');
+      const all = getAllSeeds().filter(s => s.kind !== 'pron');
+      const stubborn = all.filter(s => (s.ref.srs.lapses || 0) > 0).slice(0, 2);
+      const due = all.filter(s => isDue(s.ref.srs.nextDate)).slice(0, 2);
+      const chosen = [...new Set([...stubborn, ...due])].slice(0, 2);
+      const topic = state.lessons?.[0]?.subtopic || 'my daily life';
+      const c1 = chosen[0] ? cleanSpeech(chosen[0].ref.phrase) : 'at peace with';
+      const c2 = chosen[1] ? cleanSpeech(chosen[1].ref.phrase) : 'stick with it';
+      const prompt = `Let's do a 5-question Gemini Live speaking practice about ${topic}.
+Follow these strict rules:
+1. Speak slowly and clearly in simple American English (B1 level).
+2. Ask ONLY ONE short question at a time (under 12 words). Never combine two questions.
+3. Wait patiently when I pause to think. Never interrupt me or finish my sentences.
+4. Keep the language simple. Encourage me to use these 2 chunks naturally (or their simple versions): "${c1}" and "${c2}".
+5. Do NOT correct me during the chat. Only give direct, honest feedback after Question 5 or when I say "Stop and review", explaining why each error matters.
+Start with Question 1 now.`;
+      copyText(prompt, 'Đã copy lệnh thoại 5 câu chuẩn v5.8 cho Gemini Live!');
     }
 
     function renderExampleGrid(ex) {
@@ -1966,50 +2487,95 @@
       </div>`;
     }
 
+    function toggleAddPronForm() { toggleClass('add-pron-form', 'hidden'); }
+    function saveCustomPronCard() {
+      const w = byId('pron-word-inp')?.value.trim();
+      if (!w) { toast('Hãy nhập từ hoặc cụm dễ rơi âm đuôi.'); return; }
+      const ipa = byId('pron-ipa-inp')?.value.trim() || '';
+      const cue = byId('pron-cue-inp')?.value.trim() || 'Đọc rõ âm đuôi, không nuốt âm.';
+      if (!state.pronunciationCards) state.pronunciationCards = [];
+      state.pronunciationCards.unshift({
+        id: 'p-' + Date.now(),
+        phrase: w,
+        ipa,
+        stress: 'Âm đuôi cá nhân',
+        cue,
+        trigger: cue,
+        sample: w,
+        examples: { life: w },
+        srs: { stage: 0, nextDate: getDateStr(0), lapses: 0 }
+      });
+      saveState();
+      if (byId('pron-word-inp')) byId('pron-word-inp').value = '';
+      if (byId('pron-ipa-inp')) byId('pron-ipa-inp').value = '';
+      if (byId('pron-cue-inp')) byId('pron-cue-inp').value = '';
+      toggleAddPronForm();
+      renderHeader();
+      renderTodaySeeds();
+      toast(`Đã thêm "${w}" vào hàng đợi SRS 1–3–7–21!`);
+    }
+
     function renderTodaySeeds() {
       const all = getAllSeeds();
       const due = all.filter(s => isDue(s.ref.srs.nextDate));
+      const dueCapped = due.slice(0, 5);
+      const pronAll = all.filter(s => s.kind === 'pron');
       const head = byId('today-due-heading');
-      if (head) head.textContent = due.length ? `${due.length} hạt giống đến hạn hôm nay` : 'Đã quét sạch hạt giống hôm nay ✓';
+      if (head) {
+        if (!due.length) head.textContent = 'Đã quét sạch thẻ đến hạn hôm nay ✓';
+        else head.textContent = todayFilter === 'due5'
+          ? `Ưu tiên ${dueCapped.length}/${due.length} thẻ hôm nay (Chống quá tải)`
+          : `${due.length} thẻ đến hạn hôm nay`;
+      }
 
       const filters = [
-        { id: 'due', label: `Đến hạn (${due.length})` },
-        { id: 'all', label: `Tất cả (${all.length})` },
-        { id: 'stubborn', label: `Hạt cứng đầu (${all.filter(s => (s.ref.srs.lapses || 0) > 0).length})` }
+        { id: 'due5', label: `🎯 Hôm nay (${dueCapped.length}/${due.length})` },
+        { id: 'due', label: `Tất cả đến hạn (${due.length})` },
+        { id: 'pron', label: `👄 Từ âm đuôi (${pronAll.length})` },
+        { id: 'stubborn', label: `Cứng đầu (${all.filter(s => (s.ref.srs.lapses || 0) > 0).length})` },
+        { id: 'all', label: `Tất cả (${all.length})` }
       ];
       if (byId('today-filters')) {
         byId('today-filters').innerHTML = filters.map(f => `<button class="filter-pill ${todayFilter === f.id ? 'active' : ''}" onclick="setTodayFilter('${f.id}')">${f.label}</button>`).join('');
       }
       if (byId('btn-mask-en')) byId('btn-mask-en').textContent = maskEnglish ? '👁️ Hiện tiếng Anh' : '🙈 Che tiếng Anh';
 
-      let list = todayFilter === 'all' ? all : (todayFilter === 'stubborn' ? all.filter(s => (s.ref.srs.lapses || 0) > 0) : due);
+      let list = dueCapped;
+      if (todayFilter === 'due') list = due;
+      else if (todayFilter === 'pron') list = pronAll;
+      else if (todayFilter === 'stubborn') list = all.filter(s => (s.ref.srs.lapses || 0) > 0);
+      else if (todayFilter === 'all') list = all;
+
       const cont = byId('today-seeds-container');
       if (!cont) return;
       if (!list.length) {
-        cont.innerHTML = `<div class="card" style="text-align:center; padding:24px;"><div style="font-size:26px;">🎉</div><h3 class="h3" style="margin-top:4px;">Không còn hạt giống nào trong mục này!</h3></div>`;
+        cont.innerHTML = `<div class="card" style="text-align:center; padding:24px;"><div style="font-size:26px;">🎉</div><h3 class="h3" style="margin-top:4px;">Không còn thẻ nào trong mục này!</h3></div>`;
         return;
       }
 
       cont.innerHTML = list.map(item => {
         const c = item.ref;
         const stgIdx = Math.min(c.srs.stage || 0, SRS_LABELS.length - 1);
+        const isPron = item.kind === 'pron';
         return `<div class="card stack-sm">
           <div class="row-start">
             <div style="flex:1; min-width:190px;">
               <div class="row" style="gap:5px; margin-bottom:4px;">
                 <span class="badge ${stgIdx === 0 ? 'amber' : 'primary'}">${SRS_LABELS[stgIdx]}</span>
+                ${isPron ? '<span class="badge danger">👄 Phát âm đuôi</span>' : ''}
                 ${item.isUp ? '<span class="badge amber">Nâng cấp Mỹ</span>' : ''}
-                ${item.lessonId === 'foundation' ? '<span class="badge primary">Vá nền</span>' : ''}
+                ${item.lessonId === 'foundation' ? '<span class="badge primary">🧱 Vá nền</span>' : ''}
                 ${(c.srs.lapses || 0) > 0 ? `<span class="badge danger">Vấp ${c.srs.lapses} lần</span>` : ''}
               </div>
               <div class="${maskEnglish ? 'blur-mask' : ''}" onclick="this.classList.toggle('revealed')">
-                <div style="font-size:17px; font-weight:800;">${esc(c.phrase)}</div>
+                <div style="font-size:17px; font-weight:800;">${esc(c.display || c.phrase)}</div>
                 <div class="row" style="gap:6px; margin-top:2px;">
                   ${c.ipa ? `<span class="ipa">${esc(c.ipa)}</span>` : ''}
                   ${c.stress ? `<span class="small">· ${esc(c.stress)}</span>` : ''}
                 </div>
               </div>
-              <p class="muted" style="margin-top:4px;">💡 ${esc(c.trigger)}</p>
+              ${isPron ? `<div class="pron-cue" style="margin-top:6px;">👅 Mẹo miệng: ${esc(c.cue || c.trigger)}</div>` : `<p class="muted" style="margin-top:4px;">💡 ${esc(c.trigger)}</p>`}
+              ${c.slot_frame ? `<div class="slot-box" style="margin-top:6px; font-size:13px;"><strong>🔌 Ổ cắm 1 chỗ:</strong> ${esc(c.slot_frame)}</div>` : ''}
             </div>
             <div class="row" style="gap:5px;">
               <button class="btn sm soft-primary" data-speak="${esc(c.phrase)}" data-rate="1.0">🔊 1.0x</button>
@@ -2017,10 +2583,10 @@
               <a class="btn sm soft-amber" href="${youglishLink(c.phrase)}" target="_blank" rel="noopener noreferrer">🎬 YouGlish ↗</a>
             </div>
           </div>
-          <details>
+          ${!isPron ? `<details>
             <summary><span class="small" style="color:var(--primary);">Xem ví dụ 1 Hạt – 3 Đất</span><span class="small">▾</span></summary>
             ${renderExampleGrid(c.examples)}
-          </details>
+          </details>` : (c.sample ? `<div class="ex-row"><button class="spk-btn" data-speak="${esc(c.sample)}">🔊</button><span class="small" style="color:var(--text);"><strong>Câu mẫu:</strong> ${esc(c.sample)}</span></div>` : '')}
           <div class="grid-3" style="padding-top:8px; border-top:1px solid var(--border);">
             <button class="btn sm soft-danger" onclick="rateSeed('${esc(item.key)}', 'forgot')">🔴 Quên (1d)</button>
             <button class="btn sm soft-amber" onclick="rateSeed('${esc(item.key)}', 'hard')">🟡 Khựng (3d)</button>
@@ -2056,26 +2622,86 @@
        ========================================================================= */
     function renderFoundation() {
       const sessions = state.foundationSessions || [];
+      const coreSessions = sessions.filter(s => s.group === 'core8');
+      const doneCore = coreSessions.filter(s => state.foundationCompleted?.[s.id]).length;
       const doneCnt = sessions.filter(s => state.foundationCompleted?.[s.id]).length;
-      if (byId('found-progress-badge')) byId('found-progress-badge').textContent = `${doneCnt}/${sessions.length} buổi hoàn thành`;
-      if (byId('found-progress-bar')) byId('found-progress-bar').style.width = (sessions.length ? Math.round((doneCnt / sessions.length) * 100) : 0) + '%';
+      if (byId('found-progress-badge')) {
+        byId('found-progress-badge').textContent = foundWeekFilter === 'core8'
+          ? `${doneCore}/${coreSessions.length} buổi cốt lõi`
+          : `${doneCnt}/${sessions.length} buổi hoàn thành`;
+      }
+      if (byId('found-progress-bar')) {
+        const pct = foundWeekFilter === 'core8'
+          ? (coreSessions.length ? Math.round((doneCore / coreSessions.length) * 100) : 0)
+          : (sessions.length ? Math.round((doneCnt / sessions.length) * 100) : 0);
+        byId('found-progress-bar').style.width = pct + '%';
+      }
 
       if (byId('found-week-filters')) {
-        byId('found-week-filters').innerHTML = ['all', 1, 2, 3, 4].map(w => `<button class="filter-pill ${foundWeekFilter === w ? 'active' : ''}" onclick="setFoundWeekFilter(${w === 'all' ? "'all'" : w})">${w === 'all' ? 'Tất cả 4 tuần' : 'Tuần ' + w}</button>`).join('');
+        const fOpts = [
+          { id: 'core8', label: `🎯 8 Cấu trúc Cốt lõi (${coreSessions.length})` },
+          { id: 'book', label: `📚 Sách tham khảo cũ (${sessions.length - coreSessions.length})` },
+          { id: 'all', label: `Tất cả (${sessions.length})` }
+        ];
+        byId('found-week-filters').innerHTML = fOpts.map(f =>
+          `<button class="filter-pill ${foundWeekFilter === f.id ? 'active' : ''}" onclick="setFoundWeekFilter('${f.id}')">${f.label}</button>`
+        ).join('');
       }
-      const filtered = sessions.filter(s => foundWeekFilter === 'all' || s.week === foundWeekFilter);
+
+      const filtered = sessions.filter(s => {
+        if (foundWeekFilter === 'core8') return s.group === 'core8';
+        if (foundWeekFilter === 'book') return s.group !== 'core8';
+        return true;
+      });
       if (!filtered.some(s => s.id === activeFoundId) && filtered.length) activeFoundId = filtered[0].id;
 
       if (byId('found-session-list')) {
         byId('found-session-list').innerHTML = filtered.map(s => {
           const done = !!state.foundationCompleted?.[s.id];
-          return `<button class="filter-pill ${s.id === activeFoundId ? 'active' : ''}" style="${done && s.id !== activeFoundId ? 'background:var(--primary-soft); color:var(--primary); border-color:var(--primary-border);' : ''}" onclick="selectFoundSession('${s.id}')">${done ? '✓ ' : ''}${esc(s.shortLabel)}</button>`;
+          const lbl = s.shortLabel || s.label || s.title || s.id;
+          return `<button class="filter-pill ${s.id === activeFoundId ? 'active' : ''}" style="${done && s.id !== activeFoundId ? 'background:var(--primary-soft); color:var(--primary); border-color:var(--primary-border);' : ''}" onclick="selectFoundSession('${s.id}')">${done ? '✓ ' : ''}${esc(lbl)}</button>`;
         }).join('');
       }
       renderFoundStage();
     }
     function setFoundWeekFilter(w) { foundWeekFilter = w; renderFoundation(); }
-    function selectFoundSession(id) { if (foundRec) stopFoundRec(); activeFoundId = id; foundMaskText = false; foundTense = 'present'; renderFoundation(); }
+    function selectFoundSession(id) {
+      if (foundRec) stopFoundRec();
+      clearInterval(foundPromptTimerId); foundPromptTimerIdx = -1;
+      activeFoundId = id; foundMaskText = false; foundTense = 'present';
+      renderFoundation();
+    }
+
+    function selectSlotSwap(slotKey, swapText) {
+      activeSlotChoice[slotKey] = swapText;
+      renderFoundStage();
+    }
+    function addCustomSlotSwap(slotKey, inputId) {
+      const inp = byId(inputId);
+      const val = inp?.value.trim();
+      if (!val) { toast('Hãy nhập 1 cụm đời thật của bạn (2–4 từ).'); return; }
+      if (!state.customSwaps) state.customSwaps = {};
+      if (!Array.isArray(state.customSwaps[slotKey])) state.customSwaps[slotKey] = [];
+      if (!state.customSwaps[slotKey].includes(val)) state.customSwaps[slotKey].push(val);
+      activeSlotChoice[slotKey] = val;
+      saveState();
+      renderFoundStage();
+      toast(`Đã thêm "${val}" vào ổ cắm của bạn!`);
+    }
+    function startFoundPrompt3s(idx) {
+      clearInterval(foundPromptTimerId);
+      foundPromptTimerIdx = idx;
+      foundPromptSec = 3;
+      renderFoundStage();
+      foundPromptTimerId = setInterval(() => {
+        foundPromptSec--;
+        if (foundPromptSec <= 0) {
+          clearInterval(foundPromptTimerId);
+          foundPromptSec = 0;
+        }
+        renderFoundStage();
+      }, 1000);
+    }
 
     function renderFoundStage() {
       const stage = byId('found-session-stage');
@@ -2085,9 +2711,38 @@
       const isDone = !!state.foundationCompleted?.[s.id];
       const savedPage = state.foundationPdfPages?.[s.id] || '';
       const pushedSet = new Set((state.pushedFoundationSeeds || []).map(x => cleanSpeech(x.phrase).toLowerCase()));
+      const title = s.title || s.label || s.shortLabel || s.id;
+      const unitInfo = s.unitInfo || s.book_ref || 'Lỗi thực chiến từ ghi âm (80/20)';
+      const dayLabel = s.day || (s.week ? `Tuần ${s.week}` : 'Vá nền 15p');
 
+      // Stage 2: Supports BOTH Core8 prompts (with 3s reflex timer) AND legacy process/situations
       let stage2Html = '';
-      if (s.type === 'process') {
+      if (Array.isArray(s.prompts) && s.prompts.length) {
+        stage2Html = `<div class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <span class="eyebrow">Chặng 2 (6p) · Phản xạ 3 giây vào 5 tình huống đời thật</span>
+              <h3 class="h3">Bấm Đếm 3s → Bật ngay 1 câu ngắn ≤8 từ (không dịch trong đầu)</h3>
+            </div>
+          </div>
+          <div class="stack-sm">
+            ${s.prompts.map((pr, idx) => {
+              const k = `${s.id}-p-${idx}`, done = !!foundSitDone[k];
+              const isTiming = foundPromptTimerIdx === idx;
+              return `<div class="subcard stack-sm" style="gap:6px; ${done ? 'border-color:var(--primary); background:var(--primary-soft);' : ''}">
+                <div class="row-between">
+                  <span style="font-size:13.5px; font-weight:600; flex:1;">${idx + 1}. ${esc(pr)}</span>
+                  <div class="row" style="gap:5px;">
+                    ${isTiming ? `<span class="timer-flash">${foundPromptSec > 0 ? '⏳ ' + foundPromptSec + 's' : '🗣️ NÓI NGAY!'}</span>` : ''}
+                    <button class="btn sm soft-amber" onclick="startFoundPrompt3s(${idx})">⚡ Đếm 3s</button>
+                    <button class="btn sm ${done ? 'primary' : 'soft-primary'}" onclick="toggleFoundSitDone('${k}')">${done ? '✓ Đã bật' : 'Xong'}</button>
+                  </div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      } else if (s.type === 'process') {
         stage2Html = `<div class="card stack-sm">
           <div class="row-between">
             <div>
@@ -2108,7 +2763,7 @@
             </div>`).join('')}
           </div>
         </div>`;
-      } else {
+      } else if (Array.isArray(s.situations) && s.situations.length) {
         stage2Html = `<div class="card stack-sm">
           <span class="eyebrow">Chặng 2 (6p) · Ép khung vào 5 tình huống thật</span>
           <h3 class="h3">Khung mẫu: <span style="color:var(--primary);">${esc(s.formula || '')}</span></h3>
@@ -2137,41 +2792,67 @@
         <div class="card stack-sm">
           <div class="row-between">
             <div>
-              <span class="eyebrow">Tuần ${s.week} · ${esc(s.day)}</span>
-              <h2 class="h2" style="margin-top:2px;">${esc(s.title)}</h2>
-              <p class="small" style="margin-top:2px;">📚 ${esc(s.unitInfo || '')}</p>
+              <span class="eyebrow">${esc(dayLabel)}</span>
+              <h2 class="h2" style="margin-top:2px;">${esc(title)}</h2>
+              <p class="small" style="margin-top:2px;">🎯 ${esc(unitInfo)}</p>
             </div>
             <button class="btn sm ${isDone ? 'primary' : 'soft-primary'}" onclick="toggleFoundComplete('${s.id}')">${isDone ? '✅ Đã hoàn thành buổi này' : '✅ Đánh dấu hoàn thành buổi này'}</button>
           </div>
-          <div class="row" style="padding-top:6px; border-top:1px solid var(--border);">
+          ${s.group !== 'core8' ? `<div class="row" style="padding-top:6px; border-top:1px solid var(--border);">
             <a class="btn sm soft-primary" href="${DRIVE_BOOKS_URL}" target="_blank" rel="noopener noreferrer">📄 Mở sách gốc (Drive) ↗</a>
             <a class="btn sm soft-amber" href="https://www.dkefe.com/" target="_blank" rel="noopener noreferrer">🎧 Audio mẫu (dkefe.com) ↗</a>
             <div class="pdf-page-wrap">
               <span>📍 Trang PDF:</span>
               <input class="pdf-page-input" value="${esc(savedPage)}" placeholder="VD: 16" onchange="saveFoundPdfPage('${s.id}', this.value)" />
             </div>
-          </div>
+          </div>` : ''}
         </div>
 
         <div class="card stack-sm">
-          <span class="eyebrow">Chặng 1 (4p) · Nghe & Lọc cụm vào SRS</span>
+          <span class="eyebrow">Chặng 1 (4p) · Ổ cắm điền trống 1 chỗ (Đổi 3–4 từ mẫu + 1–2 từ đời thật của bạn)</span>
           <div class="stack-sm">
             ${(s.chunks || []).map((c, idx) => {
               const pushed = pushedSet.has(cleanSpeech(c.phrase).toLowerCase());
-              return `<div class="subcard stack-sm" style="gap:6px;">
+              const slotKey = `${s.id}::${idx}`;
+              const guidedSwaps = Array.isArray(c.swaps) ? c.swaps : [];
+              const userSwaps = (state.customSwaps && Array.isArray(state.customSwaps[slotKey])) ? state.customSwaps[slotKey] : [];
+              const allSwaps = [...guidedSwaps, ...userSwaps];
+              const chosenSwap = activeSlotChoice[slotKey] || allSwaps[0] || '';
+              const slotFrame = c.slot_frame || '';
+              const filledSentence = slotFrame && chosenSwap ? slotFrame.replace('[___]', chosenSwap) : (c.sample || c.present || c.phrase);
+              const renderedSlot = slotFrame
+                ? esc(slotFrame).replace('[___]', `<span class="slot-blank">${esc(chosenSwap || '___')}</span>`)
+                : '';
+
+              return `<div class="subcard stack-sm" style="gap:8px;">
                 <div class="row-between">
                   <div>
-                    <strong style="font-size:15px; color:var(--primary);">${esc(c.phrase)}</strong>
+                    <strong style="font-size:15.5px; color:var(--primary);">${esc(c.display || c.phrase)}</strong>
                     <span class="ipa" style="margin-left:6px;">${esc(c.ipa || '')}</span>
-                    <div class="small">${esc(c.stress || '')} · 💡 ${esc(c.trigger)}</div>
+                    <div class="small">${esc(c.stress || '')} ${c.linking ? '· Link: ' + esc(c.linking) : ''} · 💡 ${esc(c.trigger || '')}</div>
                   </div>
                   <div class="row" style="gap:4px;">
                     <button class="spk-btn" data-speak="${esc(c.phrase)}" title="Nghe cụm từ">🔊</button>
                     <button class="btn sm ${pushed ? '' : 'soft-primary'}" ${pushed ? 'disabled' : ''} onclick="pushFoundSeedToSRS('${s.id}', ${idx})">${pushed ? '✓ Đã trong SRS' : '+ Đẩy vào SRS'}</button>
                   </div>
                 </div>
-                <div class="ex-row"><button class="spk-btn" data-speak="${esc(c.present)}">🔊</button><span class="small" style="color:var(--text);"><strong>Hiện tại:</strong> ${esc(c.present)}</span></div>
-                <div class="ex-row"><button class="spk-btn" data-speak="${esc(c.past)}">🔊</button><span class="small" style="color:var(--text);"><strong>Quá khứ/Ngoại lệ:</strong> ${esc(c.past)}</span></div>
+                ${slotFrame ? `<div class="slot-box stack-sm" style="gap:7px;">
+                  <div class="ex-row" style="justify-content:space-between; align-items:center;">
+                    <div style="font-size:14px; font-weight:700; flex:1;">${renderedSlot}</div>
+                    <button class="btn sm primary" data-speak="${esc(filledSentence)}">🔊 Nghe câu ghép</button>
+                  </div>
+                  <div class="row" style="gap:5px;">
+                    ${guidedSwaps.map(sw => `<button class="swap-pill ${chosenSwap === sw ? 'active' : ''}" onclick="selectSlotSwap('${slotKey}', '${esc(sw).replace(/'/g, "\'")}')">${esc(sw)}</button>`).join('')}
+                    ${userSwaps.map(sw => `<button class="swap-pill user-swap ${chosenSwap === sw ? 'active' : ''}" onclick="selectSlotSwap('${slotKey}', '${esc(sw).replace(/'/g, "\'")}')">⭐ ${esc(sw)}</button>`).join('')}
+                  </div>
+                  <div class="row" style="gap:6px;">
+                    <input id="uswap-${s.id}-${idx}" class="input" style="flex:1; padding:6px 10px; font-size:12.5px; background:#fff;" placeholder="+ Thêm 1–2 từ đời thật của bạn để đổi vào ô trống..." />
+                    <button class="btn sm soft-amber" onclick="addCustomSlotSwap('${slotKey}', 'uswap-${s.id}-${idx}')">+ Thêm</button>
+                  </div>
+                </div>` : ''}
+                ${c.sample ? `<div class="ex-row"><button class="spk-btn" data-speak="${esc(c.sample)}">🔊</button><span class="small" style="color:var(--text);"><strong>Câu mẫu:</strong> ${esc(c.sample)}</span></div>` : ''}
+                ${c.present ? `<div class="ex-row"><button class="spk-btn" data-speak="${esc(c.present)}">🔊</button><span class="small" style="color:var(--text);"><strong>Hiện tại:</strong> ${esc(c.present)}</span></div>` : ''}
+                ${c.past ? `<div class="ex-row"><button class="spk-btn" data-speak="${esc(c.past)}">🔊</button><span class="small" style="color:var(--text);"><strong>Quá khứ/Ngoại lệ:</strong> ${esc(c.past)}</span></div>` : ''}
               </div>`;
             }).join('')}
           </div>
@@ -2181,7 +2862,7 @@
 
         <div class="card stack-sm" style="text-align:center;">
           <span class="eyebrow">Chặng 3 (5p) · Nói 60s & Chốt buổi</span>
-          <p class="muted">${esc(s.speakPrompt)}</p>
+          <p class="muted">${esc(s.speakPrompt || 'Nói 45–60s về đời thật của bạn bằng các cấu trúc trên (câu ≤8 từ).')}</p>
           <div id="found-timer-val" style="font-size:34px; font-weight:800; color:var(--primary);">${foundLeft}s</div>
           <div class="row" style="justify-content:center;">
             <button class="btn primary" onclick="toggleFoundRec()">${foundRec ? '⏹ Dừng thu âm' : '🎙️ Nói & Thu âm 60s'}</button>
@@ -2204,12 +2885,13 @@
       if (!state.pushedFoundationSeeds) state.pushedFoundationSeeds = [];
       if (state.pushedFoundationSeeds.some(x => cleanSpeech(x.phrase).toLowerCase() === cleanSpeech(c.phrase).toLowerCase())) return;
       state.pushedFoundationSeeds.push({
-        phrase: c.phrase, ipa: c.ipa || '', stress: c.stress || '', trigger: c.trigger,
-        examples: { life: c.present, dhamma: '', trading: c.past },
+        phrase: c.phrase, display: c.display || c.phrase, ipa: c.ipa || '', stress: c.stress || '',
+        trigger: c.trigger || '', slot_frame: c.slot_frame || '', swaps: c.swaps || [],
+        examples: { life: c.sample || c.present || '', dhamma: '', trading: c.past || '' },
         srs: { stage: 0, nextDate: getDateStr(0), lapses: 0 }
       });
       saveState(); renderHeader(); renderFoundStage();
-      toast(`Đã đẩy "${c.phrase}" sang Tab Hôm nay!`);
+      toast(`Đã đẩy "${c.phrase}" sang hàng đợi SRS Tab Hôm nay!`);
     }
     function toggleFoundMask() { foundMaskText = !foundMaskText; renderFoundStage(); }
     function setFoundTense(t) { foundTense = t; renderFoundStage(); }
@@ -2351,6 +3033,68 @@
     }
 
     /* --- 7B. Nói 60s Ẩn Chữ --- */
+
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+    function toggleMouthWarmup() {
+      const btn = byId('mouth-warmup-btn'), el = byId('mouth-warmup-time');
+      if (mouthWarmupOn) {
+        clearInterval(mouthWarmupId); mouthWarmupOn = false;
+        if (btn) btn.textContent = 'Tiếp tục';
+      } else {
+        if (mouthWarmupSec <= 0) mouthWarmupSec = 120;
+        mouthWarmupOn = true;
+        if (btn) btn.textContent = 'Tạm dừng';
+        mouthWarmupId = setInterval(() => {
+          mouthWarmupSec--;
+          if (el) el.textContent = formatMMSS(Math.max(0, mouthWarmupSec));
+          if (mouthWarmupSec <= 0) {
+            clearInterval(mouthWarmupId); mouthWarmupOn = false;
+            if (btn) btn.textContent = 'Xong ✓';
+            toast('🔥 Hết 2 phút khởi động miệng — Bấm Thu âm ngay nhé!');
+          }
+        }, 1000);
+      }
+    }
+    function resetMouthWarmup() {
+      clearInterval(mouthWarmupId); mouthWarmupOn = false; mouthWarmupSec = 120;
+      if (byId('mouth-warmup-time')) byId('mouth-warmup-time').textContent = '02:00';
+      if (byId('mouth-warmup-btn')) byId('mouth-warmup-btn').textContent = 'Bắt đầu';
+    }
+    function toggleEditPegs() {
+      const ed = byId('studio-pegs-editor'), inp = byId('studio-pegs-input');
+      const l = state.lessons.find(x => x.id === studioLessonId) || state.lessons[0];
+      if (!ed || !inp || !l) return;
+      const isOpening = ed.classList.contains('hidden');
+      ed.classList.toggle('hidden');
+      if (isOpening) inp.value = (l.blueprint || []).join(', ');
+    }
+    function saveStudioPegs() {
+      const inp = byId('studio-pegs-input');
+      const l = state.lessons.find(x => x.id === studioLessonId) || state.lessons[0];
+      if (!inp || !l) return;
+      const arr = inp.value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 5);
+      if (!arr.length) { toast('Hãy nhập ít nhất 1 từ neo cụ thể.'); return; }
+      l.blueprint = arr;
+      saveState();
+      toggleClass('studio-pegs-editor', 'hidden', true);
+      renderStudioCues();
+      toast('Đã cập nhật Từ neo cụ thể!');
+    }
+    function renderStudioPronChecks() {
+      const box = byId('studio-pron-checks');
+      if (!box) return;
+      const list = state.pronCheckpoints || DEFAULT_PRON_CHECKPOINTS;
+      box.innerHTML = list.map((txt, i) => {
+        const hit = !!studioPronHits[i];
+        return `<button class="btn sm ${hit ? 'primary' : ''}" style="justify-content:flex-start; text-align:left; background:${hit ? 'var(--primary)' : '#fff'};" onclick="toggleStudioPronHit(${i})">${hit ? '✅' : '⬜'} ${esc(txt)}</button>`;
+      }).join('');
+    }
+    function toggleStudioPronHit(i) { studioPronHits[i] = !studioPronHits[i]; renderStudioPronChecks(); }
+
     function populateStudioSelect() {
       const sel = byId('studio-select');
       if (!sel) return;
@@ -2395,6 +3139,7 @@
       const box = byId('studio-checklist'), sc = byId('studio-score');
       const hitCnt = seeds.filter((_, i) => studioHits[i]).length;
       if (sc) sc.textContent = `${hitCnt}/${seeds.length}`;
+      renderStudioPronChecks();
       if (box) {
         box.innerHTML = seeds.map((s, i) => `<button class="filter-pill ${studioHits[i] ? 'active' : ''}" onclick="toggleStudioHit(${i})">${studioHits[i] ? '✓ ' : ''}${esc(s.phrase)}</button>`).join('');
       }
@@ -2474,7 +3219,7 @@
     function renderShadowArea() {
       const l = state.lessons.find(x => x.id === shadowLessonId) || state.lessons[0];
       if (!l) return;
-      const lines = l.recap?.refined_ideas || [];
+      const lines = (l.recap?.refined_ideas && l.recap.refined_ideas.length ? l.recap.refined_ideas : l.recap?.flow_lines) || [];
       if (byId('shadow-sentences')) {
         byId('shadow-sentences').innerHTML = lines.map((line, i) => `<div id="sh-sent-${i}" class="shadow-sent">
           <div style="flex:1; font-size:14px;"><strong>${i + 1}.</strong> ${esc(line)}</div>
@@ -2486,7 +3231,7 @@
     function startTTSShadow(continuous) {
       stopTTSShadow(true);
       const l = state.lessons.find(x => x.id === shadowLessonId);
-      const lines = l?.recap?.refined_ideas || [];
+      const lines = (l?.recap?.refined_ideas && l.recap.refined_ideas.length ? l.recap.refined_ideas : l?.recap?.flow_lines) || [];
       if (!lines.length) return;
       shadowOn = true; shadowCont = continuous; shadowIdx = 0;
       toggleClass('btn-tts-stop', 'hidden', false);
@@ -2521,7 +3266,7 @@
     }
     function copyShadowScript() {
       const l = state.lessons.find(x => x.id === shadowLessonId);
-      const txt = (l?.recap?.refined_ideas || []).join('\n\n');
+      const txt = ((l?.recap?.refined_ideas && l.recap.refined_ideas.length ? l.recap.refined_ideas : l?.recap?.flow_lines) || []).join('\n\n');
       copyText(txt, 'Đã copy kịch bản Mục 3 để dán vào Google AI Studio!');
     }
     async function handleShadowMp3Upload(ev) {
@@ -2575,13 +3320,14 @@
     function switchVaultSub(sub) {
       if (vaultSub !== sub) stopReadingTTS(true);
       vaultSub = sub;
-      ['lessons', 'frames', 'merge'].forEach(s => {
+      ['lessons', 'frames', 'merge', 'review'].forEach(s => {
         toggleClass(`vault-${s}`, 'hidden', s !== sub);
         toggleClass(`vnav-${s}`, 'active', s === sub);
       });
       if (sub === 'lessons') renderVaultLessons();
       if (sub === 'frames') renderFramesBuilder();
       if (sub === 'merge') showSampleJson('lesson');
+      if (sub === 'review') renderExplore();
     }
 
     function highlightSeedsInText(text, lesson) {
@@ -2853,8 +3599,15 @@
         }
         if (data.type === 'foundation_weeks' && Array.isArray(data.sessions)) {
           data.sessions.forEach(ns => {
-            const idx = state.foundationSessions.findIndex(s => s.id === ns.id);
-            if (idx >= 0) state.foundationSessions[idx] = ns; else state.foundationSessions.push(ns);
+            const norm = {
+              ...ns,
+              group: ns.group || 'core8',
+              shortLabel: ns.shortLabel || ns.label || ns.title || ns.id,
+              title: ns.title || ns.label || ns.shortLabel || ns.id,
+              unitInfo: ns.unitInfo || ns.book_ref || 'Vá nền 15p'
+            };
+            const idx = state.foundationSessions.findIndex(s => s.id === norm.id);
+            if (idx >= 0) state.foundationSessions[idx] = norm; else state.foundationSessions.unshift(norm);
           });
           saveState();
           toast('Đã gộp Lộ trình Vá nền mới!');
@@ -2870,9 +3623,15 @@
           ...c,
           srs: existingSrsMap[cleanSpeech(c.phrase).toLowerCase()] || { stage: 0, nextDate: today, lapses: 0 }
         }));
+        const normRecap = data.recap ? {
+          ...data.recap,
+          refined_ideas: (data.recap.refined_ideas && data.recap.refined_ideas.length) ? data.recap.refined_ideas : (data.recap.flow_lines || []),
+          flow_lines: (data.recap.flow_lines && data.recap.flow_lines.length) ? data.recap.flow_lines : (data.recap.refined_ideas || [])
+        } : undefined;
         const lessonObj = {
           ...data,
           id: data.id || ('lesson-' + Date.now()),
+          recap: normRecap,
           chunks: attachSrs(data.chunks),
           upgraded_chunks: attachSrs(data.upgraded_chunks)
         };
@@ -3159,6 +3918,9 @@ Hãy đóng vai coach:
     window.addEventListener('DOMContentLoaded', () => {
       if (isInIframe()) toggleClass('iframe-alert', 'hidden', false);
       renderToday();
+      renderSyncUI();
+      const cfg = getSyncCfg();
+      if (cfg.token && cfg.gistId) syncPullFromGist(false);
     });
   </script>
 </body>
